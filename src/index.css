@@ -890,13 +890,13 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
   .landing .public-stat b { font-size: clamp(20px,5vw,25px); }
   .landing .public-stat>i { display: inline-flex; }
 }
-.landing .public-stat { grid-template-rows: 36px 30px 28px; align-content: center; }
+.landing .public-stat { grid-template-rows: 36px 30px 28px; align-content: center; padding-top: 26px; padding-bottom: 14px; }
 .landing .public-stat>div { grid-row: 1 / span 2; display: grid; grid-template-rows: 36px 30px; align-content: start; gap: 0; }
 .landing .public-stat small { min-height: 0; grid-row: 1; align-self: start; }
 .landing .public-stat small { height: 36px; display: flex; align-items: flex-start; }
 .landing .public-stat b { grid-row: 2; align-self: start; height: 30px; display: flex; align-items: center; }
 .landing .public-stat>i { grid-row: 3; min-height: 28px; display: flex; align-items: center; }
-@media (max-width: 780px) { .landing .public-stat { grid-template-rows: 36px 30px 28px; } }
+@media (max-width: 780px) { .landing .public-stat { grid-template-rows: 36px 30px 28px; padding-top: 22px !important; padding-bottom: 10px !important; } }
 .device-monitoring-page .karawang-map { background: #e9e3d3; isolation: isolate; }
 .device-monitoring-page .karawang-map > .map-marker { z-index: 2; width: 30px; height: 30px; color: var(--ink); background: var(--acid); }
 .device-monitoring-page .karawang-map > .map-marker.m1 { top: 56%; left: 38%; }
