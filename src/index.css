@@ -1489,28 +1489,6 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
   .scenario-page .projection-main { padding: 14px; }
   .scenario-page .projection-main b { font-size: 23px; }
 }
-.eco-loader-screen { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 20px; background: #102a24; color: #111; }
-.eco-loader-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.eco-loader-panel { width: min(360px, 100%); padding: 25px 27px 22px; border: 3px solid #111; background: #f3eedc; box-shadow: 9px 9px 0 #000; text-align: center; animation: eco-loader-arrive .3s ease-out both; }
-.eco-loader-glyphs { display: flex; align-items: center; justify-content: center; gap: 5px; height: 58px; margin-bottom: 12px; }
-.eco-loader-glyphs svg { display: block; width: 50px; height: 50px; overflow: visible; fill: none; }
-.eco-loader-glyphs path { stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
-.eco-loader-glyphs svg:nth-child(2) path { stroke-width: 10; transform-box: fill-box; transform-origin: center; animation: eco-loader-spin-dash 2s ease-in-out infinite, eco-loader-rotate 8s ease-in-out infinite, eco-loader-dash-offset 2s linear infinite; }
-.eco-loader-dash { stroke-dasharray: 0 1 359 0; animation: eco-loader-dash-array 2s ease-in-out infinite, eco-loader-dash-offset 2s linear infinite; }
-.eco-loader-wordmark { display: grid; justify-items: center; gap: 4px; }
-.eco-loader-wordmark b { padding: 4px 9px; background: #d9f16d; border: 2px solid #111; box-shadow: 3px 3px 0 #111; font-size: 22px; font-weight: 900; letter-spacing: -1px; }
-.eco-loader-wordmark b span { color: #17834d; }
-.eco-loader-wordmark small { margin-top: 5px; color: #4b574d; font-size: 8px; font-weight: 900; letter-spacing: 1.2px; }
-.eco-loader-progress { height: 9px; margin-top: 20px; overflow: hidden; border: 2px solid #111; background: #fff; }
-.eco-loader-progress i { display: block; width: 42%; height: 100%; background: #d9f16d; transform-origin: left center; animation: eco-loader-progress 1s ease-in-out infinite alternate; }
-.eco-loader-status { display: block; margin-top: 10px; color: #343e36; font-size: 9px; font-weight: 700; }
-@keyframes eco-loader-dash-array { 0% { stroke-dasharray: 0 1 359 0; } 50% { stroke-dasharray: 0 359 1 0; } 100% { stroke-dasharray: 359 1 0 0; } }
-@keyframes eco-loader-spin-dash { 0% { stroke-dasharray: 270 90; } 50% { stroke-dasharray: 0 360; } 100% { stroke-dasharray: 270 90; } }
-@keyframes eco-loader-dash-offset { to { stroke-dashoffset: -360; } }
-@keyframes eco-loader-rotate { 0%, 25% { transform: rotate(0deg); } 50%, 75% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
-@keyframes eco-loader-progress { from { transform: scaleX(.45); } to { transform: scaleX(1); } }
-@keyframes eco-loader-arrive { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@media (prefers-reduced-motion: reduce) { .eco-loader-panel, .eco-loader-glyphs path, .eco-loader-progress i { animation: none !important; } }
 .sidebar nav::-webkit-scrollbar { width: 4px; }
 .sidebar nav::-webkit-scrollbar-track { background: transparent; }
 .sidebar nav::-webkit-scrollbar-thumb { border: 1px solid transparent; border-radius: 4px; background: #557268; background-clip: padding-box; }
