@@ -417,7 +417,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       </section>
 
       <section className="public-stats">
-        {[['1.240','Nasabah terdaftar','+84 bulan ini'],['8.492','Total setoran','+9,2%'],['1,16 tCO₂e','Estimasi emisi tereduksi','estimasi']].map((s,i)=><div className="public-stat" key={s[1]}><span className={`stat-symbol s${i}`}><Icon name={i===0?'users':i===1?'history':'chart'} size={21}/></span><div><small>{s[1]}</small><b>{s[0]}</b></div><i>{s[2]}</i></div>)}
+        {[['1.240','Nasabah terdaftar',''],['8.492','Total setoran','+9,2%'],['1,16 tCO₂e','Estimasi emisi tereduksi','estimasi']].map((s,i)=><div className="public-stat" key={s[1]}><span className={`stat-symbol s${i}`}><Icon name={i===0?'users':i===1?'history':'chart'} size={21}/></span><div><small>{s[1]}</small><b>{s[0]}</b></div>{s[2]&&<i>{s[2]}</i>}</div>)}
       </section>
 
       <section className="section feature-section" id="layanan">
