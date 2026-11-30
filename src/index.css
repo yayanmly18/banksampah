@@ -897,6 +897,8 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 .landing .public-stat small { height: 36px; display: flex; align-items: flex-start; }
 .landing .public-stat b { grid-row: 2; align-self: start; height: 30px; display: flex; align-items: center; }
 @media (max-width: 780px) { .landing .public-stat { grid-template-rows: 36px 30px; padding-top: 22px !important; padding-bottom: 10px !important; } }
+.landing .nav nav a.active { color: var(--acid); }
+.landing .nav nav a.active::after { transform: scaleX(1); }
 .device-monitoring-page .karawang-map { background: #e9e3d3; isolation: isolate; }
 .device-monitoring-page .karawang-map > .map-marker { z-index: 2; width: 30px; height: 30px; color: var(--ink); background: var(--acid); }
 .device-monitoring-page .karawang-map > .map-marker.m1 { top: 56%; left: 38%; }

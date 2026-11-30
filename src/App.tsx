@@ -68,6 +68,7 @@ function Sparkline({ purple = false }: { purple?: boolean }) {
 function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => void }) {
   const landingRef = useRef<HTMLDivElement>(null)
   const [islandOpen, setIslandOpen] = useState(false)
+  const [activeNav, setActiveNav] = useState('beranda')
 
   useGSAP((_, contextSafe) => {
     const root = landingRef.current
@@ -381,7 +382,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       <div className="nav-brand"><Logo light /></div>
       <button className="island-logo" type="button" aria-label={islandOpen?'Tutup navigasi':'Buka navigasi'} aria-expanded={islandOpen} aria-controls="landing-links" onClick={()=>setIslandOpen((open)=>!open)}><Logo light compact/></button>
       <nav id="landing-links" aria-label="Navigasi utama">
-        <a href="#beranda" onClick={()=>setIslandOpen(false)}>Beranda</a><a href="#layanan" onClick={()=>setIslandOpen(false)}>Layanan</a><a href="#data" onClick={()=>setIslandOpen(false)}>Data Lingkungan</a><a href="#analisis" onClick={()=>setIslandOpen(false)}>Analisis</a><a href="#tentang" onClick={()=>setIslandOpen(false)}>Tentang</a>
+        {[['beranda','Beranda'],['layanan','Layanan'],['data','Data Lingkungan'],['analisis','Analisis'],['tentang','Tentang']].map(([id,label])=><a key={id} href={`#${id}`} className={activeNav===id?'active':''} aria-current={activeNav===id?'location':undefined} onClick={()=>{setActiveNav(id);setIslandOpen(false)}}>{label}</a>)}
       </nav>
       <div className="nav-actions">
         <button className="text-btn" onClick={onLogin}>Masuk</button>
@@ -436,7 +437,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
 
       <section className="section data-preview" id="data">
         <div className="preview-copy"><span className="section-kicker">LINGKUNGAN DALAM DATA</span><h2>Lihat perubahan.<br/>Ukur dampaknya.</h2><p>Visualisasi data lingkungan Karawang yang terbuka, terukur, dan mudah dipahami oleh siapa pun.</p><button className="dark-btn" onClick={onEnter}>Buka data lingkungan <Icon name="arrow" size={17}/></button></div>
-        <div className="preview-dashboard">
+        <div className="preview-dashboard" id="analisis">
           <div className="mock-top"><span>Ringkasan Lingkungan</span><i>Jan - Jun 2025</i></div>
           <div className="mock-kpis"><div><small>Sampah Terkelola</small><b>2.840 <i>kg</i></b><em>↑ 12,4%</em></div><div><small>Reduksi Emisi</small><b>1,16 <i>tCO₂e</i></b><em>Estimasi</em></div><div><small>ATM Aktif</small><b>18 <i>/ 21</i></b><em>85,7%</em></div></div>
           <div className="mock-chart"><div className="chart-title"><b>Tren Pengumpulan Sampah</b><span><i></i> Aktual <i></i> Target</span></div><Chart/></div>
