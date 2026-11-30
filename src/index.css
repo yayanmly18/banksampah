@@ -830,49 +830,25 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 .sidebar nav::-webkit-scrollbar-thumb { border-radius: 8px; background: #557268; }
 .sidebar nav { scrollbar-width: thin; scrollbar-color: #557268 transparent; }
 
-/* Landing-only dump truck loader */
-.landing-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; align-content: center; gap: 18px; overflow: hidden; background: #f4f3ec; color: #20211d; }
-.landing-loader-brand { position: absolute; top: 28px; left: 32px; display: flex; align-items: center; gap: 9px; font-size: 13px; letter-spacing: .08em; }
-.loader-brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border: 2px solid #20211d; border-radius: 8px; background: #c7f36a; box-shadow: 2px 2px 0 #20211d; }
-.truck-scene { position: relative; width: min(560px, 88vw); height: 152px; overflow: hidden; border-bottom: 3px solid #20211d; }
-.loader-truck { position: absolute; bottom: 7px; left: 0; width: 176px; height: 91px; opacity: 0; animation: loader-truck-drive 4.2s cubic-bezier(.45,0,.55,1) both; }
-.loader-truck-bucket { position: absolute; z-index: 1; left: 4px; top: 10px; width: 103px; height: 48px; border: 3px solid #20211d; border-radius: 5px 5px 3px 15px; background: repeating-linear-gradient(90deg,#f0a044 0 14px,#dc8731 14px 17px); transform-origin: 21% 100%; animation: loader-dump 4.2s ease-in-out both; }
-.loader-trash-load { position: absolute; z-index: 2; top: 8px; left: 22px; width: 64px; height: 35px; animation: loader-trash-load-dump 4.2s ease-in-out both; }
-.trash-item { position: absolute; display: block; border: 2px solid #20211d; box-shadow: 1px 1px 0 #20211d; }
-.trash-bottle { left: 1px; top: 7px; width: 13px; height: 26px; border-radius: 4px 4px 3px 3px; background: linear-gradient(90deg,#62c9a0,#a5efc2 48%,#36a87e); transform: rotate(-14deg); }
-.trash-bottle:before { position: absolute; top: -6px; left: 3px; width: 5px; height: 5px; border: 1px solid #20211d; border-radius: 2px 2px 0 0; background: #62c9a0; content: ''; }
-.trash-can { left: 19px; top: 12px; width: 15px; height: 19px; border-radius: 4px 4px 3px 3px; background: linear-gradient(90deg,#9da8a4,#e5e7d9 55%,#89948f); transform: rotate(8deg); }
-.trash-can:before { position: absolute; top: 1px; left: 2px; width: 7px; height: 2px; border-top: 1px solid #20211d; content: ''; }
-.trash-cardboard { left: 39px; top: 14px; width: 21px; height: 16px; border-radius: 2px; background: linear-gradient(135deg,#e5b765 0 46%,#bd8745 47% 53%,#d6a458 54%); transform: rotate(-8deg); }
-.trash-paper { left: 25px; top: 1px; width: 18px; height: 12px; background: #fff9e8; clip-path: polygon(0 15%,83% 0,100% 82%,18% 100%); transform: rotate(-12deg); }
-.loader-trash-spill { position: absolute; z-index: 2; bottom: 7px; left: -5px; width: 78px; height: 36px; opacity: 0; transform: translate(22px,-17px) scale(.25); transform-origin: center bottom; animation: loader-ground-spill 4.2s ease-in-out both; }
-.loader-trash-spill .trash-bottle { left: 5px; top: 8px; transform: rotate(-55deg); }
-.loader-trash-spill .trash-can { left: 28px; top: 16px; transform: rotate(64deg); }
-.loader-trash-spill .trash-paper { left: 46px; top: 6px; transform: rotate(18deg); }
-.loader-trash-spill .trash-cardboard { left: 48px; top: 21px; transform: rotate(-9deg); }
-.loader-truck-base { position: absolute; bottom: 15px; left: 33px; width: 119px; height: 17px; border: 3px solid #20211d; border-radius: 4px; background: #e9674f; }
-.loader-truck-front { position: absolute; right: 1px; bottom: 15px; width: 49px; height: 66px; border: 3px solid #20211d; border-radius: 15px 15px 5px 4px; background: #e9674f; }
-.loader-truck-front:before { position: absolute; top: 10px; left: 7px; width: 29px; height: 22px; border: 2px solid #20211d; border-radius: 7px 7px 2px 2px; background: #b9e6dd; content: ''; }
-.loader-truck-front:after { position: absolute; right: -4px; bottom: 12px; width: 7px; height: 10px; border: 2px solid #20211d; border-radius: 3px; background: #f8d96b; content: ''; }
-.loader-wheel { position: absolute; z-index: 2; bottom: 0; width: 29px; height: 29px; border: 3px solid #20211d; border-radius: 50%; background: radial-gradient(circle,#c7f36a 0 4px,#20211d 5px 7px,#f4f3ec 8px 11px,#20211d 12px); animation: loader-wheel-spin .55s linear infinite; }
-.loader-wheel-back { left: 39px; }.loader-wheel-mid { left: 87px; }.loader-wheel-front { right: 9px; }
-.loader-progress { display: grid; justify-items: center; gap: 8px; }
-.loader-progress-box { width: 220px; height: 15px; overflow: hidden; border: 2px solid #20211d; border-radius: 3px; background: #fff; box-shadow: 3px 3px 0 #20211d; }
-.loader-progress-box i { display: block; width: 100%; height: 100%; background: repeating-linear-gradient(135deg,#c7f36a 0 12px,#b2e64e 12px 20px); transform: scaleX(0); transform-origin: left; animation: loader-fill 3.8s .1s ease-out forwards; }
-.loader-state { position: relative; min-width: 110px; height: 24px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
-.loader-state span,.loader-state b { position: absolute; inset: 0; animation: loader-state-out 4.2s both; }
-.loader-state b { opacity: 0; animation: loader-state-in .25s 3.55s both; }
-@media (max-width: 560px) { .loader-truck { animation-name: loader-truck-drive-mobile; }.loader-truck-bucket,.loader-trash-load,.loader-trash-spill { animation-duration: 4.2s; } }
-@keyframes loader-truck-drive { 0%,8% { opacity: 0; transform: translateX(-210px); } 18%,72% { opacity: 1; transform: translateX(175px); } 84% { opacity: 1; transform: translateX(205px); } 100% { opacity: 0; transform: translateX(620px); } }
-@keyframes loader-truck-drive-mobile { 0%,8% { opacity: 0; transform: translateX(-180px) scale(.78); } 18%,72% { opacity: 1; transform: translateX(90px) scale(.78); } 84% { opacity: 1; transform: translateX(110px) scale(.78); } 100% { opacity: 0; transform: translateX(420px) scale(.78); } }
-@keyframes loader-dump { 0%,34%,68%,100% { transform: rotate(0); } 42%,59% { transform: rotate(-29deg); } }
-@keyframes loader-trash-load-dump { 0%,37% { opacity: 1; transform: translate(0,0); } 48%,60% { opacity: 0; transform: translate(-30px,25px) rotate(-25deg); } 68%,100% { opacity: 0; } }
-@keyframes loader-ground-spill { 0%,39% { opacity: 0; transform: translate(22px,-17px) scale(.25); } 48% { opacity: 1; transform: translate(4px,-1px) scale(1.05); } 56%,72% { opacity: 1; transform: translate(0,0) scale(1); } 84%,100% { opacity: 0; transform: translate(0,5px) scale(.8); } }
-@keyframes loader-wheel-spin { to { transform: rotate(1turn); } }
-@keyframes loader-fill { to { transform: scaleX(1); } }
-@keyframes loader-state-out { 0%,83% { opacity: 1; transform: scale(1); } 91%,100% { opacity: 0; transform: scale(.8); } }
-@keyframes loader-state-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
-@media (max-width: 560px) { .landing-loader-brand { top: 20px; left: 20px; }.truck-scene { height: 130px; } }
+/* Landing splash adapted from the SIPPA app's logo-and-dots loader. */
+.landing-loader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(150deg,#001128 0%,#003a66 45%,#018abe 120%); color: #fff; font-family: "Plus Jakarta Sans",sans-serif; }
+.landing-loader::before { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px); background-size: 30px 30px; opacity: .3; content: ''; }
+.landing-splash-content { position: relative; display: flex; flex-direction: column; align-items: center; width: min(560px,calc(100% - 40px)); text-align: center; }
+.landing-splash-logo { margin-bottom: 24px; animation: splash-logo-in .7s cubic-bezier(.2,.8,.2,1) both; }
+.landing-splash-logo .logo-emblem { width: 116px; height: 116px; filter: drop-shadow(0 10px 28px rgba(0,0,0,.32)); }
+.landing-splash-title,.landing-splash-subtitle,.landing-splash-loading { opacity: 0; animation: splash-word-in .55s cubic-bezier(.2,.8,.2,1) both; }
+.landing-splash-title { color: #fff; font-size: 23px; font-weight: 800; letter-spacing: -.02em; animation-delay: .1s; }
+.landing-splash-subtitle { margin-top: 8px; color: #97cadb; font-size: 13px; animation-delay: .25s; }
+.landing-splash-loading { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 32px; color: rgba(151,202,219,.78); font-size: 11px; letter-spacing: .05em; animation-delay: .4s; }
+.landing-splash-dots { display: flex; justify-content: center; gap: 8px; }
+.landing-splash-dots i { width: 8px; height: 8px; border-radius: 50%; background: #65dda5; animation: splash-dot-pulse .8s ease-in-out infinite alternate; }
+.landing-splash-dots i:nth-child(2) { animation-delay: .15s; }.landing-splash-dots i:nth-child(3) { animation-delay: .3s; }
+.landing-loader.splash-leaving { pointer-events: none; animation: splash-screen-out .7s ease forwards; }
+@keyframes splash-logo-in { from { opacity: 0; transform: translateY(12px) scale(.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes splash-word-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes splash-dot-pulse { from { opacity: .4; transform: translateY(0) scale(.78); } to { opacity: 1; transform: translateY(-3px) scale(1); } }
+@keyframes splash-screen-out { to { opacity: 0; visibility: hidden; } }
+@media (max-width: 560px) { .landing-splash-logo .logo-emblem { width: 96px; height: 96px; }.landing-splash-title { font-size: 21px; }.landing-splash-subtitle { max-width: 290px; line-height: 1.5; } }
 @media (prefers-reduced-motion: reduce) { .landing-loader * { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; } }
 
 /* Clearer hierarchy for the landing page's three headline metrics. */

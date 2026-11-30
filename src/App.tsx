@@ -837,13 +837,14 @@ function Auth({onDone,onBack}:{onDone:(role:WorkspaceRole)=>void,onBack:()=>void
  return <div className="auth"><div className="auth-art"><button className="back-link" onClick={onBack}>← Kembali ke beranda</button><Logo light/><div className="auth-art-copy"><span className="section-kicker">GERAKAN KECIL, DAMPAK BESAR</span><h1>Sampahmu punya<br/><em>nilai lebih.</em></h1><p>Setor, pantau, dan lihat kontribusimu untuk Karawang yang lebih hijau.</p><div className="auth-quote"><Icon name="leaf"/><span><b>126,8 kg</b><small>Rata-rata kontribusi nasabah aktif</small></span></div></div><img src="/eco-footer-mascot.png" alt="Relawan daur ulang pria bergaya kartun neo-brutalis membawa botol bekas dan daun"/></div><div className="auth-form"><div className="mobile-logo"><Logo/></div><div className="form-inner" ref={authFormRef}><span className="welcome">{register?'BERGABUNG BERSAMA KAMI':'SELAMAT DATANG KEMBALI'}</span><h2>{register?'Buat akun nasabah':'Masuk ke akunmu'}</h2><p>{register?'Mulai kelola sampah dan lihat dampakmu.':'Lanjutkan kontribusi baikmu untuk lingkungan.'}</p>{!register&&<fieldset className="role-picker"><legend>Masuk sebagai</legend><div>{([['customer','Nasabah','Portal setoran dan saldo','user'],['admin','Administrator','Kelola operasional','settings'],['intelligence','Intelijen','Data dan analisis','chart']] as [WorkspaceRole,string,string,IconName][]).map(([value,title,description,icon])=><button key={value} type="button" className={selectedRole===value?'selected':''} role="radio" aria-checked={selectedRole===value} onClick={()=>setSelectedRole(value)}><Icon name={icon} size={18}/><span><b>{title}</b><small>{description}</small></span></button>)}</div></fieldset>}{register&&<label>Nama lengkap<input placeholder="Masukkan nama lengkap"/></label>}<label>Email<input type="email" placeholder="nama@email.com"/></label>{register&&<><label>NIK <em>Opsional</em><input placeholder="16 digit NIK"/></label><label>Nomor telepon<input placeholder="+62 812 3456 7890"/></label></>}<label className="password-label">Password {!register&&<button type="button">Lupa password?</button>}<span className="password-field"><input type={showPassword?'text':'password'} placeholder="Minimal 8 karakter"/><button className="password-toggle" type="button" aria-label={showPassword?'Sembunyikan password':'Tampilkan password'} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>{register&&<label className="password-label">Konfirmasi password<span className="password-field"><input type={showConfirmPassword?'text':'password'} placeholder="Ulangi password"/><button className="password-toggle" type="button" aria-label={showConfirmPassword?'Sembunyikan konfirmasi password':'Tampilkan konfirmasi password'} aria-pressed={showConfirmPassword} onClick={()=>setShowConfirmPassword(!showConfirmPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showConfirmPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>}<label className="check"><input type="checkbox"/> <span>{register?'Saya menyetujui syarat dan kebijakan privasi':'Ingat saya di perangkat ini'}</span></label><button className="solid-btn full" onClick={()=>onDone(register?'customer':selectedRole)}>{register?'Daftar sekarang':'Masuk ke akun'} <Icon name="arrow" size={17}/></button><div className="or"><span/> atau <span/></div><button className="demo-btn" onClick={()=>onDone('customer')}>Lihat demo sebagai Nasabah</button><p className="switch-auth">{register?'Sudah memiliki akun?':'Belum punya akun?'} <button onClick={()=>setRegister(!register)}>{register?'Masuk':'Daftar sekarang'}</button></p></div></div></div>
 }
 
-function LandingLoader(){
-  return <div className="landing-loader" role="status" aria-label="Memuat landing page EcoKarawang">
-    <div className="landing-loader-brand"><span className="loader-brand-mark"><Icon name="leaf" size={17}/></span><b>ECOKRWNG</b></div>
-    <div className="truck-scene" aria-hidden="true">
-      <div className="loader-truck"><div className="loader-trash-load"><i className="trash-item trash-bottle"/><i className="trash-item trash-can"/><i className="trash-item trash-cardboard"/></div><div className="loader-truck-bucket"/><div className="loader-trash-spill"><i className="trash-item trash-bottle"/><i className="trash-item trash-can"/><i className="trash-item trash-paper"/><i className="trash-item trash-cardboard"/></div><div className="loader-truck-base"/><div className="loader-truck-front"><i/></div><div className="loader-wheel loader-wheel-back"/><div className="loader-wheel loader-wheel-mid"/><div className="loader-wheel loader-wheel-front"/></div>
+function LandingLoader({leaving=false}:{leaving?:boolean}){
+  return <div className={`landing-loader${leaving?' splash-leaving':''}`} role="status" aria-label="Memuat landing page EcoKarawang">
+    <div className="landing-splash-content">
+      <div className="landing-splash-logo"><Logo light compact/></div>
+      <b className="landing-splash-title">EcoKarawang</b>
+      <span className="landing-splash-subtitle">Bank Sampah & Data Lingkungan Karawang</span>
+      <div className="landing-splash-loading"><div className="landing-splash-dots" aria-hidden="true"><i/><i/><i/></div><span>Memuat halaman...</span></div>
     </div>
-    <div className="loader-progress"><div className="loader-progress-box"><i/></div><div className="loader-state"><span>Memuat...</span><b>Siap!</b></div></div>
   </div>
 }
 
@@ -851,14 +852,17 @@ export default function App() {
   const [view,setView]=useState<'landing'|'auth'|'workspace'>('landing')
   const [workspaceRole,setWorkspaceRole]=useState<WorkspaceRole>('admin')
   const [isLandingLoading,setIsLandingLoading]=useState(true)
+  const [isLandingLoaderLeaving,setIsLandingLoaderLeaving]=useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
   const previousView = useRef<typeof view | null>(null)
   useEffect(()=>{
-    if(view!=='landing'){setIsLandingLoading(false);return}
+    if(view!=='landing'){setIsLandingLoading(false);setIsLandingLoaderLeaving(false);return}
     setIsLandingLoading(true)
+    setIsLandingLoaderLeaving(false)
     const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const timeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:4200)
-    return ()=>window.clearTimeout(timeout)
+    const leaveTimeout=window.setTimeout(()=>setIsLandingLoaderLeaving(true),reducedMotion?0:2200)
+    const hideTimeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:2900)
+    return ()=>{window.clearTimeout(leaveTimeout);window.clearTimeout(hideTimeout)}
   },[view])
   const page=useMemo(()=>view==='landing'?<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth onDone={(role)=>{setWorkspaceRole(role);setView('workspace')}} onBack={()=>setView('landing')}/>:<Workspace initialRole={workspaceRole} onHome={()=>window.location.reload()}/>,[view,workspaceRole])
   useGSAP(() => {
@@ -873,5 +877,5 @@ export default function App() {
     )
   }, { scope: stageRef, dependencies: [view], revertOnUpdate: true })
 
-  return <div className="app-stage" ref={stageRef}>{page}{view==='landing'&&isLandingLoading&&<LandingLoader/>}</div>
+  return <div className="app-stage" ref={stageRef}>{page}{view==='landing'&&isLandingLoading&&<LandingLoader leaving={isLandingLoaderLeaving}/>}</div>
 }
