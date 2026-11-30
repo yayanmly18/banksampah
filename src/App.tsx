@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -867,6 +867,9 @@ export default function App() {
   const [isLandingLoaderLeaving,setIsLandingLoaderLeaving]=useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
   const previousView = useRef<typeof view | null>(null)
+  useLayoutEffect(()=>{
+    window.scrollTo({top:0,left:0,behavior:'instant'})
+  },[view])
   useEffect(()=>{
     if(view!=='landing'){setIsLandingLoading(false);setIsLandingLoaderLeaving(false);return}
     setIsLandingLoading(true)
