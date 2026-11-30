@@ -1,0 +1,10 @@
+{
+  "description": "Mengelola setoran sampah dan tabungan nasabah, memantau ATM IoT, serta menyediakan data dan analisis lingkungan untuk warga dan administrator Karawang.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
