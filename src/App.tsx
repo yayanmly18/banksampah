@@ -803,11 +803,45 @@ function Auth({onDone,onBack}:{onDone:(role:WorkspaceRole)=>void,onBack:()=>void
  return <div className="auth"><div className="auth-art"><button className="back-link" onClick={onBack}>← Kembali ke beranda</button><Logo light/><div className="auth-art-copy"><span className="section-kicker">GERAKAN KECIL, DAMPAK BESAR</span><h1>Sampahmu punya<br/><em>nilai lebih.</em></h1><p>Setor, pantau, dan lihat kontribusimu untuk Karawang yang lebih hijau.</p><div className="auth-quote"><Icon name="leaf"/><span><b>126,8 kg</b><small>Rata-rata kontribusi nasabah aktif</small></span></div></div><img src="/eco-footer-mascot.png" alt="Relawan daur ulang pria bergaya kartun neo-brutalis membawa botol bekas dan daun"/></div><div className="auth-form"><div className="mobile-logo"><Logo/></div><div className="form-inner" ref={authFormRef}><span className="welcome">{register?'BERGABUNG BERSAMA KAMI':'SELAMAT DATANG KEMBALI'}</span><h2>{register?'Buat akun nasabah':'Masuk ke akunmu'}</h2><p>{register?'Mulai kelola sampah dan lihat dampakmu.':'Lanjutkan kontribusi baikmu untuk lingkungan.'}</p>{!register&&<fieldset className="role-picker"><legend>Masuk sebagai</legend><div>{([['customer','Nasabah','Portal setoran dan saldo','user'],['admin','Administrator','Kelola operasional','settings'],['intelligence','Intelijen','Data dan analisis','chart']] as [WorkspaceRole,string,string,IconName][]).map(([value,title,description,icon])=><button key={value} type="button" className={selectedRole===value?'selected':''} role="radio" aria-checked={selectedRole===value} onClick={()=>setSelectedRole(value)}><Icon name={icon} size={18}/><span><b>{title}</b><small>{description}</small></span></button>)}</div></fieldset>}{register&&<label>Nama lengkap<input placeholder="Masukkan nama lengkap"/></label>}<label>Email<input type="email" placeholder="nama@email.com"/></label>{register&&<><label>NIK <em>Opsional</em><input placeholder="16 digit NIK"/></label><label>Nomor telepon<input placeholder="+62 812 3456 7890"/></label></>}<label className="password-label">Password {!register&&<button type="button">Lupa password?</button>}<span className="password-field"><input type={showPassword?'text':'password'} placeholder="Minimal 8 karakter"/><button className="password-toggle" type="button" aria-label={showPassword?'Sembunyikan password':'Tampilkan password'} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>{register&&<label className="password-label">Konfirmasi password<span className="password-field"><input type={showConfirmPassword?'text':'password'} placeholder="Ulangi password"/><button className="password-toggle" type="button" aria-label={showConfirmPassword?'Sembunyikan konfirmasi password':'Tampilkan konfirmasi password'} aria-pressed={showConfirmPassword} onClick={()=>setShowConfirmPassword(!showConfirmPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showConfirmPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>}<label className="check"><input type="checkbox"/> <span>{register?'Saya menyetujui syarat dan kebijakan privasi':'Ingat saya di perangkat ini'}</span></label><button className="solid-btn full" onClick={()=>onDone(register?'customer':selectedRole)}>{register?'Daftar sekarang':'Masuk ke akun'} <Icon name="arrow" size={17}/></button><div className="or"><span/> atau <span/></div><button className="demo-btn" onClick={()=>onDone('customer')}>Lihat demo sebagai Nasabah</button><p className="switch-auth">{register?'Sudah memiliki akun?':'Belum punya akun?'} <button onClick={()=>setRegister(!register)}>{register?'Masuk':'Daftar sekarang'}</button></p></div></div></div>
 }
 
+/* From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/pretty-treefrog-77
+   MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem) */
+function EcoKarawangLoader(){
+ return <div className="eco-loader-screen" role="status" aria-live="polite" aria-label="Memuat EcoKarawang">
+  <svg className="eco-loader-defs" aria-hidden="true" focusable="false"><defs>
+   <linearGradient id="eco-loader-grad-a" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="2"><stop stopColor="#D9F16D"/><stop offset="1" stopColor="#00DA72"/></linearGradient>
+   <linearGradient id="eco-loader-grad-b" gradientUnits="userSpaceOnUse" x1="0" y1="64" x2="0" y2="0"><stop stopColor="#FFC83D"/><stop offset="1" stopColor="#9B7BFF"/></linearGradient>
+   <linearGradient id="eco-loader-grad-c" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="2"><stop stopColor="#00E0ED"/><stop offset="1" stopColor="#00DA72"/></linearGradient>
+  </defs></svg>
+  <div className="eco-loader-panel"><div className="eco-loader-glyphs" aria-hidden="true">
+   <svg viewBox="0 0 64 64"><path className="eco-loader-dash" pathLength="360" stroke="url(#eco-loader-grad-a)" d="M54.72 4h5.23C58.96 17.05 49.1 27.68 36.12 29.58a2 2 0 0 0-1.71 1.98V60h-4.83V31.56a2 2 0 0 0-1.7-1.98C14.9 27.68 5.04 17.05 4.05 4h5.23c1.23 11.64 10.98 20.55 22.69 20.73C43.78 24.77 53.7 15.73 54.72 4Z"/></svg>
+   <svg viewBox="0 0 64 64"><path className="eco-loader-spin" pathLength="360" stroke="url(#eco-loader-grad-b)" d="M32 5a27 27 0 1 1 0 54 27 27 0 1 1 0-54Z"/></svg>
+   <svg viewBox="0 0 64 64"><path className="eco-loader-dash" pathLength="360" stroke="url(#eco-loader-grad-c)" d="M4 4h4.62v25.92c0 11.92 9.84 21.55 21.75 21.3 11.62-.24 21.02-9.64 21.26-21.26V4h4.62v25.92c0 14.34-11.58 25.92-25.92 25.92h-.03C15.81 56.05 4 44.41 4 29.92V4Z"/></svg>
+  </div><div className="eco-loader-wordmark"><b><span>Eco</span>Karawang</b><small>EKOSISTEM LINGKUNGAN TERPADU</small></div><div className="eco-loader-progress" aria-hidden="true"><i/></div><span className="eco-loader-status">Menyiapkan platform...</span></div>
+ </div>
+}
+
 export default function App() {
   const [view,setView]=useState<'landing'|'auth'|'workspace'>('landing')
   const [workspaceRole,setWorkspaceRole]=useState<WorkspaceRole>('admin')
+  const [isBooting,setIsBooting]=useState(true)
   const stageRef = useRef<HTMLDivElement>(null)
   const previousView = useRef<typeof view | null>(null)
+  useEffect(()=>{
+    const startedAt=performance.now()
+    let minDelay:number|undefined
+    const fallback=window.setTimeout(()=>setIsBooting(false),2600)
+    const finishLoading=()=>{
+      const remaining=Math.max(0,950-(performance.now()-startedAt))
+      minDelay=window.setTimeout(()=>setIsBooting(false),remaining)
+    }
+    if(document.readyState==='complete') finishLoading()
+    else window.addEventListener('load',finishLoading,{once:true})
+    return ()=>{
+      window.clearTimeout(fallback)
+      if(minDelay!==undefined) window.clearTimeout(minDelay)
+      window.removeEventListener('load',finishLoading)
+    }
+  },[])
   const page=useMemo(()=>view==='landing'?<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth onDone={(role)=>{setWorkspaceRole(role);setView('workspace')}} onBack={()=>setView('landing')}/>:<Workspace initialRole={workspaceRole} onHome={()=>{window.scrollTo(0,0);setView('landing')}}/>,[view,workspaceRole])
   useGSAP(() => {
     const stage = stageRef.current
@@ -821,5 +855,5 @@ export default function App() {
     )
   }, { scope: stageRef, dependencies: [view], revertOnUpdate: true })
 
-  return <div className="app-stage" ref={stageRef}>{page}</div>
+  return <div className="app-stage" ref={stageRef} aria-busy={isBooting}><div aria-hidden={isBooting}>{page}</div>{isBooting&&<EcoKarawangLoader/>}</div>
 }
