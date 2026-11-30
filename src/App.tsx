@@ -457,11 +457,11 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       <div className="footer-main">
         <div className="footer-brand"><Logo light/><p>Teknologi untuk Karawang yang lebih hijau, cerdas, dan berkelanjutan.</p><span className="footer-note"><Icon name="leaf" size={16}/> Dampak lokal, masa depan lebih baik.</span></div>
         <nav className="footer-links" aria-label="Navigasi footer">
-          <div><b>Jelajahi</b><a href="#beranda">Beranda</a><a href="#layanan">Layanan</a><a href="#data">Data lingkungan</a></div>
-          <div><b>Mulai</b><button onClick={onEnter}>Jelajahi dashboard</button><button onClick={onLogin}>Masuk atau daftar</button><a href="#tentang">Tentang platform</a></div>
+          <div><b>Jelajahi</b><a href="#beranda" className={activeNav==='beranda'?'active':''} onClick={()=>setActiveNav('beranda')}>Beranda</a><a href="#layanan" className={activeNav==='layanan'?'active':''} onClick={()=>setActiveNav('layanan')}>Layanan</a><a href="#data" className={activeNav==='data'?'active':''} onClick={()=>setActiveNav('data')}>Data lingkungan</a></div>
+          <div><b>Mulai</b><button onClick={onEnter}>Jelajahi dashboard</button><button onClick={onLogin}>Masuk atau daftar</button><a href="#tentang" className={activeNav==='tentang'?'active':''} onClick={()=>setActiveNav('tentang')}>Tentang platform</a></div>
         </nav>
       </div>
-      <div className="footer-bottom"><small>© 2025 Bank Sampah Eco Karawang</small><span>Dibangun untuk warga dan lingkungan Karawang</span><a href="#beranda">Kembali ke atas ↑</a></div>
+      <div className="footer-bottom"><small>© 2025 Bank Sampah Eco Karawang</small><span>Dibangun untuk warga dan lingkungan Karawang</span><a href="#beranda" onClick={()=>setActiveNav('beranda')}>Kembali ke atas ↑</a></div>
     </footer>
   </div>
 }
