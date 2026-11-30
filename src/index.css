@@ -834,7 +834,8 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 .landing-loader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 24px; background-color: var(--paper); background-image: radial-gradient(#0d211c30 1.3px,transparent 1.3px); background-size: 20px 20px; color: var(--ink); text-align: center; }
 .landing-loader-card-wrap { position: relative; width: min(640px,calc(100% - 24px)); height: 230px; animation: splash-deck-in .55s cubic-bezier(.2,.8,.24,1) both; }
 .landing-loader-card-deal { position: absolute; inset: 0; z-index: calc(4 - var(--stack-depth)); width: 100%; transform: translate(var(--stack-offset),var(--stack-offset)); transition: transform .3s cubic-bezier(.2,.8,.24,1); }
-.landing-loader-card-deal.is-leaving { animation: splash-card-taken .34s cubic-bezier(.4,0,.7,.2) forwards; }
+.landing-loader-card-deal.is-leaving { animation: splash-card-taken-right .34s cubic-bezier(.4,0,.7,.2) forwards; }
+.landing-loader-card-deal[data-word-index="1"].is-leaving,.landing-loader-card-deal[data-word-index="3"].is-leaving { animation-name: splash-card-taken-left; }
 .landing-loader-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; width: 100%; height: 100%; padding: 34px 28px; border: 3px solid var(--ink); border-radius: 5px; background: var(--acid); box-shadow: 10px 10px 0 var(--ink); }
 .landing-loader-card-deal.is-top .landing-loader-card { animation: splash-card-float 2.6s ease-in-out infinite alternate; }
 .landing-loader-card-deal.is-leaving .landing-loader-card { animation: none; }
@@ -848,14 +849,14 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 .landing-loader-mark i:nth-child(2) { background: var(--brutal-purple); }
 .landing-loader-mark i:nth-child(3) { background: var(--brutal-orange); }
 .landing-loader.splash-leaving { pointer-events: none; animation: splash-background-out .72s ease-in forwards; }
- .landing-loader.splash-leaving .landing-loader-card-wrap { animation: splash-deck-out .72s cubic-bezier(.22,.61,.36,1) forwards; }
+.landing-loader.splash-leaving .landing-loader-card-deal.is-leaving { animation-duration: .72s; animation-timing-function: cubic-bezier(.22,.61,.36,1); }
 @keyframes splash-deck-in { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes splash-card-taken { to { opacity: 0; transform: translate(130px,-100px) rotate(15deg) scale(.9); } }
+@keyframes splash-card-taken-right { to { opacity: 0; transform: translate(130px,-100px) rotate(15deg) scale(.9); } }
+@keyframes splash-card-taken-left { to { opacity: 0; transform: translate(-130px,-100px) rotate(-15deg) scale(.9); } }
 @keyframes splash-card-float { from { transform: translateY(0) rotate(-.45deg); box-shadow: 10px 10px 0 var(--ink); } to { transform: translateY(-4px) rotate(.2deg); box-shadow: 12px 13px 0 var(--ink); } }
-@keyframes splash-deck-out { to { opacity: 0; transform: translateY(-26px) scale(.98); } }
 @keyframes splash-background-out { to { opacity: 0; } }
 @media (max-width: 560px) { .landing-loader-card-wrap { height: 205px; }.landing-loader-card { padding: 28px 18px; gap: 18px; }.landing-loader-kicker { font-size: 9px; letter-spacing: .1em; } }
-@media (prefers-reduced-motion: reduce) { .landing-loader-card-wrap,.landing-loader-card-deal,.landing-loader-card { animation: none !important; transition: none !important; opacity: 1; transform: none; }.landing-loader.splash-leaving { animation-duration: .01ms !important; }.landing-loader.splash-leaving .landing-loader-card-wrap { animation-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) { .landing-loader-card-wrap,.landing-loader-card-deal,.landing-loader-card { animation: none !important; transition: none !important; opacity: 1; transform: none; }.landing-loader.splash-leaving { animation-duration: .01ms !important; }.landing-loader.splash-leaving .landing-loader-card-deal { animation-duration: .01ms !important; } }
 
 /* Clearer hierarchy for the landing page's three headline metrics. */
 .landing .public-stats { min-height: 156px; height: auto; align-items: stretch; }

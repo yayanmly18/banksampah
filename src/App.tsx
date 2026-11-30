@@ -853,7 +853,7 @@ function LandingLoader({leaving=false}:{leaving?:boolean}){
   },[])
   return <div className={`landing-loader${leaving?' splash-leaving':''}`} role="status" aria-label="Memuat landing page EcoKarawang">
     <div className="landing-loader-card-wrap" aria-hidden="true">
-      {words.map((word,index)=>index<firstCard?null:<div key={word} className={`landing-loader-card-deal${index===firstCard?' is-top':''}${index===firstCard&&cardLeaving?' is-leaving':''}`} data-word-index={index} style={{'--stack-depth':index-firstCard,'--stack-offset':`${(index-firstCard)*4}px`} as React.CSSProperties}>
+      {words.map((word,index)=>index<firstCard?null:<div key={word} className={`landing-loader-card-deal${index===firstCard?' is-top':''}${index===firstCard&&(cardLeaving||leaving)?' is-leaving':''}`} data-word-index={index} style={{'--stack-depth':index-firstCard,'--stack-offset':`${(index-firstCard)*4}px`} as React.CSSProperties}>
         <div className="landing-loader-card"><small className="landing-loader-kicker">ECO KARAWANG · BANK SAMPAH DIGITAL</small><span className="landing-loader-greeting">{word}</span><span className="landing-loader-mark"><i/><i/><i/></span></div>
       </div>)}
     </div>
