@@ -838,13 +838,23 @@ function Auth({onDone,onBack}:{onDone:(role:WorkspaceRole)=>void,onBack:()=>void
 }
 
 function LandingLoader({leaving=false}:{leaving?:boolean}){
+  const words=['Selamat Datang.','Wilujeng Sumping.','Sugeng Rawuh.','Welcome.']
+  const [wordIndex,setWordIndex]=useState(0)
+  const [wordVisible,setWordVisible]=useState(true)
+  useEffect(()=>{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    const timers:number[]=[]
+    words.slice(1).forEach((_,index)=>{
+      const switchTimer=window.setTimeout(()=>{
+        setWordVisible(false)
+        timers.push(window.setTimeout(()=>{setWordIndex(index+1);setWordVisible(true)},150))
+      },(index+1)*300)
+      timers.push(switchTimer)
+    })
+    return ()=>timers.forEach(window.clearTimeout)
+  },[])
   return <div className={`landing-loader${leaving?' splash-leaving':''}`} role="status" aria-label="Memuat landing page EcoKarawang">
-    <div className="landing-splash-content">
-      <div className="landing-splash-logo"><Logo light compact/></div>
-      <b className="landing-splash-title">EcoKarawang</b>
-      <span className="landing-splash-subtitle">Bank Sampah & Data Lingkungan Karawang</span>
-      <div className="landing-splash-loading"><div className="landing-splash-dots" aria-hidden="true"><i/><i/><i/></div><span>Memuat halaman...</span></div>
-    </div>
+    <span className={`landing-loader-greeting${wordVisible?' is-visible':''}`}>{words[wordIndex]}</span>
   </div>
 }
 
@@ -860,8 +870,8 @@ export default function App() {
     setIsLandingLoading(true)
     setIsLandingLoaderLeaving(false)
     const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const leaveTimeout=window.setTimeout(()=>setIsLandingLoaderLeaving(true),reducedMotion?0:2200)
-    const hideTimeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:2900)
+    const leaveTimeout=window.setTimeout(()=>setIsLandingLoaderLeaving(true),reducedMotion?0:2100)
+    const hideTimeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:3100)
     return ()=>{window.clearTimeout(leaveTimeout);window.clearTimeout(hideTimeout)}
   },[view])
   const page=useMemo(()=>view==='landing'?<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth onDone={(role)=>{setWorkspaceRole(role);setView('workspace')}} onBack={()=>setView('landing')}/>:<Workspace initialRole={workspaceRole} onHome={()=>window.location.reload()}/>,[view,workspaceRole])
