@@ -123,7 +123,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
           autoAlpha: 0,
           y: 24,
           duration: .65,
-          stagger: .1,
+          stagger: triggerSelector === '.public-stats' ? 0 : .1,
           ease: 'power2.out',
           scrollTrigger: {
             trigger,
