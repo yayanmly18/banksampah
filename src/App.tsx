@@ -879,7 +879,7 @@ export default function App() {
     const hideTimeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:3800)
     return ()=>{window.clearTimeout(leaveTimeout);window.clearTimeout(hideTimeout)}
   },[view])
-  const page=useMemo(()=>view==='landing'?<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth onDone={(role)=>{setWorkspaceRole(role);setView('workspace')}} onBack={()=>setView('landing')}/>:<Workspace initialRole={workspaceRole} onHome={()=>window.location.reload()}/>,[view,workspaceRole])
+  const page=useMemo(()=>view==='landing'?<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth onDone={(role)=>{setWorkspaceRole(role);setView('workspace')}} onBack={()=>window.location.reload()}/>:<Workspace initialRole={workspaceRole} onHome={()=>window.location.reload()}/>,[view,workspaceRole])
   useGSAP(() => {
     const stage = stageRef.current
     const previous = previousView.current
