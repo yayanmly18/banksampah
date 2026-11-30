@@ -854,7 +854,11 @@ function LandingLoader({leaving=false}:{leaving?:boolean}){
     return ()=>timers.forEach(window.clearTimeout)
   },[])
   return <div className={`landing-loader${leaving?' splash-leaving':''}`} role="status" aria-label="Memuat landing page EcoKarawang">
-    <span className={`landing-loader-greeting${wordVisible?' is-visible':''}`}>{words[wordIndex]}</span>
+    <div className="landing-loader-card">
+      <small className="landing-loader-kicker">ECO KARAWANG · BANK SAMPAH DIGITAL</small>
+      <span className={`landing-loader-greeting${wordVisible?' is-visible':''}`}>{words[wordIndex]}</span>
+      <span className="landing-loader-mark" aria-hidden="true"><i/><i/><i/></span>
+    </div>
   </div>
 }
 

@@ -830,12 +830,19 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 .sidebar nav::-webkit-scrollbar-thumb { border-radius: 8px; background: #557268; }
 .sidebar nav { scrollbar-width: thin; scrollbar-color: #557268 transparent; }
 
-/* Greeting loader adapted from SIPPA's “Selamat Datang / Wilujeng Sumping” screen. */
-.landing-loader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 24px; background: #001b48; color: #fff; text-align: center; }
-.landing-loader-greeting { opacity: 0; font-family: "Plus Jakarta Sans",sans-serif; font-size: clamp(30px,5vw,44px); font-weight: 800; letter-spacing: -.025em; transition: opacity .5s ease; }
+/* Greeting loader adapted to the site's neo-brutalist palette. */
+.landing-loader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 24px; background-color: var(--paper); background-image: radial-gradient(#0d211c30 1.3px,transparent 1.3px); background-size: 20px 20px; color: var(--ink); text-align: center; }
+.landing-loader-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; width: min(640px,calc(100% - 24px)); min-height: 230px; padding: 34px 28px; border: 3px solid var(--ink); border-radius: 5px; background: var(--acid); box-shadow: 10px 10px 0 var(--ink); transform: rotate(-.6deg); }
+.landing-loader-kicker { width: 100%; padding-bottom: 12px; border-bottom: 2px solid var(--ink); color: var(--ink); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.landing-loader-greeting { min-height: 1.2em; opacity: 0; color: var(--ink); font-family: "Plus Jakarta Sans",sans-serif; font-size: clamp(30px,5vw,44px); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; transition: opacity .5s ease; }
 .landing-loader-greeting.is-visible { opacity: 1; }
+.landing-loader-mark { display: flex; gap: 6px; }
+.landing-loader-mark i { width: 18px; height: 9px; border: 2px solid var(--ink); background: var(--brutal-blue); box-shadow: 2px 2px 0 var(--ink); }
+.landing-loader-mark i:nth-child(2) { background: var(--brutal-purple); }
+.landing-loader-mark i:nth-child(3) { background: var(--brutal-orange); }
 .landing-loader.splash-leaving { pointer-events: none; animation: splash-screen-out 1s ease-in-out forwards; transform-origin: center center; }
 @keyframes splash-screen-out { to { opacity: 0; transform: translateY(-200px) scale(.5); } }
+@media (max-width: 560px) { .landing-loader-card { min-height: 205px; padding: 28px 18px; gap: 18px; }.landing-loader-kicker { font-size: 9px; letter-spacing: .1em; } }
 @media (prefers-reduced-motion: reduce) { .landing-loader-greeting { transition: none; }.landing-loader.splash-leaving { animation-duration: .01ms !important; } }
 
 /* Clearer hierarchy for the landing page's three headline metrics. */
