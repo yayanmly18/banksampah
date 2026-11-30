@@ -70,6 +70,27 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
   const [islandOpen, setIslandOpen] = useState(false)
   const [activeNav, setActiveNav] = useState('beranda')
 
+  useEffect(()=>{
+    const sectionIds=['beranda','layanan','data','analisis','tentang']
+    let frame=0
+    const updateActiveSection=()=>{
+      frame=0
+      const marker=window.scrollY+Math.min(window.innerHeight*.38,260)
+      let next='beranda'
+      sectionIds.forEach(id=>{
+        const target=document.getElementById(id)
+        if(target&&target.getBoundingClientRect().top+window.scrollY<=marker)next=id
+      })
+      if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)next='tentang'
+      setActiveNav(current=>current===next?current:next)
+    }
+    const onScroll=()=>{if(!frame)frame=window.requestAnimationFrame(updateActiveSection)}
+    updateActiveSection()
+    window.addEventListener('scroll',onScroll,{passive:true})
+    window.addEventListener('resize',onScroll)
+    return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);if(frame)window.cancelAnimationFrame(frame)}
+  },[])
+
   useGSAP((_, contextSafe) => {
     const root = landingRef.current
     if (!root) return
