@@ -840,25 +840,25 @@ function Auth({onDone,onBack}:{onDone:(role:WorkspaceRole)=>void,onBack:()=>void
 function LandingLoader({leaving=false}:{leaving?:boolean}){
   const words=['Selamat Datang.','Wilujeng Sumping.','Sugeng Rawuh.','Welcome.']
   const [wordIndex,setWordIndex]=useState(0)
-  const [wordVisible,setWordVisible]=useState(true)
+  const [cardLeaving,setCardLeaving]=useState(false)
   useEffect(()=>{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
     const timers:number[]=[]
     words.slice(1).forEach((_,index)=>{
-      const switchTimer=window.setTimeout(()=>{
-        setWordVisible(false)
-        timers.push(window.setTimeout(()=>{setWordIndex(index+1);setWordVisible(true)},150))
-      },(index+1)*400)
-      timers.push(switchTimer)
+      const switchAt=(index+1)*750
+      timers.push(window.setTimeout(()=>setCardLeaving(true),switchAt-320))
+      timers.push(window.setTimeout(()=>{setWordIndex(index+1);setCardLeaving(false)},switchAt))
     })
     return ()=>timers.forEach(window.clearTimeout)
   },[])
   return <div className={`landing-loader${leaving?' splash-leaving':''}`} role="status" aria-label="Memuat landing page EcoKarawang">
     <div className="landing-loader-card-wrap">
-      <div className="landing-loader-card">
-        <small className="landing-loader-kicker">ECO KARAWANG · BANK SAMPAH DIGITAL</small>
-        <span className={`landing-loader-greeting${wordVisible?' is-visible':''}`}>{words[wordIndex]}</span>
-        <span className="landing-loader-mark" aria-hidden="true"><i/><i/><i/></span>
+      <div key={wordIndex} className={`landing-loader-card-deal${cardLeaving?' is-leaving':''}`} data-word-index={wordIndex}>
+        <div className="landing-loader-card">
+          <small className="landing-loader-kicker">ECO KARAWANG · BANK SAMPAH DIGITAL</small>
+          <span className="landing-loader-greeting">{words[wordIndex]}</span>
+          <span className="landing-loader-mark" aria-hidden="true"><i/><i/><i/></span>
+        </div>
       </div>
     </div>
   </div>
@@ -876,8 +876,8 @@ export default function App() {
     setIsLandingLoading(true)
     setIsLandingLoaderLeaving(false)
     const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const leaveTimeout=window.setTimeout(()=>setIsLandingLoaderLeaving(true),reducedMotion?0:2100)
-    const hideTimeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:3100)
+    const leaveTimeout=window.setTimeout(()=>setIsLandingLoaderLeaving(true),reducedMotion?0:3000)
+    const hideTimeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:3800)
     return ()=>{window.clearTimeout(leaveTimeout);window.clearTimeout(hideTimeout)}
   },[view])
   const page=useMemo(()=>view==='landing'?<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth onDone={(role)=>{setWorkspaceRole(role);setView('workspace')}} onBack={()=>setView('landing')}/>:<Workspace initialRole={workspaceRole} onHome={()=>window.location.reload()}/>,[view,workspaceRole])

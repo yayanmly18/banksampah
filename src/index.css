@@ -832,23 +832,31 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 
 /* Greeting loader adapted to the site's neo-brutalist palette. */
 .landing-loader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 24px; background-color: var(--paper); background-image: radial-gradient(#0d211c30 1.3px,transparent 1.3px); background-size: 20px 20px; color: var(--ink); text-align: center; }
-.landing-loader-card-wrap { width: min(640px,calc(100% - 24px)); opacity: 0; animation: splash-card-in .72s cubic-bezier(.22,.8,.24,1) .04s forwards; }
-.landing-loader-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; width: 100%; min-height: 230px; padding: 34px 28px; border: 3px solid var(--ink); border-radius: 5px; background: var(--acid); box-shadow: 10px 10px 0 var(--ink); transform: rotate(-.6deg); animation: splash-card-float 3s ease-in-out .8s infinite alternate; }
+.landing-loader-card-wrap { width: min(640px,calc(100% - 24px)); }
+.landing-loader-card-deal { position: relative; width: 100%; isolation: isolate; opacity: 0; animation: splash-card-deal-in .48s cubic-bezier(.2,.8,.24,1) both; }
+.landing-loader-card-deal::before,.landing-loader-card-deal::after { position: absolute; inset: 0; z-index: -1; border: 3px solid var(--ink); border-radius: 5px; content: ''; }
+.landing-loader-card-deal::before { background: var(--brutal-blue); transform: translate(9px,9px) rotate(2deg); }
+.landing-loader-card-deal::after { background: var(--brutal-purple); transform: translate(5px,5px) rotate(1deg); }
+.landing-loader-card-deal.is-leaving { animation: splash-card-taken .34s cubic-bezier(.55,.05,.8,.35) forwards; }
+.landing-loader-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; width: 100%; min-height: 230px; padding: 34px 28px; border: 3px solid var(--ink); border-radius: 5px; background: var(--acid); box-shadow: 10px 10px 0 var(--ink); transform: rotate(-.6deg); animation: splash-card-float 3s ease-in-out infinite alternate; }
+.landing-loader-card-deal[data-word-index="1"] .landing-loader-card { background: var(--brutal-blue); }
+.landing-loader-card-deal[data-word-index="2"] .landing-loader-card { background: var(--brutal-purple); }
+.landing-loader-card-deal[data-word-index="3"] .landing-loader-card { background: var(--brutal-orange); }
 .landing-loader-kicker { width: 100%; padding-bottom: 12px; border-bottom: 2px solid var(--ink); color: var(--ink); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
-.landing-loader-greeting { min-height: 1.2em; opacity: 0; transform: translateY(8px); color: var(--ink); font-family: "Plus Jakarta Sans",sans-serif; font-size: clamp(30px,5vw,44px); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; transition: opacity .24s cubic-bezier(.22,.61,.36,1),transform .24s cubic-bezier(.22,.61,.36,1); }
-.landing-loader-greeting.is-visible { opacity: 1; transform: translateY(0); }
+.landing-loader-greeting { min-height: 1.2em; color: var(--ink); font-family: "Plus Jakarta Sans",sans-serif; font-size: clamp(30px,5vw,44px); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; }
 .landing-loader-mark { display: flex; gap: 6px; }
 .landing-loader-mark i { width: 18px; height: 9px; border: 2px solid var(--ink); background: var(--brutal-blue); box-shadow: 2px 2px 0 var(--ink); }
 .landing-loader-mark i:nth-child(2) { background: var(--brutal-purple); }
 .landing-loader-mark i:nth-child(3) { background: var(--brutal-orange); }
 .landing-loader.splash-leaving { pointer-events: none; animation: splash-background-out .72s ease-in forwards; }
-.landing-loader.splash-leaving .landing-loader-card-wrap { animation: splash-card-out .68s cubic-bezier(.22,.61,.36,1) forwards; }
-@keyframes splash-card-in { from { opacity: 0; transform: translateY(22px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.landing-loader.splash-leaving .landing-loader-card-deal:not(.is-leaving) { animation: splash-final-card-out .72s cubic-bezier(.22,.61,.36,1) forwards; }
+@keyframes splash-card-deal-in { from { opacity: 0; transform: translate(-100px,58px) rotate(-12deg) scale(.84); } to { opacity: 1; transform: translate(0,0) rotate(0) scale(1); } }
+@keyframes splash-card-taken { to { opacity: 0; transform: translate(145px,-80px) rotate(16deg) scale(.82); } }
 @keyframes splash-card-float { from { transform: translateY(0) rotate(-.6deg); box-shadow: 10px 10px 0 var(--ink); } to { transform: translateY(-5px) rotate(.25deg); box-shadow: 12px 14px 0 var(--ink); } }
-@keyframes splash-card-out { to { opacity: 0; transform: translateY(-24px) scale(1.025); } }
+@keyframes splash-final-card-out { to { opacity: 0; transform: translateY(-32px) scale(.94); } }
 @keyframes splash-background-out { to { opacity: 0; } }
 @media (max-width: 560px) { .landing-loader-card { min-height: 205px; padding: 28px 18px; gap: 18px; }.landing-loader-kicker { font-size: 9px; letter-spacing: .1em; } }
-@media (prefers-reduced-motion: reduce) { .landing-loader-card-wrap,.landing-loader-card { animation: none !important; opacity: 1; transform: none; }.landing-loader-greeting { transition: none; transform: none; }.landing-loader.splash-leaving { animation-duration: .01ms !important; }.landing-loader.splash-leaving .landing-loader-card-wrap { animation-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) { .landing-loader-card-deal,.landing-loader-card { animation: none !important; opacity: 1; transform: none; }.landing-loader.splash-leaving { animation-duration: .01ms !important; }.landing-loader.splash-leaving .landing-loader-card-deal { animation-duration: .01ms !important; } }
 
 /* Clearer hierarchy for the landing page's three headline metrics. */
 .landing .public-stats { min-height: 156px; height: auto; align-items: stretch; }
