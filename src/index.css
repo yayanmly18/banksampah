@@ -837,8 +837,19 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 .truck-scene { position: relative; width: min(560px, 88vw); height: 152px; overflow: hidden; border-bottom: 3px solid #20211d; }
 .loader-truck { position: absolute; bottom: 7px; left: 0; width: 176px; height: 91px; opacity: 0; animation: loader-truck-drive 4.2s cubic-bezier(.45,0,.55,1) both; }
 .loader-truck-bucket { position: absolute; z-index: 1; left: 4px; top: 10px; width: 103px; height: 48px; border: 3px solid #20211d; border-radius: 5px 5px 3px 15px; background: repeating-linear-gradient(90deg,#f0a044 0 14px,#dc8731 14px 17px); transform-origin: 21% 100%; animation: loader-dump 4.2s ease-in-out both; }
-.loader-truck-dirt { position: absolute; z-index: 2; top: 14px; left: 17px; width: 67px; height: 22px; border-radius: 55% 45% 0 0; background: #74513c; clip-path: polygon(0 100%,14% 37%,31% 64%,52% 0,70% 48%,86% 22%,100% 100%); animation: loader-dirt-dump 4.2s ease-in-out both; }
-.loader-truck-spill { position: absolute; z-index: 0; bottom: 8px; left: -7px; width: 72px; height: 23px; border-radius: 55% 45% 15% 15%; background: #74513c; clip-path: polygon(0 100%,12% 57%,28% 69%,43% 15%,58% 53%,73% 0,88% 44%,100% 100%); opacity: 0; transform: translate(22px,-17px) scale(.25); transform-origin: center bottom; animation: loader-ground-spill 4.2s ease-in-out both; }
+.loader-trash-load { position: absolute; z-index: 2; top: 8px; left: 22px; width: 64px; height: 35px; animation: loader-trash-load-dump 4.2s ease-in-out both; }
+.trash-item { position: absolute; display: block; border: 2px solid #20211d; box-shadow: 1px 1px 0 #20211d; }
+.trash-bottle { left: 1px; top: 7px; width: 13px; height: 26px; border-radius: 4px 4px 3px 3px; background: linear-gradient(90deg,#62c9a0,#a5efc2 48%,#36a87e); transform: rotate(-14deg); }
+.trash-bottle:before { position: absolute; top: -6px; left: 3px; width: 5px; height: 5px; border: 1px solid #20211d; border-radius: 2px 2px 0 0; background: #62c9a0; content: ''; }
+.trash-can { left: 19px; top: 12px; width: 15px; height: 19px; border-radius: 4px 4px 3px 3px; background: linear-gradient(90deg,#9da8a4,#e5e7d9 55%,#89948f); transform: rotate(8deg); }
+.trash-can:before { position: absolute; top: 1px; left: 2px; width: 7px; height: 2px; border-top: 1px solid #20211d; content: ''; }
+.trash-cardboard { left: 39px; top: 14px; width: 21px; height: 16px; border-radius: 2px; background: linear-gradient(135deg,#e5b765 0 46%,#bd8745 47% 53%,#d6a458 54%); transform: rotate(-8deg); }
+.trash-paper { left: 25px; top: 1px; width: 18px; height: 12px; background: #fff9e8; clip-path: polygon(0 15%,83% 0,100% 82%,18% 100%); transform: rotate(-12deg); }
+.loader-trash-spill { position: absolute; z-index: 2; bottom: 7px; left: -5px; width: 78px; height: 36px; opacity: 0; transform: translate(22px,-17px) scale(.25); transform-origin: center bottom; animation: loader-ground-spill 4.2s ease-in-out both; }
+.loader-trash-spill .trash-bottle { left: 5px; top: 8px; transform: rotate(-55deg); }
+.loader-trash-spill .trash-can { left: 28px; top: 16px; transform: rotate(64deg); }
+.loader-trash-spill .trash-paper { left: 46px; top: 6px; transform: rotate(18deg); }
+.loader-trash-spill .trash-cardboard { left: 48px; top: 21px; transform: rotate(-9deg); }
 .loader-truck-base { position: absolute; bottom: 15px; left: 33px; width: 119px; height: 17px; border: 3px solid #20211d; border-radius: 4px; background: #e9674f; }
 .loader-truck-front { position: absolute; right: 1px; bottom: 15px; width: 49px; height: 66px; border: 3px solid #20211d; border-radius: 15px 15px 5px 4px; background: #e9674f; }
 .loader-truck-front:before { position: absolute; top: 10px; left: 7px; width: 29px; height: 22px; border: 2px solid #20211d; border-radius: 7px 7px 2px 2px; background: #b9e6dd; content: ''; }
@@ -851,11 +862,11 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 .loader-state { position: relative; min-width: 110px; height: 24px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
 .loader-state span,.loader-state b { position: absolute; inset: 0; animation: loader-state-out 4.2s both; }
 .loader-state b { opacity: 0; animation: loader-state-in .25s 3.55s both; }
-@media (max-width: 560px) { .loader-truck { animation-name: loader-truck-drive-mobile; }.loader-truck-bucket,.loader-truck-dirt,.loader-truck-spill { animation-duration: 4.2s; } }
+@media (max-width: 560px) { .loader-truck { animation-name: loader-truck-drive-mobile; }.loader-truck-bucket,.loader-trash-load,.loader-trash-spill { animation-duration: 4.2s; } }
 @keyframes loader-truck-drive { 0%,8% { opacity: 0; transform: translateX(-210px); } 18%,72% { opacity: 1; transform: translateX(175px); } 84% { opacity: 1; transform: translateX(205px); } 100% { opacity: 0; transform: translateX(620px); } }
 @keyframes loader-truck-drive-mobile { 0%,8% { opacity: 0; transform: translateX(-180px) scale(.78); } 18%,72% { opacity: 1; transform: translateX(90px) scale(.78); } 84% { opacity: 1; transform: translateX(110px) scale(.78); } 100% { opacity: 0; transform: translateX(420px) scale(.78); } }
 @keyframes loader-dump { 0%,34%,68%,100% { transform: rotate(0); } 42%,59% { transform: rotate(-29deg); } }
-@keyframes loader-dirt-dump { 0%,37% { opacity: 1; transform: translate(0,0) scale(1); } 47%,60% { opacity: 0; transform: translate(-28px,27px) scale(.5); } 68%,100% { opacity: 0; } }
+@keyframes loader-trash-load-dump { 0%,37% { opacity: 1; transform: translate(0,0); } 48%,60% { opacity: 0; transform: translate(-30px,25px) rotate(-25deg); } 68%,100% { opacity: 0; } }
 @keyframes loader-ground-spill { 0%,39% { opacity: 0; transform: translate(22px,-17px) scale(.25); } 48% { opacity: 1; transform: translate(4px,-1px) scale(1.05); } 56%,72% { opacity: 1; transform: translate(0,0) scale(1); } 84%,100% { opacity: 0; transform: translate(0,5px) scale(.8); } }
 @keyframes loader-wheel-spin { to { transform: rotate(1turn); } }
 @keyframes loader-fill { to { transform: scaleX(1); } }

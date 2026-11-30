@@ -840,7 +840,7 @@ function LandingLoader(){
   return <div className="landing-loader" role="status" aria-label="Memuat landing page EcoKarawang">
     <div className="landing-loader-brand"><span className="loader-brand-mark"><Icon name="leaf" size={17}/></span><b>ECOKRWNG</b></div>
     <div className="truck-scene" aria-hidden="true">
-      <div className="loader-truck"><div className="loader-truck-dirt"/><div className="loader-truck-bucket"/><div className="loader-truck-spill"/><div className="loader-truck-base"/><div className="loader-truck-front"><i/></div><div className="loader-wheel loader-wheel-back"/><div className="loader-wheel loader-wheel-mid"/><div className="loader-wheel loader-wheel-front"/></div>
+      <div className="loader-truck"><div className="loader-trash-load"><i className="trash-item trash-bottle"/><i className="trash-item trash-can"/><i className="trash-item trash-cardboard"/></div><div className="loader-truck-bucket"/><div className="loader-trash-spill"><i className="trash-item trash-bottle"/><i className="trash-item trash-can"/><i className="trash-item trash-paper"/><i className="trash-item trash-cardboard"/></div><div className="loader-truck-base"/><div className="loader-truck-front"><i/></div><div className="loader-wheel loader-wheel-back"/><div className="loader-wheel loader-wheel-mid"/><div className="loader-wheel loader-wheel-front"/></div>
     </div>
     <div className="loader-progress"><div className="loader-progress-box"><i/></div><div className="loader-state"><span>Memuat...</span><b>Siap!</b></div></div>
   </div>
