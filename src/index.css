@@ -1489,6 +1489,60 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
   .scenario-page .projection-main { padding: 14px; }
   .scenario-page .projection-main b { font-size: 23px; }
 }
+.dashboard-skeleton { display: grid; gap: 16px; min-width: 0; }
+.shimmer-block { position: relative; display: block; overflow: hidden; border: 1px solid var(--ink); border-radius: 2px; background: #e5e6dc; }
+.shimmer-block::after { position: absolute; inset: 0; content: ""; transform: translateX(-110%); background: linear-gradient(105deg, transparent 25%, #ffffffbd 48%, transparent 72%); animation: dashboard-skeleton-shimmer 1.25s ease-in-out infinite; }
+.skeleton-page-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 85px; }
+.skeleton-page-head > div:first-child { display: grid; gap: 9px; width: min(560px, 70%); }
+.skeleton-page-head .sk-kicker { width: 125px; height: 10px; background: var(--acid); }
+.skeleton-page-head .sk-title { width: min(330px, 76%); height: 30px; }
+.skeleton-page-head .sk-description { width: min(470px, 95%); height: 12px; }
+.skeleton-actions { display: flex; gap: 9px; }
+.skeleton-actions i { width: 106px; height: 38px; background: var(--acid); }
+.dashboard-skeleton .skeleton-card { min-width: 0; padding: 15px; border: 3px solid var(--ink); border-radius: 3px; background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+.skeleton-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.skeleton-customer .skeleton-kpis,
+.skeleton-intelligence .skeleton-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.skeleton-kpi { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 8px 10px; }
+.skeleton-kpi .sk-icon { grid-row: span 2; width: 38px; height: 38px; background: var(--acid); }
+.skeleton-kpi .sk-label { width: 82%; height: 9px; }
+.skeleton-kpi .sk-value { width: 68%; height: 19px; }
+.skeleton-kpi .sk-caption { grid-column: 2; width: 60%; height: 8px; }
+.skeleton-quick-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.skeleton-quick { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 8px 10px; }
+.skeleton-quick .sk-icon { grid-row: span 2; width: 38px; height: 38px; background: var(--brutal-blue); }
+.skeleton-quick .sk-quick-title { width: 72%; height: 12px; }
+.skeleton-quick .sk-caption { width: 90%; height: 8px; }
+.skeleton-panels { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, .9fr); gap: 14px; }
+.skeleton-chart,
+.skeleton-summary { min-height: 250px; }
+.skeleton-panel-title { width: 48%; height: 15px; margin-bottom: 9px; background: var(--acid); }
+.skeleton-panel-subtitle { width: 34%; height: 9px; margin-bottom: 20px; }
+.skeleton-chart .sk-chart-area { width: 100%; height: 165px; background-color: #f0f0e8; background-image: linear-gradient(#1111110d 1px, transparent 1px), linear-gradient(90deg, #1111110d 1px, transparent 1px); background-size: 100% 40px, 64px 100%; }
+.skeleton-summary { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.skeleton-summary .sk-panel-title { align-self: flex-start; width: 62%; }
+.skeleton-summary .sk-summary-ring { width: 96px; height: 96px; border: 10px solid #dce1d2; border-right-color: var(--acid); border-radius: 50%; background: transparent; }
+.skeleton-summary .sk-summary-line { width: 78%; height: 10px; }
+.skeleton-summary .sk-summary-line.short { width: 54%; }
+.skeleton-activity { display: grid; gap: 10px; }
+.skeleton-activity .sk-panel-title { width: 36%; margin: 0 0 2px; }
+.skeleton-activity .sk-table-row { width: 100%; height: 29px; }
+@keyframes dashboard-skeleton-shimmer { to { transform: translateX(110%); } }
+@media (max-width: 780px) {
+  .dashboard-skeleton { gap: 12px; }
+  .skeleton-page-head { align-items: flex-start; min-height: 66px; }
+  .skeleton-page-head > div:first-child { width: 100%; }
+  .skeleton-actions { display: none; }
+  .skeleton-kpis,
+  .skeleton-customer .skeleton-kpis,
+  .skeleton-intelligence .skeleton-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .skeleton-quick-actions { grid-template-columns: 1fr; gap: 9px; }
+  .skeleton-panels { grid-template-columns: 1fr; gap: 10px; }
+  .skeleton-chart { min-height: 220px; }
+  .skeleton-chart .sk-chart-area { height: 125px; }
+  .skeleton-summary { min-height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) { .shimmer-block::after { animation: none; } }
 .sidebar nav::-webkit-scrollbar { width: 4px; }
 .sidebar nav::-webkit-scrollbar-track { background: transparent; }
 .sidebar nav::-webkit-scrollbar-thumb { border: 1px solid transparent; border-radius: 4px; background: #557268; background-clip: padding-box; }

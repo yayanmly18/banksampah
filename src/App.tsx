@@ -486,6 +486,18 @@ const intelligenceNav = [
 
 type WorkspaceRole = 'admin' | 'customer' | 'intelligence'
 
+function DashboardSkeleton({role}:{role:WorkspaceRole}){
+ const isAdmin=role==='admin'
+ const metrics=Array.from({length:isAdmin?5:4},(_,i)=>i)
+ return <div className={`dashboard-skeleton skeleton-${role}`} role="status" aria-label="Memuat dashboard">
+  <div className="skeleton-page-head"><div><i className="shimmer-block sk-kicker"/><i className="shimmer-block sk-title"/><i className="shimmer-block sk-description"/></div><div className="skeleton-actions"><i className="shimmer-block"/><i className="shimmer-block"/></div></div>
+  <div className="skeleton-kpis">{metrics.map(i=><div className="skeleton-card skeleton-kpi" key={i}><i className="shimmer-block sk-icon"/><i className="shimmer-block sk-label"/><i className="shimmer-block sk-value"/><i className="shimmer-block sk-caption"/></div>)}</div>
+  {role==='customer'&&<div className="skeleton-quick-actions">{[0,1,2].map(i=><div className="skeleton-card skeleton-quick" key={i}><i className="shimmer-block sk-icon"/><i className="shimmer-block sk-quick-title"/><i className="shimmer-block sk-caption"/></div>)}</div>}
+  <div className="skeleton-panels"><div className="skeleton-card skeleton-chart"><i className="shimmer-block sk-panel-title"/><i className="shimmer-block sk-panel-subtitle"/><i className="shimmer-block sk-chart-area"/></div><div className="skeleton-card skeleton-summary"><i className="shimmer-block sk-panel-title"/><i className="shimmer-block sk-summary-ring"/><i className="shimmer-block sk-summary-line"/><i className="shimmer-block sk-summary-line short"/></div></div>
+  <div className="skeleton-card skeleton-activity"><i className="shimmer-block sk-panel-title"/>{[0,1,2].map(i=><i className="shimmer-block sk-table-row" key={i}/>)}</div>
+ </div>
+}
+
 function Workspace({ initialRole='admin', onHome }: { initialRole?:WorkspaceRole, onHome:()=>void }) {
   const workspaceRef = useRef<HTMLDivElement>(null)
   const [role,setRole] = useState(initialRole)
@@ -498,6 +510,12 @@ function Workspace({ initialRole='admin', onHome }: { initialRole?:WorkspaceRole
   const [notificationsOpen,setNotificationsOpen] = useState(false)
   const [hasUnread,setHasUnread] = useState(true)
   const notificationsRef = useRef<HTMLDivElement>(null)
+  const [isDashboardLoading,setIsDashboardLoading] = useState(true)
+
+  useEffect(()=>{
+    const timeout=window.setTimeout(()=>setIsDashboardLoading(false),750)
+    return ()=>window.clearTimeout(timeout)
+  },[])
 
   useEffect(()=>{
     const focusSearch=(event:KeyboardEvent)=>{
@@ -579,7 +597,7 @@ function Workspace({ initialRole='admin', onHome }: { initialRole?:WorkspaceRole
     </aside>
     <div className={`workspace-main ${collapsed?'sidebar-collapsed':''}`}>
       <header className="topbar"><button className="mobile-menu" aria-label="Buka menu" onClick={()=>setMobile(true)}><Icon name="menu"/></button><div className="crumb"><span>{role==='customer'?'Portal Nasabah':role==='admin'?'Administrator':'Environmental Intelligence'}</span><b>/</b><strong>{page}</strong></div><div className="top-actions"><form className="top-search" role="search" onSubmit={event=>event.preventDefault()}><Icon name="search" size={18}/><input ref={searchRef} type="search" aria-label="Cari di dashboard" placeholder="Cari apa saja..." value={searchText} onChange={event=>setSearchText(event.target.value)}/><kbd>Ctrl K</kbd></form><div className="notification-menu" ref={notificationsRef}><button type="button" className="icon-button" aria-label="Notifikasi" aria-expanded={notificationsOpen} aria-haspopup="dialog" onClick={()=>setNotificationsOpen(!notificationsOpen)}><Icon name="bell" size={19}/>{hasUnread&&<i/>}</button>{notificationsOpen&&<div className="notification-popover" role="dialog" aria-label="Notifikasi"><div className="notification-header"><div><small>PUSAT NOTIFIKASI</small><b>Notifikasi</b></div><button type="button" disabled={!hasUnread} onClick={()=>setHasUnread(false)}>Tandai dibaca</button></div><div className="notification-list">{topNotifications.map(([icon,title,detail,color],index)=><article className={hasUnread&&index===0?'unread':''} key={title}><span className={`icon-tile ${color}`}><Icon name={icon} size={17}/></span><div><b>{title}</b><small>{detail}</small></div>{hasUnread&&index===0&&<i/>}</article>)}</div><button type="button" className="notification-footer" onClick={()=>{setNotificationsOpen(false);setPage(role==='customer'?'Riwayat Transaksi':role==='admin'?'Transaksi Setoran':'Overview Intelligence')}}>Lihat semua aktivitas <Icon name="arrow" size={15}/></button></div>}</div><div className="profile"><span>{role==='customer'?'YS':'AR'}</span><div><b>{role==='customer'?'Yayan Suherman':'Aulia Rahman'}</b><small>{role==='customer'?'Nasabah aktif':'Super Administrator'}</small></div></div></div></header>
-      <div className="page-wrap">{renderPage(role,page,setPage)}</div>
+      <div className="page-wrap">{isDashboardLoading&&['Dashboard','Beranda','Overview Intelligence'].includes(page)?<DashboardSkeleton role={role}/>:renderPage(role,page,setPage)}</div>
     </div>
   </div>
 }
