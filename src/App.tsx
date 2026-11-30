@@ -848,16 +848,18 @@ function LandingLoader({leaving=false}:{leaving?:boolean}){
       const switchTimer=window.setTimeout(()=>{
         setWordVisible(false)
         timers.push(window.setTimeout(()=>{setWordIndex(index+1);setWordVisible(true)},150))
-      },(index+1)*300)
+      },(index+1)*400)
       timers.push(switchTimer)
     })
     return ()=>timers.forEach(window.clearTimeout)
   },[])
   return <div className={`landing-loader${leaving?' splash-leaving':''}`} role="status" aria-label="Memuat landing page EcoKarawang">
-    <div className="landing-loader-card">
-      <small className="landing-loader-kicker">ECO KARAWANG · BANK SAMPAH DIGITAL</small>
-      <span className={`landing-loader-greeting${wordVisible?' is-visible':''}`}>{words[wordIndex]}</span>
-      <span className="landing-loader-mark" aria-hidden="true"><i/><i/><i/></span>
+    <div className="landing-loader-card-wrap">
+      <div className="landing-loader-card">
+        <small className="landing-loader-kicker">ECO KARAWANG · BANK SAMPAH DIGITAL</small>
+        <span className={`landing-loader-greeting${wordVisible?' is-visible':''}`}>{words[wordIndex]}</span>
+        <span className="landing-loader-mark" aria-hidden="true"><i/><i/><i/></span>
+      </div>
     </div>
   </div>
 }
