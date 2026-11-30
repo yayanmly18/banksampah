@@ -840,7 +840,7 @@ function LandingLoader(){
   return <div className="landing-loader" role="status" aria-label="Memuat landing page EcoKarawang">
     <div className="landing-loader-brand"><span className="loader-brand-mark"><Icon name="leaf" size={17}/></span><b>ECOKRWNG</b></div>
     <div className="truck-scene" aria-hidden="true">
-      {[0,1].map((truck)=><div className={`loader-truck loader-truck-${truck}`} key={truck}><div className="loader-truck-dirt"/><div className="loader-truck-bucket"/><div className="loader-truck-base"/><div className="loader-truck-front"><i/></div><div className="loader-wheel loader-wheel-back"/><div className="loader-wheel loader-wheel-mid"/><div className="loader-wheel loader-wheel-front"/></div>)}
+      <div className="loader-truck"><div className="loader-truck-dirt"/><div className="loader-truck-bucket"/><div className="loader-truck-spill"/><div className="loader-truck-base"/><div className="loader-truck-front"><i/></div><div className="loader-wheel loader-wheel-back"/><div className="loader-wheel loader-wheel-mid"/><div className="loader-wheel loader-wheel-front"/></div>
     </div>
     <div className="loader-progress"><div className="loader-progress-box"><i/></div><div className="loader-state"><span>Memuat...</span><b>Siap!</b></div></div>
   </div>
@@ -856,7 +856,7 @@ export default function App() {
     if(view!=='landing'){setIsLandingLoading(false);return}
     setIsLandingLoading(true)
     const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const timeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:2600)
+    const timeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:4200)
     return ()=>window.clearTimeout(timeout)
   },[view])
   const page=useMemo(()=>view==='landing'?<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth onDone={(role)=>{setWorkspaceRole(role);setView('workspace')}} onBack={()=>setView('landing')}/>:<Workspace initialRole={workspaceRole} onHome={()=>window.location.reload()}/>,[view,workspaceRole])
