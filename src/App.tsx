@@ -498,11 +498,22 @@ function DashboardSkeleton({role}:{role:WorkspaceRole}){
  </div>
 }
 
+function MenuSkeleton({page}:{page:string}){
+ const gridPages=['Jenis & Tarif Sampah','Laporan','Environmental Open Data','Lokasi ATM'].includes(page)
+ const settingsPage=['Profil Nasabah','Pengaturan Sistem','Pengaturan'].includes(page)
+ return <div className={`menu-skeleton${gridPages?' menu-skeleton-grid':''}${settingsPage?' menu-skeleton-settings':''}`} role="status" aria-label={`Memuat ${page}`}>
+  <div className="skeleton-page-head"><div><i className="shimmer-block sk-kicker"/><i className="shimmer-block sk-title"/><i className="shimmer-block sk-description"/></div><div className="skeleton-actions"><i className="shimmer-block"/><i className="shimmer-block"/></div></div>
+  {!settingsPage&&<div className="menu-skeleton-metrics">{[0,1,2,3].map(i=><div className="skeleton-card" key={i}><i className="shimmer-block sk-label"/><i className="shimmer-block sk-value"/><i className="shimmer-block sk-caption"/></div>)}</div>}
+  <div className="menu-skeleton-content"><div className="skeleton-card menu-skeleton-main"><div className="menu-skeleton-toolbar"><i className="shimmer-block"/><i className="shimmer-block"/><i className="shimmer-block"/></div>{gridPages?<div className="menu-skeleton-cards">{[0,1,2,3].map(i=><div className="skeleton-card" key={i}><i className="shimmer-block sk-icon"/><i className="shimmer-block sk-panel-title"/><i className="shimmer-block sk-description"/><i className="shimmer-block sk-caption"/></div>)}</div>:<div className="menu-skeleton-rows">{[0,1,2,3,4].map(i=><i className="shimmer-block" key={i}/>)}</div>}</div><div className="skeleton-card menu-skeleton-aside"><i className="shimmer-block sk-panel-title"/><i className="shimmer-block sk-summary-ring"/><i className="shimmer-block sk-summary-line"/><i className="shimmer-block sk-summary-line short"/></div></div>
+ </div>
+}
+
 function Workspace({ initialRole='admin', onHome }: { initialRole?:WorkspaceRole, onHome:()=>void }) {
   const workspaceRef = useRef<HTMLDivElement>(null)
   const [role,setRole] = useState(initialRole)
   const nav = role==='admin'?adminNav:role==='customer'?customerNav:intelligenceNav
   const [page,setPage] = useState(nav[0][0])
+  const [isPageLoading,setIsPageLoading] = useState(true)
   const [mobile,setMobile] = useState(false)
   const [collapsed,setCollapsed] = useState(false)
   const [searchText,setSearchText] = useState('')
@@ -510,12 +521,16 @@ function Workspace({ initialRole='admin', onHome }: { initialRole?:WorkspaceRole
   const [notificationsOpen,setNotificationsOpen] = useState(false)
   const [hasUnread,setHasUnread] = useState(true)
   const notificationsRef = useRef<HTMLDivElement>(null)
-  const [isDashboardLoading,setIsDashboardLoading] = useState(true)
-
   useEffect(()=>{
-    const timeout=window.setTimeout(()=>setIsDashboardLoading(false),750)
+    const timeout=window.setTimeout(()=>setIsPageLoading(false),['Dashboard','Beranda','Overview Intelligence'].includes(page)?700:430)
     return ()=>window.clearTimeout(timeout)
-  },[])
+  },[page,role])
+
+  const navigatePage=(nextPage:string)=>{
+    if(nextPage===page)return
+    setIsPageLoading(true)
+    setPage(nextPage)
+  }
 
   useEffect(()=>{
     const focusSearch=(event:KeyboardEvent)=>{
@@ -592,12 +607,12 @@ function Workspace({ initialRole='admin', onHome }: { initialRole?:WorkspaceRole
   return <div className="workspace" ref={workspaceRef}>
     <aside className={`sidebar ${mobile?'open':''} ${collapsed?'collapsed':''}`}>
       <div className="side-brand"><Logo light/><button className="sidebar-collapse" title={collapsed?'Perlebar sidebar':'Kecilkan sidebar'} aria-label={collapsed?'Perlebar sidebar':'Kecilkan sidebar'} aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d={collapsed?'M8 4v16':'M10 4v16'}/><path d="M5.5 8h1M5.5 12h1M5.5 16h1"/></svg></button><button className="sidebar-close" aria-label="Tutup menu" onClick={()=>setMobile(false)}><Icon name="close"/></button></div>
-      <nav>{nav.map(([label,icon])=><button key={label} title={collapsed?label:undefined} aria-label={label} className={page===label?'active':''} onClick={()=>{setPage(label);setMobile(false)}}><Icon name={icon}/><span>{label}</span>{page===label&&<i/>}</button>)}</nav>
+      <nav>{nav.map(([label,icon])=><button key={label} title={collapsed?label:undefined} aria-label={label} className={page===label?'active':''} onClick={()=>{navigatePage(label);setMobile(false)}}><Icon name={icon}/><span>{label}</span>{page===label&&<i/>}</button>)}</nav>
       <button className="logout" onClick={onHome}><Icon name="logout"/><span>Kembali ke situs</span></button>
     </aside>
     <div className={`workspace-main ${collapsed?'sidebar-collapsed':''}`}>
-      <header className="topbar"><button className="mobile-menu" aria-label="Buka menu" onClick={()=>setMobile(true)}><Icon name="menu"/></button><div className="crumb"><span>{role==='customer'?'Portal Nasabah':role==='admin'?'Administrator':'Environmental Intelligence'}</span><b>/</b><strong>{page}</strong></div><div className="top-actions"><form className="top-search" role="search" onSubmit={event=>event.preventDefault()}><Icon name="search" size={18}/><input ref={searchRef} type="search" aria-label="Cari di dashboard" placeholder="Cari apa saja..." value={searchText} onChange={event=>setSearchText(event.target.value)}/><kbd>Ctrl K</kbd></form><div className="notification-menu" ref={notificationsRef}><button type="button" className="icon-button" aria-label="Notifikasi" aria-expanded={notificationsOpen} aria-haspopup="dialog" onClick={()=>setNotificationsOpen(!notificationsOpen)}><Icon name="bell" size={19}/>{hasUnread&&<i/>}</button>{notificationsOpen&&<div className="notification-popover" role="dialog" aria-label="Notifikasi"><div className="notification-header"><div><small>PUSAT NOTIFIKASI</small><b>Notifikasi</b></div><button type="button" disabled={!hasUnread} onClick={()=>setHasUnread(false)}>Tandai dibaca</button></div><div className="notification-list">{topNotifications.map(([icon,title,detail,color],index)=><article className={hasUnread&&index===0?'unread':''} key={title}><span className={`icon-tile ${color}`}><Icon name={icon} size={17}/></span><div><b>{title}</b><small>{detail}</small></div>{hasUnread&&index===0&&<i/>}</article>)}</div><button type="button" className="notification-footer" onClick={()=>{setNotificationsOpen(false);setPage(role==='customer'?'Riwayat Transaksi':role==='admin'?'Transaksi Setoran':'Overview Intelligence')}}>Lihat semua aktivitas <Icon name="arrow" size={15}/></button></div>}</div><div className="profile"><span>{role==='customer'?'YS':'AR'}</span><div><b>{role==='customer'?'Yayan Suherman':'Aulia Rahman'}</b><small>{role==='customer'?'Nasabah aktif':'Super Administrator'}</small></div></div></div></header>
-      <div className="page-wrap">{isDashboardLoading&&['Dashboard','Beranda','Overview Intelligence'].includes(page)?<DashboardSkeleton role={role}/>:renderPage(role,page,setPage)}</div>
+      <header className="topbar"><button className="mobile-menu" aria-label="Buka menu" onClick={()=>setMobile(true)}><Icon name="menu"/></button><div className="crumb"><span>{role==='customer'?'Portal Nasabah':role==='admin'?'Administrator':'Environmental Intelligence'}</span><b>/</b><strong>{page}</strong></div><div className="top-actions"><form className="top-search" role="search" onSubmit={event=>event.preventDefault()}><Icon name="search" size={18}/><input ref={searchRef} type="search" aria-label="Cari di dashboard" placeholder="Cari apa saja..." value={searchText} onChange={event=>setSearchText(event.target.value)}/><kbd>Ctrl K</kbd></form><div className="notification-menu" ref={notificationsRef}><button type="button" className="icon-button" aria-label="Notifikasi" aria-expanded={notificationsOpen} aria-haspopup="dialog" onClick={()=>setNotificationsOpen(!notificationsOpen)}><Icon name="bell" size={19}/>{hasUnread&&<i/>}</button>{notificationsOpen&&<div className="notification-popover" role="dialog" aria-label="Notifikasi"><div className="notification-header"><div><small>PUSAT NOTIFIKASI</small><b>Notifikasi</b></div><button type="button" disabled={!hasUnread} onClick={()=>setHasUnread(false)}>Tandai dibaca</button></div><div className="notification-list">{topNotifications.map(([icon,title,detail,color],index)=><article className={hasUnread&&index===0?'unread':''} key={title}><span className={`icon-tile ${color}`}><Icon name={icon} size={17}/></span><div><b>{title}</b><small>{detail}</small></div>{hasUnread&&index===0&&<i/>}</article>)}</div><button type="button" className="notification-footer" onClick={()=>{setNotificationsOpen(false);navigatePage(role==='customer'?'Riwayat Transaksi':role==='admin'?'Transaksi Setoran':'Overview Intelligence')}}>Lihat semua aktivitas <Icon name="arrow" size={15}/></button></div></div><div className="profile"><span>{role==='customer'?'YS':'AR'}</span><div><b>{role==='customer'?'Yayan Suherman':'Aulia Rahman'}</b><small>{role==='customer'?'Nasabah aktif':'Super Administrator'}</small></div></div></div></header>
+      <div className="page-wrap">{isPageLoading?(['Dashboard','Beranda','Overview Intelligence'].includes(page)?<DashboardSkeleton role={role}/>:<MenuSkeleton page={page}/>):renderPage(role,page,navigatePage)}</div>
     </div>
   </div>
 }

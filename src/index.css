@@ -1527,6 +1527,29 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 .skeleton-activity { display: grid; gap: 10px; }
 .skeleton-activity .sk-panel-title { width: 36%; margin: 0 0 2px; }
 .skeleton-activity .sk-table-row { width: 100%; height: 29px; }
+.menu-skeleton { display: grid; gap: 16px; min-width: 0; }
+.menu-skeleton-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.menu-skeleton-metrics > .skeleton-card { display: grid; gap: 10px; min-height: 102px; align-content: center; }
+.menu-skeleton-metrics .sk-label { width: 54%; height: 9px; }
+.menu-skeleton-metrics .sk-value { width: 68%; height: 22px; }
+.menu-skeleton-metrics .sk-caption { width: 42%; height: 8px; }
+.menu-skeleton-content { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(220px, .8fr); gap: 14px; align-items: stretch; }
+.menu-skeleton-main { min-width: 0; min-height: 270px; }
+.menu-skeleton-toolbar { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(100px, .45fr) minmax(100px, .45fr); gap: 9px; margin-bottom: 18px; }
+.menu-skeleton-toolbar i { height: 38px; background: #fff; }
+.menu-skeleton-rows { display: grid; gap: 10px; }
+.menu-skeleton-rows i { height: 31px; background: #f0f0e8; }
+.menu-skeleton-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.menu-skeleton-cards > .skeleton-card { display: grid; gap: 10px; min-height: 130px; align-content: center; box-shadow: 2px 2px 0 var(--ink); }
+.menu-skeleton-cards .sk-icon { width: 34px; height: 34px; background: var(--acid); }
+.menu-skeleton-cards .sk-panel-title { width: 75%; height: 13px; margin: 0; }
+.menu-skeleton-cards .sk-description { width: 95%; height: 9px; }
+.menu-skeleton-cards .sk-caption { width: 50%; height: 8px; }
+.menu-skeleton-aside { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; min-height: 270px; }
+.menu-skeleton-aside .sk-panel-title { width: 70%; height: 14px; margin: 0 0 5px; }
+.menu-skeleton-aside .sk-summary-ring { width: 88px; height: 88px; border: 10px solid #dce1d2; border-right-color: var(--acid); border-radius: 50%; background: transparent; }
+.menu-skeleton-aside .sk-summary-line { width: 80%; height: 10px; }
+.menu-skeleton-aside .sk-summary-line.short { width: 54%; }
 @keyframes dashboard-skeleton-shimmer { to { transform: translateX(110%); } }
 @media (max-width: 780px) {
   .dashboard-skeleton { gap: 12px; }
@@ -1541,6 +1564,11 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
   .skeleton-chart { min-height: 220px; }
   .skeleton-chart .sk-chart-area { height: 125px; }
   .skeleton-summary { min-height: 200px; }
+  .menu-skeleton { gap: 12px; }
+  .menu-skeleton-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .menu-skeleton-content { grid-template-columns: 1fr; gap: 10px; }
+  .menu-skeleton-main { min-height: 230px; }
+  .menu-skeleton-aside { min-height: 180px; }
 }
 @media (prefers-reduced-motion: reduce) { .shimmer-block::after { animation: none; } }
 .sidebar nav::-webkit-scrollbar { width: 4px; }
