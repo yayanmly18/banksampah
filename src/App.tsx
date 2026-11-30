@@ -121,7 +121,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
 
         gsap.from(targets, {
           autoAlpha: 0,
-          y: 24,
+          y: triggerSelector === '.public-stats' ? 0 : 24,
           duration: .65,
           stagger: triggerSelector === '.public-stats' ? 0 : .1,
           ease: 'power2.out',
