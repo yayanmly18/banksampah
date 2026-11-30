@@ -839,27 +839,23 @@ function Auth({onDone,onBack}:{onDone:(role:WorkspaceRole)=>void,onBack:()=>void
 
 function LandingLoader({leaving=false}:{leaving?:boolean}){
   const words=['Selamat Datang.','Wilujeng Sumping.','Sugeng Rawuh.','Welcome.']
-  const [wordIndex,setWordIndex]=useState(0)
+  const [firstCard,setFirstCard]=useState(0)
   const [cardLeaving,setCardLeaving]=useState(false)
   useEffect(()=>{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
     const timers:number[]=[]
     words.slice(1).forEach((_,index)=>{
       const switchAt=(index+1)*750
-      timers.push(window.setTimeout(()=>setCardLeaving(true),switchAt-320))
-      timers.push(window.setTimeout(()=>{setWordIndex(index+1);setCardLeaving(false)},switchAt))
+      timers.push(window.setTimeout(()=>setCardLeaving(true),switchAt-350))
+      timers.push(window.setTimeout(()=>{setFirstCard(index+1);setCardLeaving(false)},switchAt))
     })
     return ()=>timers.forEach(window.clearTimeout)
   },[])
   return <div className={`landing-loader${leaving?' splash-leaving':''}`} role="status" aria-label="Memuat landing page EcoKarawang">
-    <div className="landing-loader-card-wrap">
-      <div key={wordIndex} className={`landing-loader-card-deal${cardLeaving?' is-leaving':''}`} data-word-index={wordIndex}>
-        <div className="landing-loader-card">
-          <small className="landing-loader-kicker">ECO KARAWANG · BANK SAMPAH DIGITAL</small>
-          <span className="landing-loader-greeting">{words[wordIndex]}</span>
-          <span className="landing-loader-mark" aria-hidden="true"><i/><i/><i/></span>
-        </div>
-      </div>
+    <div className="landing-loader-card-wrap" aria-hidden="true">
+      {words.map((word,index)=>index<firstCard?null:<div key={word} className={`landing-loader-card-deal${index===firstCard?' is-top':''}${index===firstCard&&cardLeaving?' is-leaving':''}`} data-word-index={index} style={{'--stack-depth':index-firstCard,'--stack-offset':`${(index-firstCard)*4}px`} as React.CSSProperties}>
+        <div className="landing-loader-card"><small className="landing-loader-kicker">ECO KARAWANG · BANK SAMPAH DIGITAL</small><span className="landing-loader-greeting">{word}</span><span className="landing-loader-mark"><i/><i/><i/></span></div>
+      </div>)}
     </div>
   </div>
 }
