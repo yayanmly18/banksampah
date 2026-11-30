@@ -629,6 +629,7 @@ function Workspace({ initialRole='admin', onHome }: { initialRole?:WorkspaceRole
   }, { scope: workspaceRef, dependencies: [page, role], revertOnUpdate: true })
 
   return <div className="workspace" ref={workspaceRef}>
+    <button className={`sidebar-backdrop ${mobile?'visible':''}`} type="button" aria-label="Tutup menu" tabIndex={mobile?0:-1} onClick={()=>setMobile(false)} />
     <aside className={`sidebar ${mobile?'open':''} ${collapsed?'collapsed':''}`}>
       <div className="side-brand"><Logo light/><button className="sidebar-collapse" title={collapsed?'Perlebar sidebar':'Kecilkan sidebar'} aria-label={collapsed?'Perlebar sidebar':'Kecilkan sidebar'} aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d={collapsed?'M8 4v16':'M10 4v16'}/><path d="M5.5 8h1M5.5 12h1M5.5 16h1"/></svg></button><button className="sidebar-close" aria-label="Tutup menu" onClick={()=>setMobile(false)}><Icon name="close"/></button></div>
       <nav>{nav.map(([label,icon])=><button key={label} title={collapsed?label:undefined} aria-label={label} className={page===label?'active':''} onClick={()=>{navigatePage(label);setMobile(false)}}><Icon name={icon}/><span>{label}</span>{page===label&&<i/>}</button>)}</nav>
