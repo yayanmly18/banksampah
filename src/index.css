@@ -39,7 +39,7 @@ button:active{transform:translate(2px,2px)!important;box-shadow:none!important}
 .logo-mark{border:2px solid var(--ink);border-radius:4px;background:var(--acid);box-shadow:3px 3px 0 var(--ink)}
 .logo-mark span{border-color:var(--ink)}.logo-mark i{background:var(--ink)}.logo small,.logo-light small{color:inherit;font-weight:800}
 .logo-light{color:#fff}.hero .logo-mark,.sidebar .logo-mark,.auth-art .logo-mark{border-color:#fff;box-shadow:3px 3px 0 var(--acid)}
-.nav{height:94px;border-bottom:2px solid #ffffff38}.nav nav{gap:28px;font-weight:700}.nav nav a:first-child{color:var(--acid)}
+.nav{height:94px;border-bottom:2px solid #ffffff38}.nav nav{gap:28px;font-weight:700}
 .pill-btn,.primary-btn,.light-btn,.solid-btn,.dark-btn,.glass-btn,.outline-btn,.demo-btn{
   border:2px solid var(--ink);border-radius:5px;box-shadow:4px 4px 0 var(--ink);font-weight:800;
 }
