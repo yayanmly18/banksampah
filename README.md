@@ -1,6 +1,6 @@
-# RESIKA — Recycle + UNSIKA
+# RESIKA
 
-Frontend untuk prototipe RESIKA (Recycle + UNSIKA), platform bank sampah digital untuk nasabah, administrator, dan pemantauan lingkungan.
+Frontend untuk prototipe RESIKA (Recycle UNSIKA), platform bank sampah digital untuk nasabah, administrator, dan pemantauan lingkungan.
 
 > **Status:** antarmuka frontend/prototipe. Data operasional, akun, transaksi, notifikasi, dan beberapa aksi masih berupa data contoh atau state lokal; aplikasi belum terhubung ke backend atau API.
 
@@ -189,7 +189,7 @@ Antarmuka memakai gaya **neo brutalism**. Token warna utamanya didefinisikan di 
 
 Animasi menggunakan GSAP/ScrollTrigger serta keyframe CSS. Contohnya animasi masuk halaman dan kartu, grafik, perubahan menu, kartu loading, serta reveal saat scroll. Preferensi `prefers-reduced-motion` diperhatikan pada animasi utama.
 
-Grafik dan ilustrasi peta dibuat sebagai elemen SVG/CSS di frontend. Favicon menggunakan `public/favicon.png`, sementara nama tab browser ditetapkan di `index.html` sebagai **RESIKA — Recycle + UNSIKA**.
+Grafik dan ilustrasi peta dibuat sebagai elemen SVG/CSS di frontend. Favicon menggunakan `public/favicon.png`, sementara nama tab browser ditetapkan di `index.html` sebagai **RESIKA**.
 
 ## Data dan batasan prototipe
 
