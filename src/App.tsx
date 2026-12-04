@@ -73,7 +73,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
   const [activeNav, setActiveNav] = useState('beranda')
 
   useEffect(()=>{
-    const sectionIds=['beranda','layanan','data','analisis','tentang']
+    const sectionIds=['beranda','layanan','data','environment-data','tentang']
     let frame=0
     const updateActiveSection=()=>{
       frame=0
@@ -132,7 +132,8 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
         { targets: '.feature-section .section-head > *', trigger: '.feature-section' },
         { targets: '.feature-card', trigger: '.feature-grid' },
         { targets: '.process-section .section-head > *', trigger: '.process-section' },
-        { targets: '.data-preview .preview-copy, .data-preview .preview-dashboard', trigger: '.data-preview' },
+        { targets: '.waste-calculator .preview-copy, .waste-calculator .calculator-card', trigger: '.waste-calculator' },
+        { targets: '.environment-data-section .preview-copy, .environment-data-section .preview-dashboard', trigger: '.environment-data-section' },
         { targets: '.cta > *', trigger: '.cta' },
         { targets: '.footer-promo', trigger: '.footer-promo' },
         { targets: '.footer-main > *', trigger: '.footer-main' },
@@ -142,6 +143,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
         const targets = gsap.utils.toArray<HTMLElement>(selector, root)
         const trigger = root.querySelector(triggerSelector)
         if (!targets.length || !trigger) return
+        const isFooterReveal = triggerSelector === '.footer-promo' || triggerSelector === '.footer-main'
 
         gsap.from(targets, {
           autoAlpha: 0,
@@ -152,7 +154,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
           scrollTrigger: {
             trigger,
             start: 'top 88%',
-            toggleActions: 'play reverse play reverse',
+            toggleActions: isFooterReveal ? 'play none none none' : 'play reverse play reverse',
             invalidateOnRefresh: true,
           },
         })
@@ -186,7 +188,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       }
 
       const typingTitles = gsap.utils.toArray<HTMLElement>(
-        '.feature-section .section-head h2, .process-section .section-head h2, .data-preview .preview-copy h2, .cta h2, .footer-promo h2',
+        '.feature-section .section-head h2, .process-section .section-head h2, .waste-calculator .preview-copy h2, .environment-data-section .preview-copy h2, .cta h2, .footer-promo h2',
         root,
       )
       typingTitles.forEach((heading) => {
@@ -405,7 +407,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       <div className="nav-brand"><Logo light /></div>
       <button className="island-logo" type="button" aria-label={islandOpen?'Tutup navigasi':'Buka navigasi'} aria-expanded={islandOpen} aria-controls="landing-links" onClick={()=>setIslandOpen((open)=>!open)}><Logo light compact/></button>
       <nav id="landing-links" aria-label="Navigasi utama">
-        {[['beranda','Beranda'],['layanan','Layanan'],['data','Data Lingkungan'],['analisis','Analisis'],['tentang','Tentang']].map(([id,label])=><a key={id} href={`#${id}`} className={activeNav===id?'active':''} aria-current={activeNav===id?'location':undefined} onClick={()=>{setActiveNav(id);setIslandOpen(false)}}>{label}</a>)}
+        {[['beranda','Beranda'],['layanan','Layanan'],['data','Kalkulator Sampah'],['environment-data','Data Lingkungan'],['tentang','Tentang']].map(([id,label])=><a key={id} href={`#${id}`} className={activeNav===id?'active':''} aria-current={activeNav===id?'location':undefined} onClick={()=>{setActiveNav(id);setIslandOpen(false)}}>{label}</a>)}
       </nav>
       <div className="nav-actions">
         <button className="text-btn" onClick={onLogin}>Masuk</button>
@@ -458,12 +460,15 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
         <div className="process-line"><span className="process-track" aria-hidden="true"/>{[['users','Registrasi','Buat akun nasabah'],['atm','Setor Sampah','Datang ke ECO ATM'],['database','Deteksi Otomatis','Sensor mengenali sampah'],['wallet','Transaksi Tercatat','Saldo masuk otomatis'],['leaf','Dampak Lingkungan','Pantau kontribusimu']].map(([icon,title,description],i)=><div className="process-step" key={title}><div className="process-step-top"><span className="step-number">{String(i+1).padStart(2,'0')}</span><span className="step-icon"><Icon name={icon as IconName} size={22}/></span></div><b>{title}</b><small>{description}</small><span className="step-arrow" aria-hidden="true">↗</span></div>)}</div>
       </section>
 
-      <section className="section data-preview" id="data">
-        <div className="preview-copy"><span className="section-kicker">LINGKUNGAN DALAM DATA</span><h2>Lihat perubahan.<br/>Ukur dampaknya.</h2><p>Visualisasi data lingkungan Karawang yang terbuka, terukur, dan mudah dipahami oleh siapa pun.</p><button className="dark-btn" onClick={onEnter}>Buka data lingkungan <Icon name="arrow" size={17}/></button></div>
-        <div className="preview-dashboard" id="analisis">
-          <div className="mock-top"><span>Ringkasan Lingkungan</span><i>Jan - Jun 2025</i></div>
-          <div className="mock-kpis"><div><small>Sampah Terkelola</small><b>2.840 <i>kg</i></b><em>↑ 12,4%</em></div><div><small>Reduksi Emisi</small><b>1,16 <i>tCO₂e</i></b><em>Estimasi</em></div><div><small>ATM Aktif</small><b>18 <i>/ 21</i></b><em>85,7%</em></div></div>
+      <WasteValueCalculator/>
+      <section className="section data-preview environment-data-section" id="environment-data">
+        <div className="preview-copy"><span className="section-kicker">PANTAU LINGKUNGAN</span><h2><span className="environment-title-line">Pantau Karawang.</span><br/><span className="environment-title-line">Pahami dampaknya.</span></h2><p>Lihat ringkasan data terbuka, kondisi lingkungan, dan proyeksi pengelolaan sampah Karawang. Angka di bawah ini masih simulasi untuk pratinjau.</p><button className="dark-btn" onClick={onEnter}>Jelajahi dashboard <Icon name="arrow" size={17}/></button></div>
+        <div className="preview-dashboard">
+          <div className="mock-top"><span>Ringkasan Lingkungan Karawang</span><i>CONTOH · DATA SIMULASI</i></div>
+          <div className="landing-module-labels"><span>PORTAL OPEN DATA</span><span>DASHBOARD LINGKUNGAN</span><span>HASIL PREDIKSI</span></div>
+          <div className="mock-kpis"><div><small>Sampah Terkelola</small><b>2.840 <i>kg</i></b><em>↑ 12,4%</em></div><div><small>Reduksi Emisi</small><b>1,16 <i>tCO₂e</i></b><em>Estimasi</em></div><div><small>Kualitas Udara</small><b>42 <i>AQI</i></b><em>Baik · PM2.5 12 µg/m³</em></div></div>
           <div className="mock-chart"><div className="chart-title"><b>Tren Pengumpulan Sampah</b><span><i></i> Aktual <i></i> Target</span></div><Chart/></div>
+          <div className="landing-module-details"><article><small>PORTAL OPEN DATA</small><b>Dataset lingkungan Karawang</b><span>Persampahan · Udara · Air · Tutupan lahan</span><em>CSV · JSON · XLSX</em></article><article><small>HASIL PREDIKSI · 30 HARI</small><b>3,09 ton <i>↑ 8,7%</i></b><span>Proyeksi volume sampah · interval kepercayaan 86%</span><em>Estimasi model, bukan data aktual</em></article></div>
           <div className="mock-bottom"><div className="donut"><div><b>68%</b><small>Didaur ulang</small></div></div><div className="mini-map"><Icon name="map" size={50}/><span className="pin p1"></span><span className="pin p2"></span><span className="pin p3"></span><b>12 Kecamatan</b></div></div>
         </div>
       </section>
@@ -480,13 +485,27 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       <div className="footer-main">
         <div className="footer-brand"><Logo light/><p>Teknologi untuk Karawang yang lebih hijau, cerdas, dan berkelanjutan.</p><span className="footer-note"><Icon name="leaf" size={16}/> Dampak lokal, masa depan lebih baik.</span></div>
         <nav className="footer-links" aria-label="Navigasi footer">
-          <div><b>Jelajahi</b><a href="#beranda" className={activeNav==='beranda'?'active':''} onClick={()=>setActiveNav('beranda')}>Beranda</a><a href="#layanan" className={activeNav==='layanan'?'active':''} onClick={()=>setActiveNav('layanan')}>Layanan</a><a href="#data" className={activeNav==='data'?'active':''} onClick={()=>setActiveNav('data')}>Data lingkungan</a></div>
+          <div><b>Jelajahi</b><a href="#beranda" className={activeNav==='beranda'?'active':''} onClick={()=>setActiveNav('beranda')}>Beranda</a><a href="#layanan" className={activeNav==='layanan'?'active':''} onClick={()=>setActiveNav('layanan')}>Layanan</a><a href="#data" className={activeNav==='data'?'active':''} onClick={()=>setActiveNav('data')}>Kalkulator sampah</a><a href="#environment-data" className={activeNav==='environment-data'?'active':''} onClick={()=>setActiveNav('environment-data')}>Data lingkungan</a></div>
           <div><b>Mulai</b><button onClick={onEnter}>Jelajahi dashboard</button><button onClick={onLogin}>Masuk atau daftar</button><a href="#tentang" className={activeNav==='tentang'?'active':''} onClick={()=>setActiveNav('tentang')}>Tentang platform</a></div>
         </nav>
       </div>
       <div className="footer-bottom"><small>© 2025 Bank Sampah Eco Karawang</small><span>Dibangun untuk warga dan lingkungan Karawang</span><a href="#beranda" onClick={()=>setActiveNav('beranda')}>Kembali ke atas ↑</a></div>
     </footer>
   </div>
+}
+
+function WasteValueCalculator(){
+ const materials=[{id:'pet',label:'Botol Plastik PET',rate:5000},{id:'cardboard',label:'Kardus Bersih',rate:2500},{id:'aluminum',label:'Kaleng Aluminium',rate:15000},{id:'glass',label:'Botol Kaca',rate:1200}]
+ const [materialId,setMaterialId]=useState(materials[0].id)
+ const [weight,setWeight]=useState('1')
+ const material=materials.find(item=>item.id===materialId)??materials[0]
+ const numericWeight=Math.max(0,Number(weight)||0)
+ const estimatedValue=Math.round(numericWeight*material.rate)
+ const rupiah=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(estimatedValue)
+ return <section className="section data-preview waste-calculator" id="data">
+  <div className="preview-copy"><span className="section-kicker">KALKULATOR SAMPAH</span><h2>Hitung nilai<br/>sampahmu.</h2><p>Pilih jenis sampah dan masukkan beratnya untuk melihat perkiraan nilai tukar sebelum kamu menyetor ke ECO-ATM.</p><div className="calculator-reassurance"><Icon name="leaf" size={18}/><span>Lebih mudah memilah, lebih jelas nilai setornya.</span></div></div>
+  <div className="calculator-card" aria-labelledby="calculator-title"><div className="calculator-card-head"><span className="icon-tile green"><Icon name="chart" size={21}/></span><div><small>ESTIMASI SETORAN</small><h3 id="calculator-title">Berapa nilai sampahmu?</h3></div><span className="estimate-tag">KALKULATOR</span></div><div className="calculator-inputs"><label htmlFor="waste-material">Jenis sampah<select id="waste-material" value={materialId} onChange={event=>setMaterialId(event.target.value)}>{materials.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label><label htmlFor="waste-weight">Berat sampah<div className="calculator-weight-input"><input id="waste-weight" type="number" min="0.1" max="1000" step="0.1" value={weight} onChange={event=>setWeight(event.target.value)} inputMode="decimal"/><span>kg</span></div></label></div><div className="calculator-result"><small>PERKIRAAN NILAI TUKAR</small><b>{rupiah}</b><span>{material.label} · {numericWeight.toLocaleString('id-ID',{maximumFractionDigits:1})} kg × Rp {new Intl.NumberFormat('id-ID').format(material.rate)}/kg</span></div><div className="calculator-rate-list"><small>HARGA ACUAN PER KILOGRAM</small><div>{materials.map(item=><button type="button" key={item.id} className={item.id===materialId?'active':''} onClick={()=>setMaterialId(item.id)}><span>{item.label}</span><b>Rp {new Intl.NumberFormat('id-ID').format(item.rate)}</b></button>)}</div></div><p className="calculator-note">Nilai ini merupakan estimasi. Nilai akhir ditentukan dari berat dan kondisi sampah yang diterima ECO-ATM.</p></div>
+ </section>
 }
 
 function FeatureCard({ num, icon, title, text, accent }: { num:string, icon:IconName, title:string, text:string, accent:string }) {
@@ -499,7 +518,7 @@ function Chart({ purple = false }: { purple?: boolean }) {
 }
 
 const adminNav = [
-  ['Dashboard','home'],['Manajemen Nasabah','users'],['Jenis & Tarif Sampah','leaf'],['Transaksi Setoran','history'],['Penarikan Dana','wallet'],['Perangkat ATM IoT','atm'],['Lokasi ATM','map'],['Environmental Open Data','database'],['Analytics & Prediction','chart'],['Laporan','download'],['Pengaturan','settings']
+  ['Dashboard','home'],['Manajemen Nasabah','users'],['Jenis & Tarif Sampah','leaf'],['Transaksi Setoran','history'],['Penarikan Dana','wallet'],['Perangkat ATM IoT','atm'],['Analytics & Prediction','chart'],['Laporan','download'],['Pengaturan','settings']
 ] as [string,IconName][]
 const customerNav = [
   ['Beranda','home'],['Setoran Sampah','atm'],['Riwayat Transaksi','history'],['Tabungan & Penarikan','wallet'],['Kontribusi Lingkungan','leaf'],['Profil','user']
@@ -723,12 +742,60 @@ function ActivityTable(){return <DataTable admin/>}
 
 function FilterBar({search='Cari transaksi atau ID...'}:{search?:string}) {return <div className="filter-bar"><label><Icon name="search" size={18}/><input placeholder={search}/></label><button><Icon name="filter" size={17}/> Semua kategori</button><button><Icon name="history" size={17}/> 1 - 24 Juni 2025</button><button>Status: Semua</button></div>}
 
+function QrScannerDialog({onClose,onDetected}:{onClose:()=>void,onDetected:(value:string)=>void}){
+ const videoRef=useRef<HTMLVideoElement>(null)
+ const detectedRef=useRef(onDetected)
+ const [message,setMessage]=useState('Mengakses kamera…')
+ const [manualCode,setManualCode]=useState('')
+ const [error,setError]=useState('')
+ detectedRef.current=onDetected
+ useEffect(()=>{
+  let cancelled=false,frame=0,stream:MediaStream|undefined,checking=false
+  const Detector=(window as Window & {BarcodeDetector?:new(options:{formats:string[]})=>{detect:(video:HTMLVideoElement)=>Promise<Array<{rawValue:string}>>}}).BarcodeDetector
+  const stop=()=>{if(frame)window.cancelAnimationFrame(frame);stream?.getTracks().forEach(track=>track.stop())}
+  if(!Detector){setMessage('Pemindai kamera tidak tersedia. Masukkan kode dari QR secara manual.');return stop}
+  navigator.mediaDevices?.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(async media=>{
+   if(cancelled){media.getTracks().forEach(track=>track.stop());return}
+   stream=media
+   const video=videoRef.current
+   if(!video)return
+   video.srcObject=media
+   await video.play().catch(()=>undefined)
+   const detector=new Detector({formats:['qr_code']})
+   setMessage('Arahkan kamera ke QR pada ECO-ATM.')
+   const scan=async()=>{
+    if(cancelled)return
+    if(!checking&&video.readyState>=HTMLMediaElement.HAVE_CURRENT_DATA){
+     checking=true
+     try{const result=await detector.detect(video);if(result[0]?.rawValue){detectedRef.current(result[0].rawValue);return}}
+     catch{setMessage('QR belum terbaca. Atur posisi kamera dan coba lagi.')}
+     finally{checking=false}
+    }
+    if(!cancelled)frame=window.requestAnimationFrame(scan)
+   }
+   frame=window.requestAnimationFrame(scan)
+  }).catch(()=>setMessage('Kamera tidak dapat dibuka. Izinkan akses kamera atau masukkan kode QR manual.'))
+  return ()=>{cancelled=true;stop()}
+ },[])
+ const submitManual=(event:React.FormEvent)=>{event.preventDefault();if(!manualCode.trim()){setError('Masukkan kode yang tercantum pada QR.');return}onDetected(manualCode.trim())}
+ return <div className="qr-dialog-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)onClose()}}><section className="qr-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-dialog-title"><div className="qr-dialog-head"><div><small>HUBUNGKAN ECO-ATM</small><h2 id="qr-dialog-title">Pindai kode QR</h2></div><button type="button" className="qr-dialog-close" aria-label="Tutup pemindai QR" onClick={onClose}><Icon name="close"/></button></div><video ref={videoRef} className="qr-camera" playsInline muted aria-label="Kamera pemindai QR"/><p className="qr-scan-state" aria-live="polite">{message}</p><form className="qr-manual-form" onSubmit={submitManual}><label htmlFor="qr-manual-code">Kode perangkat / hasil pindai</label><div><input id="qr-manual-code" value={manualCode} onChange={event=>{setManualCode(event.target.value);setError('')}} placeholder="Contoh: ECO-ATM-008"/><button type="submit" className="solid-btn">Hubungkan</button></div>{error&&<small role="alert">{error}</small>}</form><button type="button" className="qr-cancel" onClick={onClose}>Batal</button></section></div>
+}
+
 function Deposit(){
- const [step,setStep]=useState(2)
+ const [step,setStep]=useState(0)
+ const [scannerOpen,setScannerOpen]=useState(false)
+ const [connected,setConnected]=useState(false)
+ const [connectionError,setConnectionError]=useState('')
+ const connectDevice=(payload:string)=>{
+  const normalized=payload.toUpperCase().replace(/[^A-Z0-9]/g,'')
+  if(!normalized.includes('ECOATM008')){setConnectionError('QR ini bukan ECO-ATM 008. Pindai QR perangkat kampus atau masukkan kode ECO-ATM-008.');return}
+  setConnected(true);setConnectionError('');setScannerOpen(false);setStep(1)
+ }
+ const stepContent=[['LANGKAH 01 · HUBUNGKAN AKUN','Pindai QR pada ECO-ATM','Arahkan kamera ke kode QR perangkat untuk menghubungkan akun dan memulai sesi setoran.'],['LANGKAH 02 · MASUKKAN SAMPAH','Masukkan sampah satu per satu','Letakkan sampah pada slot ECO-ATM. Setelah selesai, mulai proses deteksi dan penimbangan.'],['LANGKAH 03 · DETEKSI OTOMATIS','Sensor mendeteksi dan menimbang','Jenis sampah dan berat dibaca otomatis oleh sensor perangkat.'],['LANGKAH 04 · KONFIRMASI','Periksa ringkasan setoran','Pastikan jenis sampah, berat, dan estimasi saldo sudah sesuai sebelum mengonfirmasi.'],['LANGKAH 05 · SELESAI','Setoran berhasil dicatat','Saldo akan diperbarui setelah transaksi diverifikasi.']]
  return <><PageHead kicker="SETORAN SAMPAH" title="Terhubung dengan ECO ATM" desc="Ikuti panduan di bawah untuk menyelesaikan setoran sampahmu."><span className="online-pill"><i/> Perangkat online</span></PageHead>
- <div className="stepper">{['Hubungkan Akun','Masukkan Sampah','Deteksi & Timbang','Konfirmasi','Selesai'].map((x,i)=><div className={`${i<step?'done':''} ${i===step?'active':''}`} key={x}><span>{i<step?'✓':i+1}</span><b>{x}</b></div>)}</div>
- <div className="deposit-grid"><div className="card atm-stage"><div className="atm-mini"><div className="atm-screen"><span></span><b>{step===2?'MEMINDAI':'SIAP'}</b><small>ECO-ATM 008</small></div><div className="atm-hole"></div><div className="bottle"><Icon name="leaf" size={44}/></div><i></i></div><div className="atm-stage-copy"><span className="atm-stage-kicker">LANGKAH 03 · DETEKSI OTOMATIS</span><h2>Masukkan sampah satu per satu</h2><p>Letakkan sampah pada slot ECO-ATM. Sensor akan mengenali jenisnya dan menimbangnya secara otomatis.</p></div></div>
- <div className="card live-panel"><CardTitle title="Status transaksi langsung" sub="Sesi #SES-250624-0917"/><div className="device-select"><span className="icon-tile green"><Icon name="atm"/></span><div><small>PERANGKAT TERPILIH</small><b>ECO ATM Galuh Mas</b><em>Jl. Galuh Mas Raya, Telukjambe Timur</em></div><span className="status success"><i/> Online</span></div><div className="detection"><div><span className="pulse"></span><small>HASIL DETEKSI TERBARU</small><h3>Botol Plastik PET</h3><p>Akurasi deteksi <b>98,4%</b></p></div><div className="detected-values"><span><small>BERAT TERDETEKSI</small><b>2,40 <i>kg</i></b></span><span><small>ESTIMASI NILAI</small><b>Rp 12.000</b></span></div></div><div className="session-summary"><span><small>Total item</small><b>8 item</b></span><span><small>Total berat</small><b>4,82 kg</b></span><span><small>Estimasi saldo</small><b>Rp 24.100</b></span></div><button className="solid-btn full" onClick={()=>setStep(Math.min(4,step+1))}>{step<3?'Selesai memasukkan sampah':'Konfirmasi setoran'} <Icon name="arrow" size={17}/></button><small className="secure-note">Data sensor diperbarui secara real-time dan akan diverifikasi sebelum transaksi tercatat.</small></div></div></>
+ <div className="stepper">{['Hubungkan Akun','Masukkan Sampah','Deteksi & Timbang','Konfirmasi','Selesai'].map((x,i)=><div className={`${i<step?'done':''} ${i===step?'active':''}`} key={x}><span>{i<step?'✓':i+1}</span><b>{x}</b><small className="step-label-short">{['Hubungkan','Masukkan','Timbang','Konfirmasi','Selesai'][i]}</small></div>)}</div>
+ <div className="deposit-grid"><div className="card atm-stage"><div className="atm-mini"><div className="atm-screen"><span></span><b>{step===0?'SCAN QR':step===2?'MEMINDAI':step===4?'SELESAI':'SIAP'}</b><small>ECO-ATM 008</small></div><div className="atm-hole"></div><div className="bottle"><Icon name="leaf" size={44}/></div><i></i></div><div className="atm-stage-copy"><span className="atm-stage-kicker">{stepContent[step][0]}</span><h2>{stepContent[step][1]}</h2><p>{stepContent[step][2]}</p></div></div>
+ <div className="card live-panel"><CardTitle title="Status transaksi langsung" sub={connected?'Sesi #SES-250624-0917':'Belum ada sesi aktif'}/>{step===0?<div className="qr-connect-panel"><div className="qr-frame"><span className="qr-corner tl"/><span className="qr-corner tr"/><span className="qr-corner bl"/><Icon name="atm" size={34}/></div><b>Hubungkan akun ke perangkat</b><p>Gunakan kamera untuk memindai QR yang terpasang pada ECO-ATM kampus.</p><button type="button" className="solid-btn full" onClick={()=>{setConnectionError('');setScannerOpen(true)}}><Icon name="search" size={17}/> Buka pemindai QR</button>{connectionError&&<small className="qr-connect-error" role="alert">{connectionError}</small>}<small className="secure-note">Pastikan kode QR berada pada perangkat resmi sebelum memulai transaksi.</small></div>:<><div className="device-select"><span className="icon-tile green"><Icon name="atm"/></span><div><small>PERANGKAT TERPILIH</small><b>ECO ATM 008 · Area Kampus</b><em>Perangkat kampus · ECO-ATM-008</em></div><span className="status success"><i/> Online</span></div>{step===1?<div className="deposit-next-step"><span className="icon-tile blue"><Icon name="leaf"/></span><div><b>Perangkat berhasil terhubung</b><small>Masukkan sampah satu per satu ke slot. Sensor akan mulai bekerja setelah kamu selesai.</small></div><button type="button" className="solid-btn full" onClick={()=>setStep(2)}>Selesai memasukkan sampah <Icon name="arrow" size={17}/></button></div>:step===4?<div className="deposit-complete"><span>✓</span><h3>Setoran berhasil dicatat</h3><p>Estimasi saldo <b>Rp 24.100</b> akan diperbarui setelah transaksi diverifikasi.</p><button type="button" className="outline-btn" onClick={()=>{setConnected(false);setStep(0)}}>Mulai setoran baru</button></div>:<><div className="detection"><div><span className="pulse"></span><small>HASIL DETEKSI TERBARU</small><h3>Botol Plastik PET</h3><p>Akurasi deteksi <b>98,4%</b></p></div><div className="detected-values"><span><small>BERAT TERDETEKSI</small><b>2,40 <i>kg</i></b></span><span><small>ESTIMASI NILAI</small><b>Rp 12.000</b></span></div></div><div className="session-summary"><span><small>Total item</small><b>8 item</b></span><span><small>Total berat</small><b>4,82 kg</b></span><span><small>Estimasi saldo</small><b>Rp 24.100</b></span></div><button type="button" className="solid-btn full" onClick={()=>setStep(step===2?3:4)}>{step===2?'Selesai memasukkan sampah':'Konfirmasi setoran'} <Icon name="arrow" size={17}/></button><small className="secure-note">Data sensor diperbarui secara real-time dan akan diverifikasi sebelum transaksi tercatat.</small></>}</>}</div></div>{scannerOpen&&<QrScannerDialog onClose={()=>setScannerOpen(false)} onDetected={connectDevice}/>}</>
 }
 
 function Transactions({admin=false}:{admin?:boolean}) {
@@ -787,7 +854,24 @@ function NeoDropdown({label,options,defaultValue}:{label:string,options:Dropdown
 }
 
 function Savings({admin=false}:{admin?:boolean}) {
+ if(admin)return <AdminWithdrawals/>
  return <div className="savings-page"><PageHead kicker="KEUANGAN" title={admin?'Pengajuan Penarikan':'Tabungan & Penarikan'} desc={admin?'Tinjau dan kelola pengajuan penarikan nasabah.':'Kelola saldo hasil setoran sampahmu dengan aman.'}><button className="outline-btn"><Icon name="history" size={17}/> Riwayat penarikan</button></PageHead><div className="balance-card"><div><small>SALDO TABUNGAN TERSEDIA</small><b>Rp 284.500</b><p>Diperbarui 24 Juni 2025, 09:47 WIB</p></div><Icon name="wallet" size={60}/><span></span></div><div className="savings-grid"><div className="card withdrawal"><CardTitle title="Ajukan penarikan" sub="Dana diproses maksimal 2 hari kerja"/><label>Jumlah penarikan<div className="money-input"><span>Rp</span><input value="150.000" readOnly/></div><small>Saldo tersedia Rp 284.500</small></label><label className="dropdown-field">Tujuan pembayaran<NeoDropdown label="Tujuan pembayaran" defaultValue="bca" options={[{value:'bca',label:'Bank BCA · 0871 22•• ••19'},{value:'gopay',label:'GoPay · 0812 •••• 4210'}]}/></label><label>Catatan (opsional)<textarea placeholder="Tambahkan catatan untuk administrator..."/></label><button className="solid-btn full">Ajukan penarikan <Icon name="arrow" size={17}/></button></div><div className="card status-list"><CardTitle title="Status penarikan terbaru"/>{[['Rp 100.000','20 Jun 2025','Selesai'],['Rp 75.000','12 Jun 2025','Disetujui'],['Rp 120.000','28 Mei 2025','Selesai'],['Rp 50.000','14 Mei 2025','Ditolak']].map(x=><div key={x[0]}><span className="icon-tile purple"><Icon name="wallet" size={18}/></span><div><b>{x[0]}</b><small>{x[1]}</small></div><span className={`status ${x[2]==='Ditolak'?'danger':x[2]==='Disetujui'?'pending':'success'}`}><i/>{x[2]}</span></div>)}</div></div></div>
+}
+
+function AdminWithdrawals(){
+ type Request={id:string,name:string,initials:string,date:string,amount:number,bank:string,account:string,status:'Menunggu'|'Disetujui'|'Ditolak'}
+ const [requests,setRequests]=useState<Request[]>([
+  {id:'WD-250624-018',name:'Yayan Suherman',initials:'YS',date:'24 Jun 2025 · 09:18',amount:150000,bank:'BCA',account:'•••• 2219',status:'Menunggu'},
+  {id:'WD-250624-017',name:'Ayu Ningsih',initials:'AN',date:'24 Jun 2025 · 08:42',amount:75000,bank:'GoPay',account:'•••• 4210',status:'Menunggu'},
+  {id:'WD-250623-016',name:'Dedi Setiawan',initials:'DS',date:'23 Jun 2025 · 16:05',amount:250000,bank:'BRI',account:'•••• 6084',status:'Menunggu'},
+  {id:'WD-250623-015',name:'Rina Marlina',initials:'RM',date:'23 Jun 2025 · 11:32',amount:100000,bank:'Mandiri',account:'•••• 7742',status:'Disetujui'},
+ ])
+ const [filter,setFilter]=useState<'Semua'|'Menunggu'|'Diproses'>('Semua')
+ const updateRequest=(id:string,status:'Disetujui'|'Ditolak')=>setRequests(current=>current.map(request=>request.id===id?{...request,status}:request))
+ const visibleRequests=requests.filter(request=>filter==='Semua'||(filter==='Menunggu'?request.status==='Menunggu':request.status!=='Menunggu'))
+ const pending=requests.filter(request=>request.status==='Menunggu').length
+ const currency=(amount:number)=>`Rp ${new Intl.NumberFormat('id-ID').format(amount)}`
+ return <div className="admin-withdrawals-page"><PageHead kicker="KEUANGAN · ADMINISTRATOR" title="Pengajuan Penarikan" desc="Periksa detail pengajuan nasabah, lalu setujui atau tolak pencairan dana."><button className="outline-btn" onClick={()=>setFilter('Semua')}><Icon name="history" size={17}/> Riwayat pengajuan</button></PageHead><div className="kpi-grid three compact"><Kpi icon="history" title="Menunggu keputusan" value={String(pending)} color="orange" sub="Perlu ditinjau admin"/><Kpi icon="wallet" title="Total diajukan" value={currency(requests.reduce((sum,item)=>sum+item.amount,0))} sub="Pada daftar contoh ini"/><Kpi icon="users" title="Pengajuan diproses" value={String(requests.filter(item=>item.status!=='Menunggu').length)} color="blue" sub="Disetujui atau ditolak"/></div><div className="card admin-withdrawal-card"><div className="admin-withdrawal-toolbar"><div><b>Daftar pengajuan</b><small>{pending} pengajuan menunggu keputusan</small></div><div className="admin-withdrawal-filters" role="group" aria-label="Filter pengajuan">{(['Semua','Menunggu','Diproses'] as const).map(option=><button type="button" key={option} className={filter===option?'active':''} aria-pressed={filter===option} onClick={()=>setFilter(option)}>{option}</button>)}</div></div><div className="admin-withdrawal-list">{visibleRequests.map(request=><article key={request.id}><span className="user-avatar">{request.initials}</span><div className="withdraw-request-person"><b>{request.name}</b><small>{request.id} · {request.date}</small></div><div className="withdraw-request-destination"><small>TUJUAN</small><b>{request.bank} · {request.account}</b></div><div className="withdraw-request-amount"><small>NILAI PENARIKAN</small><b>{currency(request.amount)}</b></div><span className={`status ${request.status==='Menunggu'?'pending':request.status==='Disetujui'?'success':'danger'}`}><i/>{request.status}</span>{request.status==='Menunggu'?<div className="withdraw-request-actions"><button type="button" className="approve-withdrawal" onClick={()=>updateRequest(request.id,'Disetujui')}>Setujui</button><button type="button" className="reject-withdrawal" onClick={()=>updateRequest(request.id,'Ditolak')}>Tolak</button></div>:<small className="withdraw-request-complete">Pengajuan sudah diproses</small>}</article>)}{visibleRequests.length===0&&<p className="withdraw-empty">Tidak ada pengajuan pada filter ini.</p>}</div></div><p className="withdrawal-demo-note">Data di halaman ini merupakan contoh untuk pratinjau fungsi admin.</p></div>
 }
 
 function Users() {
@@ -811,10 +895,13 @@ function KarawangMap(){
 }
 
 function Devices(){
- const devices=[['ECO-ATM-008','Galuh Mas','Telukjambe Timur','Online','64%','1 menit lalu'],['ECO-ATM-014','Pasar Johar','Karawang Timur','Offline','42%','18 menit lalu'],['ECO-ATM-003','Pemda Karawang','Karawang Barat','Online','87%','Baru saja'],['ECO-ATM-019','Cikampek Mall','Cikampek','Peringatan','78%','3 menit lalu']]
- return <div className="device-monitoring-page"><PageHead kicker="IOT CONTROL CENTER" title="Monitoring ECO ATM" desc="Pantau konektivitas, kapasitas, sensor, dan aktivitas perangkat secara real-time."><span className="live-badge"><i/> LIVE</span><button className="solid-btn"><Icon name="plus" size={17}/> Tambah perangkat</button></PageHead><div className="kpi-grid five compact"><Kpi icon="atm" title="Total Perangkat" value="21"/><Kpi icon="atm" title="Online" value="18" color="green"/><Kpi icon="atm" title="Offline" value="2" color="red"/><Kpi icon="bell" title="Peringatan" value="1" color="orange"/><Kpi icon="history" title="Transaksi Aktif" value="7" color="purple"/></div><div className="device-layout"><KarawangMap/><div className="card device-health"><CardTitle title="Kesehatan jaringan" sub="Pembaruan langsung"/><div className="health-ring"><div><b>92%</b><small>SEHAT</small></div></div><div className="sensor-list"><span>Sensor berat <b>20 / 21</b></span><i><em style={{width:'95%'}}/></i><span>Kamera AI <b>19 / 21</b></span><i><em style={{width:'90%'}}/></i><span>Sinkronisasi data <b>18 / 21</b></span><i><em style={{width:'86%'}}/></i></div></div></div><div className="card table-card"><div className="device-filter-panel"><FilterBar search="Cari ID, nama, atau lokasi perangkat..."/></div><div className="device-table">{devices.map(d=><div key={d[0]}><span className="icon-tile green"><Icon name="atm"/></span><span className="device-identity"><b>{d[0]}</b><small>{d[1]}</small></span><span className="device-location"><small>LOKASI</small>{d[2]}</span><span className={`device-status status ${d[3]==='Online'?'success':d[3]==='Offline'?'danger':'pending'}`}><i/>{d[3]}</span><span className="device-capacity"><small>KAPASITAS TERISI</small><b>{d[4]}</b><i className="capacity"><em style={{width:d[4]}}/></i></span><span className="device-sync"><small>SINKRONISASI</small>{d[5]}</span><button>Detail <Icon name="arrow" size={14}/></button></div>)}</div></div></div>
+ const [maintenance,setMaintenance]=useState(false)
+ const [lastSync,setLastSync]=useState('1 menit lalu')
+ const [feedback,setFeedback]=useState('')
+ const syncDevice=()=>{setLastSync('Baru saja');setFeedback('Sinkronisasi ECO-ATM kampus berhasil diperbarui.')}
+ const toggleMaintenance=()=>{setMaintenance(value=>!value);setFeedback(maintenance?'Mode pemeliharaan dinonaktifkan.':'Mode pemeliharaan diaktifkan untuk ECO-ATM kampus.')}
+ return <div className="device-monitoring-page campus-device-page"><PageHead kicker="MONITORING PERANGKAT · AREA KAMPUS" title="ECO-ATM Kampus" desc="Pantau kondisi satu perangkat bank sampah yang beroperasi di lingkungan kampus."><span className={`live-badge${maintenance?' maintenance-badge':''}`}><i/> {maintenance?'PEMELIHARAAN':'ONLINE'}</span></PageHead><div className="kpi-grid four compact"><Kpi icon="atm" title="Perangkat terpasang" value="1" sub="ECO-ATM kampus"/><Kpi icon="database" title="Kapasitas terisi" value="64%" delta="36% tersedia" color="blue" sub="Volume wadah saat ini"/><Kpi icon="settings" title="Kondisi sensor" value="Normal" color="purple" sub="Sensor berat dan identifikasi"/><Kpi icon="history" title="Setoran hari ini" value="7" color="orange" sub="Transaksi tercatat"/></div><div className="campus-device-layout"><section className="card campus-device-card"><div className="campus-device-heading"><span className="icon-tile green"><Icon name="atm" size={24}/></span><div><small>IDENTITAS PERANGKAT</small><h2>ECO-ATM-008</h2></div><span className={`status ${maintenance?'pending':'success'}`}><i/>{maintenance?'Pemeliharaan':'Beroperasi'}</span></div><div className="campus-device-info"><span><small>LOKASI</small><b>Area Kampus</b></span><span><small>KONEKSI IoT</small><b>{maintenance?'Dijeda sementara':'Terhubung · Stabil'}</b></span><span><small>SINKRONISASI TERAKHIR</small><b>{lastSync}</b></span></div><div className="campus-capacity"><div><span>Kapasitas wadah</span><b>64% terisi</b></div><i><em style={{width:'64%'}}/></i><small>36% kapasitas masih tersedia</small></div><div className="campus-device-actions"><button className="outline-btn" onClick={syncDevice}><Icon name="history" size={17}/> Sinkronkan perangkat</button><button className={maintenance?'solid-btn':'outline-btn'} onClick={toggleMaintenance}><Icon name="settings" size={17}/>{maintenance?'Akhiri pemeliharaan':'Jadwalkan pemeliharaan'}</button></div>{feedback&&<p className="campus-device-feedback" role="status">{feedback}</p>}</section><section className="card campus-sensor-card"><CardTitle title="Pemeriksaan perangkat" sub="Status sensor dan konektivitas"/><div className="campus-sensor-row"><span className="sensor-check-icon">✓</span><span><b>Sensor berat</b><small>Siap membaca bobot setoran</small></span><em>Normal</em></div><div className="campus-sensor-row"><span className="sensor-check-icon">✓</span><span><b>Sensor identifikasi</b><small>Pengenalan kategori sampah aktif</small></span><em>Aktif</em></div><div className="campus-sensor-row"><span className="sensor-check-icon">✓</span><span><b>Koneksi perangkat</b><small>Jaringan IoT dan sinkronisasi data</small></span><em>{maintenance?'Dijeda':'Stabil'}</em></div><div className="campus-activity"><b>Aktivitas terakhir</b><span><small>09:42</small> Setoran botol PET · 4,8 kg</span><span><small>09:18</small> Setoran kardus · 7,2 kg</span><span><small>08:56</small> Sinkronisasi data berhasil</span></div></section></div></div>
 }
-
 function OpenData(){
  const sets=[['Persampahan','Rekapitulasi Pengelolaan Sampah per Kecamatan','Data agregat bulanan pengumpulan dan pengelolaan sampah di wilayah Karawang.','CSV · XLSX','24 Jun 2025','green'],['Kualitas Udara','Indeks Standar Pencemar Udara Karawang','Pemantauan parameter kualitas udara dari stasiun pengamatan lingkungan.','CSV · JSON','22 Jun 2025','blue'],['Kualitas Air','Pemantauan Kualitas Air Sungai Citarum','Hasil pengukuran berkala parameter fisika dan kimia pada titik pantau.','CSV · PDF','18 Jun 2025','purple'],['Tutupan Lahan','Perubahan Tutupan Lahan Kabupaten Karawang','Klasifikasi tutupan lahan berdasarkan citra dan observasi periodik.','GeoJSON · SHP','10 Jun 2025','orange']]
  return <div className="open-data-page"><div className="open-hero"><div><span>ENVIRONMENTAL OPEN DATA</span><h1>Data lingkungan untuk<br/>Karawang yang <em>terbuka.</em></h1><p>Jelajahi, akses, dan manfaatkan data lingkungan Kabupaten Karawang secara transparan.</p><label><Icon name="search"/><input placeholder="Cari dataset, topik, atau kata kunci..."/><button>Cari dataset</button></label></div><div className="data-orb"><Icon name="database" size={58}/><span></span><span></span><span></span></div></div><div className="category-chips">{['Semua dataset','Persampahan','Kualitas Udara','Kualitas Air','Emisi','Pengelolaan','Tutupan Lahan'].map((x,i)=><button key={x} className={i===0?'active':''}>{x}</button>)}</div><div className="dataset-head"><div><b>Dataset terbaru</b><small>64 dataset tersedia untuk diakses publik</small></div><NeoDropdown label="Urutkan dataset" defaultValue="latest" options={[{value:'latest',label:'Urutkan: Terbaru'},{value:'oldest',label:'Urutkan: Terlama'},{value:'name',label:'Urutkan: Nama A–Z'}]}/></div><div className="dataset-grid">{sets.map(s=><div className="card dataset-card" key={s[1]}><div><span className={`icon-tile ${s[5]}`}><Icon name="database"/></span><span>{s[0]}</span></div><h3>{s[1]}</h3><p>{s[2]}</p><div className="meta"><span><Icon name="history" size={14}/> Diperbarui {s[4]}</span><span><Icon name="download" size={14}/> {s[3]}</span></div><button>Jelajahi dataset <Icon name="arrow" size={16}/></button></div>)}</div></div>
@@ -841,11 +928,25 @@ function Intelligence({page}:{page:string}) {
 
 function Environment(){return <Intelligence page="Estimasi Emisi"/>}
 function Reports(){return <div className="reports-page"><PageHead kicker="REPORTING CENTER" title="Laporan & Ekspor Data" desc="Susun laporan operasional dan lingkungan sesuai periode."><button className="outline-btn"><Icon name="history" size={17}/> 1 - 24 Juni 2025</button></PageHead><div className="report-grid">{[['history','Laporan Setoran','Ringkasan transaksi, berat, dan nilai setoran.','green'],['wallet','Laporan Penarikan','Status dan nilai penarikan nasabah.','purple'],['leaf','Koleksi Sampah','Distribusi jenis dan volume pengumpulan.','blue'],['atm','Performa Perangkat','Uptime, kapasitas, dan kesehatan perangkat.','orange'],['chart','Laporan Lingkungan','Estimasi emisi dan indikator kontribusi.','green']].map(r=><div className="card report-card" key={r[1]}><span className={`icon-tile ${r[3]}`}><Icon name={r[0] as IconName}/></span><h3>{r[1]}</h3><p>{r[2]}</p><div><button><Icon name="download" size={16}/> PDF</button><button><Icon name="download" size={16}/> Excel</button></div></div>)}</div></div>}
-function Settings({title}:{title:string}){return <div className="settings-page"><PageHead kicker="KONFIGURASI" title={title} desc="Kelola informasi akun, notifikasi, dan preferensi sistem."><button className="solid-btn">Simpan perubahan</button></PageHead><div className="settings-grid"><div className="card settings-nav">{['Profil & Akun','Notifikasi','Keamanan','Hak Akses','Konfigurasi Sistem'].map((x,i)=><button key={x} className={i===0?'active':''}><Icon name={i===0?'user':i===1?'bell':i===2?'settings':i===3?'users':'database'}/>{x}</button>)}</div><div className="card settings-form"><CardTitle title="Informasi profil" sub="Perbarui informasi yang ditampilkan pada akun"/><div className="profile-edit"><span>AR</span><button>Ubah foto</button></div><div className="form-grid"><label>Nama lengkap<input value="Aulia Rahman" readOnly/></label><label>Email<input value="aulia.rahman@eco.id" readOnly/></label><label>Nomor telepon<input value="+62 812 4456 8821" readOnly/></label><label>Peran<input value="Super Administrator" readOnly/></label></div><hr/><CardTitle title="Preferensi notifikasi" sub="Pilih informasi yang ingin Anda terima"/>{['Perangkat ATM offline','Pengajuan penarikan baru','Laporan mingguan','Peringatan sinkronisasi'].map((x,i)=><label className="toggle-row" key={x}><span><b>{x}</b><small>{i===2?'Dikirim setiap Senin pukul 08.00':'Tampilkan di pusat notifikasi dan email'}</small></span><input type="checkbox" defaultChecked={i!==2}/><i/></label>)}</div></div></div>}
+function Settings({title}:{title:string}){
+ const isCustomer=title==='Profil Nasabah'
+ const sections=(isCustomer?['Profil & Akun','Notifikasi','Keamanan']:['Profil & Akun','Notifikasi','Keamanan','Hak Akses','Konfigurasi Sistem'])
+ const sectionIcons:IconName[]=['user','bell','settings','users','database']
+ const [activeSection,setActiveSection]=useState(sections[0])
+ const [saved,setSaved]=useState(false)
+ const save=()=>{setSaved(true);window.setTimeout(()=>setSaved(false),2600)}
+ return <div className="settings-page"><PageHead kicker="KONFIGURASI" title={title} desc="Kelola informasi akun, notifikasi, dan preferensi sistem."><button className="solid-btn" onClick={save}>Simpan perubahan</button></PageHead><div className="settings-grid"><nav className="card settings-nav" aria-label="Halaman pengaturan">{sections.map((name,index)=><button type="button" key={name} className={activeSection===name?'active':''} aria-current={activeSection===name?'page':undefined} onClick={()=>{setActiveSection(name);setSaved(false)}}><Icon name={sectionIcons[index]}/>{name}</button>)}</nav><section className="card settings-form" aria-live="polite">
+  {activeSection==='Profil & Akun'&&<><CardTitle title="Informasi profil" sub="Perbarui informasi yang ditampilkan pada akun"/><div className="profile-edit"><span>{isCustomer?'YS':'AR'}</span><button type="button">Ubah foto</button></div><div className="form-grid"><label>Nama lengkap<input defaultValue={isCustomer?'Yayan Suherman':'Aulia Rahman'}/></label><label>Email<input type="email" defaultValue={isCustomer?'yayan.s@email.id':'aulia.rahman@eco.id'}/></label><label>Nomor telepon<input defaultValue={isCustomer?'+62 812 3456 8821':'+62 812 4456 8821'}/></label><label>Peran<input value={isCustomer?'Nasabah':'Super Administrator'} readOnly/></label></div></>}
+  {activeSection==='Notifikasi'&&<><CardTitle title="Preferensi notifikasi" sub="Pilih pembaruan yang ingin ditampilkan pada akun"/>{(isCustomer?['Setoran berhasil','Saldo dan penarikan','Program lingkungan','Info ECO ATM']:['Perangkat ATM offline','Pengajuan penarikan baru','Laporan mingguan','Peringatan sinkronisasi']).map((name,index)=><label className="toggle-row" key={name}><span><b>{name}</b><small>{index===2?'Ringkasan dikirim setiap Senin pukul 08.00':'Tampilkan di pusat notifikasi dan email'}</small></span><input type="checkbox" defaultChecked={index!==2}/><i/></label>)}</>}
+  {activeSection==='Keamanan'&&<><CardTitle title="Keamanan akun" sub="Atur kata sandi dan perlindungan akun"/><div className="form-grid"><label>Kata sandi saat ini<input type="password" placeholder="Masukkan kata sandi saat ini"/></label><label>Kata sandi baru<input type="password" placeholder="Minimal 8 karakter"/></label><label>Konfirmasi kata sandi baru<input type="password" placeholder="Ulangi kata sandi baru"/></label></div><hr/><label className="toggle-row"><span><b>Verifikasi dua langkah</b><small>Tambahkan lapisan perlindungan saat masuk</small></span><input type="checkbox"/><i/></label></>}
+  {activeSection==='Hak Akses'&&<><CardTitle title="Hak akses administrator" sub="Ringkasan peran yang tersedia di platform"/><div className="access-list">{[['Super Administrator','Akses penuh ke konfigurasi dan seluruh data.'],['Operator','Mengelola transaksi, nasabah, dan perangkat.'],['Analis Lingkungan','Mengakses Open Data, analisis, dan prediksi.'],['Nasabah','Mengelola akun dan aktivitas setoran pribadi.']].map(([role,description],index)=><article key={role}><span className={`icon-tile ${['green','blue','purple','orange'][index]}`}><Icon name={index===0?'settings':index===1?'users':index===2?'chart':'user'}/></span><div><b>{role}</b><small>{description}</small></div>{index===0&&<em>Peran Anda</em>}</article>)}</div></>}
+  {activeSection==='Konfigurasi Sistem'&&<><CardTitle title="Konfigurasi platform" sub="Informasi umum layanan Bank Sampah Eco Karawang"/><div className="form-grid"><label>Nama platform<input defaultValue="Bank Sampah Eco Karawang"/></label><label>Email layanan<input type="email" defaultValue="layanan@ecokarawang.id"/></label><label>Wilayah operasional<input defaultValue="Kabupaten Karawang"/></label><label>Zona waktu<select defaultValue="Asia/Jakarta"><option value="Asia/Jakarta">WIB · Asia/Jakarta</option><option value="Asia/Makassar">WITA · Asia/Makassar</option><option value="Asia/Jayapura">WIT · Asia/Jayapura</option></select></label></div><hr/><CardTitle title="Status layanan" sub="Ringkasan sistem saat ini"/><div className="system-status"><span><i/> API platform <b>Beroperasi</b></span><span><i/> Sinkronisasi ECO ATM <b>Aktif · 18 dari 21 perangkat</b></span></div></>}
+  {saved&&<p className="settings-saved" role="status">Perubahan tersimpan pada pratinjau ini.</p>}
+ </section></div></div>
+}
 
-function Auth({onDone,onBack}:{onDone:(role:WorkspaceRole)=>void,onBack:()=>void}) {
+function Auth({onDone,onBack,adminMode=false}:{onDone:(role:WorkspaceRole)=>void,onBack:()=>void,adminMode?:boolean}) {
  const [register,setRegister]=useState(false)
- const [selectedRole,setSelectedRole]=useState<WorkspaceRole>('admin')
  const [showPassword,setShowPassword]=useState(false)
  const [showConfirmPassword,setShowConfirmPassword]=useState(false)
  const authFormRef=useRef<HTMLDivElement>(null)
@@ -858,7 +959,7 @@ function Auth({onDone,onBack}:{onDone:(role:WorkspaceRole)=>void,onBack:()=>void
    {autoAlpha:1,x:0,y:0,scale:1,duration:.32,ease:'power2.out'},
   )
  },{scope:authFormRef,dependencies:[register],revertOnUpdate:true})
- return <div className="auth"><div className="auth-art"><button className="back-link" onClick={onBack}>← Kembali ke beranda</button><Logo light/><div className="auth-art-copy"><span className="section-kicker">GERAKAN KECIL, DAMPAK BESAR</span><h1>Sampahmu punya<br/><em>nilai lebih.</em></h1><p>Setor, pantau, dan lihat kontribusimu untuk Karawang yang lebih hijau.</p><div className="auth-quote"><Icon name="leaf"/><span><b>126,8 kg</b><small>Rata-rata kontribusi nasabah aktif</small></span></div></div><img src={publicAsset('eco-footer-mascot.png')} alt="Relawan daur ulang pria bergaya kartun neo-brutalis membawa botol bekas dan daun"/></div><div className="auth-form"><div className="mobile-logo"><Logo/></div><div className="form-inner" ref={authFormRef}><span className="welcome">{register?'BERGABUNG BERSAMA KAMI':'SELAMAT DATANG KEMBALI'}</span><h2>{register?'Buat akun nasabah':'Masuk ke akunmu'}</h2><p>{register?'Mulai kelola sampah dan lihat dampakmu.':'Lanjutkan kontribusi baikmu untuk lingkungan.'}</p>{!register&&<fieldset className="role-picker"><legend>Masuk sebagai</legend><div>{([['customer','Nasabah','Portal setoran dan saldo','user'],['admin','Administrator','Kelola operasional','settings'],['intelligence','Intelijen','Data dan analisis','chart']] as [WorkspaceRole,string,string,IconName][]).map(([value,title,description,icon])=><button key={value} type="button" className={selectedRole===value?'selected':''} role="radio" aria-checked={selectedRole===value} onClick={()=>setSelectedRole(value)}><Icon name={icon} size={18}/><span><b>{title}</b><small>{description}</small></span></button>)}</div></fieldset>}{register&&<label>Nama lengkap<input placeholder="Masukkan nama lengkap"/></label>}<label>Email<input type="email" placeholder="nama@email.com"/></label>{register&&<><label>NIK <em>Opsional</em><input placeholder="16 digit NIK"/></label><label>Nomor telepon<input placeholder="+62 812 3456 7890"/></label></>}<label className="password-label">Password {!register&&<button type="button">Lupa password?</button>}<span className="password-field"><input type={showPassword?'text':'password'} placeholder="Minimal 8 karakter"/><button className="password-toggle" type="button" aria-label={showPassword?'Sembunyikan password':'Tampilkan password'} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>{register&&<label className="password-label">Konfirmasi password<span className="password-field"><input type={showConfirmPassword?'text':'password'} placeholder="Ulangi password"/><button className="password-toggle" type="button" aria-label={showConfirmPassword?'Sembunyikan konfirmasi password':'Tampilkan konfirmasi password'} aria-pressed={showConfirmPassword} onClick={()=>setShowConfirmPassword(!showConfirmPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showConfirmPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>}<label className="check"><input type="checkbox"/> <span>{register?'Saya menyetujui syarat dan kebijakan privasi':'Ingat saya di perangkat ini'}</span></label><button className="solid-btn full" onClick={()=>onDone(register?'customer':selectedRole)}>{register?'Daftar sekarang':'Masuk ke akun'} <Icon name="arrow" size={17}/></button><div className="or"><span/> atau <span/></div><button className="demo-btn" onClick={()=>onDone('customer')}>Lihat demo sebagai Nasabah</button><p className="switch-auth">{register?'Sudah memiliki akun?':'Belum punya akun?'} <button onClick={()=>setRegister(!register)}>{register?'Masuk':'Daftar sekarang'}</button></p></div></div></div>
+ return <div className="auth"><div className="auth-art"><button className="back-link" onClick={onBack}>← Kembali ke beranda</button><Logo light/><div className="auth-art-copy"><span className="section-kicker">{adminMode?"PUSAT KENDALI ADMINISTRATOR":"GERAKAN KECIL, DAMPAK BESAR"}</span><h1>{adminMode?<>Kelola operasional<br/><em>Eco Karawang.</em></>:<>Sampahmu punya<br/><em>nilai lebih.</em></>}</h1><p>{adminMode?"Pantau layanan, data nasabah, dan dampak lingkungan dalam satu dashboard.":"Setor, pantau, dan lihat kontribusimu untuk Karawang yang lebih hijau."}</p><div className="auth-quote"><Icon name={adminMode?"users":"leaf"}/><span><b>{adminMode?"18 / 21":"126,8 kg"}</b><small>{adminMode?"Perangkat ECO-ATM online":"Rata-rata kontribusi nasabah aktif"}</small></span></div></div><img src={publicAsset('eco-footer-mascot.png')} alt="Relawan daur ulang pria bergaya kartun neo-brutalis membawa botol bekas dan daun"/></div><div className="auth-form"><div className="mobile-logo"><Logo/></div><div className="form-inner" ref={authFormRef}><span className="welcome">{adminMode?"PORTAL ADMINISTRATOR":register?"BERGABUNG BERSAMA KAMI":"SELAMAT DATANG KEMBALI"}</span><h2>{adminMode?"Masuk ke dashboard admin":register?"Buat akun nasabah":"Masuk ke akunmu"}</h2><p>{adminMode?"Masuk untuk mengelola operasional Bank Sampah Eco Karawang.":register?"Mulai kelola sampah dan lihat dampakmu.":"Lanjutkan kontribusi baikmu untuk lingkungan."}</p>{register&&<label>Nama lengkap<input placeholder="Masukkan nama lengkap"/></label>}<label>Email<input type="email" placeholder="nama@email.com"/></label>{register&&<><label>NIK <em>Opsional</em><input placeholder="16 digit NIK"/></label><label>Nomor telepon<input placeholder="+62 812 3456 7890"/></label></>}<label className="password-label">Password {!register&&<button type="button">Lupa password?</button>}<span className="password-field"><input type={showPassword?'text':'password'} placeholder="Minimal 8 karakter"/><button className="password-toggle" type="button" aria-label={showPassword?'Sembunyikan password':'Tampilkan password'} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>{register&&<label className="password-label">Konfirmasi password<span className="password-field"><input type={showConfirmPassword?'text':'password'} placeholder="Ulangi password"/><button className="password-toggle" type="button" aria-label={showConfirmPassword?'Sembunyikan konfirmasi password':'Tampilkan konfirmasi password'} aria-pressed={showConfirmPassword} onClick={()=>setShowConfirmPassword(!showConfirmPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showConfirmPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>}<label className="check"><input type="checkbox"/> <span>{register?'Saya menyetujui syarat dan kebijakan privasi':'Ingat saya di perangkat ini'}</span></label><button className="solid-btn full" onClick={()=>onDone(adminMode?"admin":"customer")}>{adminMode?"Masuk sebagai admin":register?"Daftar sekarang":"Masuk ke akun"} <Icon name="arrow" size={17}/></button>{!adminMode&&<p className="switch-auth">{register?"Sudah memiliki akun?":"Belum punya akun?"} <button onClick={()=>setRegister(!register)}>{register?"Masuk":"Daftar sekarang"}</button></p>}</div></div></div>
 }
 
 function LandingLoader({leaving=false}:{leaving?:boolean}){
@@ -885,13 +986,20 @@ function LandingLoader({leaving=false}:{leaving?:boolean}){
 }
 
 export default function App() {
-  const [view,setView]=useState<'landing'|'auth'|'workspace'>('landing')
-  const [workspaceRole,setWorkspaceRole]=useState<WorkspaceRole>('admin')
+  const currentPath=window.location.pathname.replace(/\/+$/,'')||'/'
+  const isAdminRoute=currentPath.startsWith('/admin')
+  const isAdminLoginRoute=currentPath==='/admin'||currentPath==='/admin/login'
+  const isAdminDashboardRoute=currentPath==='/admin/dashboard'
+  const [view,setView]=useState<'landing'|'auth'|'workspace'>(isAdminLoginRoute?'auth':isAdminDashboardRoute?'workspace':'landing')
+  const [workspaceRole,setWorkspaceRole]=useState<WorkspaceRole>(isAdminRoute?'admin':'customer')
   const [isLandingLoading,setIsLandingLoading]=useState(true)
   const [isLandingLoaderLeaving,setIsLandingLoaderLeaving]=useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
   const previousView = useRef<typeof view | null>(null)
   useLayoutEffect(()=>{
+    if(window.location.hash){
+      window.history.replaceState(window.history.state,'',`${window.location.pathname}${window.location.search}`)
+    }
     window.scrollTo({top:0,left:0,behavior:'instant'})
   },[view])
   useEffect(()=>{
@@ -903,7 +1011,7 @@ export default function App() {
     const hideTimeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:3800)
     return ()=>{window.clearTimeout(leaveTimeout);window.clearTimeout(hideTimeout)}
   },[view])
-  const page=useMemo(()=>view==='landing'?<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth onDone={(role)=>{setWorkspaceRole(role);setView('workspace')}} onBack={()=>window.location.reload()}/>:<Workspace initialRole={workspaceRole} onHome={()=>window.location.reload()}/>,[view,workspaceRole])
+  const page=useMemo(()=>view==='landing'?<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth adminMode={isAdminLoginRoute} onDone={(role)=>{setWorkspaceRole(role);if(role==='admin')window.history.pushState({},'','/admin/dashboard');setView('workspace')}} onBack={()=>{if(isAdminRoute)window.location.assign('/');else window.location.reload()}}/>:<Workspace initialRole={workspaceRole} onHome={()=>{if(isAdminRoute)window.location.assign('/');else window.location.reload()}}/>,[view,workspaceRole,isAdminRoute,isAdminLoginRoute])
   useGSAP(() => {
     const stage = stageRef.current
     const previous = previousView.current
