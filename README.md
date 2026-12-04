@@ -1,4 +1,4 @@
-# EcoKarawang — Frontend
+# EcoKarawang Frontend
 
 Frontend untuk prototipe platform Bank Sampah EcoKarawang. Website ini menyatukan halaman publik, simulasi alur masuk, dashboard nasabah, panel administrator, serta halaman intelijen dan data lingkungan Kabupaten Karawang.
 
