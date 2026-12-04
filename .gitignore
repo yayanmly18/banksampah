@@ -1,6 +1,7 @@
 node_modules/
 dist/
 build/
+/promo-video/
 .cache/
 .env*
 .vite/
@@ -9,15 +10,5 @@ vite.config.*.timestamp-*
 *-debug.log*
 logs/
 *.log
-.claude-replay.*
 .tmp-*
 /.figma/design-context/
-
-# Platform-managed agentplat state, not project source. In the
-# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
-# repo root IS the workspace root, so these land inside this repo rather than
-# beside it.
-/.plugins/
-/.opencode-skills/
-/.agents/
-/skills-lock.json

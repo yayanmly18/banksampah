@@ -1,7 +1,0 @@
-{
-  "provider": "freesound",
-  "query": "short soft cinematic whoosh",
-  "license_policy": "cc0",
-  "ordering": "relevance; popularity is supporting evidence only",
-  "results": []
-}

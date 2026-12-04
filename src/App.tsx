@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import ecoMascot from './assets/eco-mascot.png'
 import ecoHeroCharacter from './assets/eco-hero-character.png'
 import { karawangDistricts, karawangMapBounds } from './data/karawangDistricts'
 

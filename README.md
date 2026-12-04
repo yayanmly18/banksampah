@@ -9,6 +9,7 @@ Frontend untuk prototipe platform Bank Sampah EcoKarawang. Website ini menyatuka
 - [Teknologi](#teknologi)
 - [Menjalankan proyek](#menjalankan-proyek)
 - [Struktur folder](#struktur-folder)
+- [Perancangan sitemap dan user flow](#perancangan-sitemap-dan-user-flow)
 - [Alur aplikasi](#alur-aplikasi)
 - [Halaman dan fitur](#halaman-dan-fitur)
 - [Desain dan animasi](#desain-dan-animasi)
@@ -62,8 +63,7 @@ Skrip `package.json` belum menyediakan perintah test.
 │   ├── index.css               # Styling, token desain, layout responsif, dan animasi CSS
 │   ├── main.tsx                # Mount React dan import CSS global
 │   ├── assets/
-│   │   ├── eco-hero-character.png
-│   │   └── eco-mascot.png
+│   │   └── eco-hero-character.png
 │   └── data/
 │       └── karawangDistricts.ts # Data batas dan wilayah peta vektor Karawang
 ├── .figma/                     # Konfigurasi integrasi Figma Make
@@ -74,15 +74,56 @@ Skrip `package.json` belum menyediakan perintah test.
 
 Sebagian besar komponen halaman saat ini didefinisikan di `src/App.tsx`; halaman belum dipecah menjadi modul terpisah dan belum menggunakan router.
 
+## Perancangan sitemap dan user flow
+
+### Sitemap
+
+```text
+Landing page (/)
+├── Beranda (#beranda)
+├── Layanan (#layanan)
+├── Kalkulator Sampah (#data)
+├── Data Lingkungan (#environment-data)
+├── Tentang (#tentang)
+├── Masuk / Daftar Nasabah (tampilan SPA)
+│   └── Workspace Nasabah
+│       ├── Beranda
+│       ├── Setoran Sampah
+│       ├── Riwayat Transaksi
+│       ├── Tabungan & Penarikan
+│       ├── Kontribusi Lingkungan
+│       └── Profil
+└── Portal Administrator (/admin)
+    └── Dashboard Administrator (/admin/dashboard)
+        ├── Dashboard
+        ├── Manajemen Nasabah
+        ├── Jenis & Tarif Sampah
+        ├── Transaksi Setoran
+        ├── Penarikan Dana
+        ├── Perangkat ATM IoT
+        ├── Analytics & Prediction
+        ├── Laporan
+        └── Pengaturan
+```
+
+### User flow
+
+- **Pengunjung:** membuka landing page, melihat layanan dan data lingkungan, lalu mencoba kalkulator nilai sampah atau masuk/daftar sebagai nasabah.
+- **Nasabah:** masuk atau membuat akun → workspace nasabah → Setoran Sampah → memindai QR ECO-ATM → memasukkan sampah → melihat hasil deteksi dan berat → mengonfirmasi setoran.
+- **Administrator:** membuka `/admin` → masuk ke portal administrator → `/admin/dashboard` → memilih modul melalui sidebar. Pengajuan penarikan dapat ditinjau dan disetujui atau ditolak dari halaman Penarikan Dana.
+
+Semua alur di atas merupakan prototipe frontend. Login belum memvalidasi kredensial ke server, dan data transaksi maupun keputusan admin belum tersimpan secara persisten.
+
 ## Alur aplikasi
 
 `App` mengatur tiga tampilan utama melalui state React:
 
-1. **Landing page** — halaman publik dengan navigasi anchor, pengenalan fitur, statistik, dan footer.
-2. **Autentikasi** — formulir masuk/daftar dengan pilihan peran pada mode masuk.
-3. **Workspace** — dashboard sesuai peran yang dipilih.
+1. **Landing page** — halaman publik dengan navigasi anchor, kalkulator nilai sampah, data lingkungan, pengenalan fitur, dan footer.
+2. **Autentikasi nasabah** — formulir masuk/daftar pada alur utama; setelah dikirim, aplikasi membuka workspace nasabah.
+3. **Portal administrator** — login terpisah di `/admin`, lalu dashboard di `/admin/dashboard`.
+4. **Workspace nasabah** — dashboard nasabah dalam tampilan SPA, tanpa URL khusus.
 
-Perpindahan tampilan dilakukan di sisi klien tanpa perpindahan route. Tombol kembali dari autentikasi dan tombol kembali ke situs dari workspace memuat ulang aplikasi untuk memulai landing page dari awal. Posisi scroll juga direset saat tampilan utama berganti.
+Perpindahan halaman nasabah dilakukan di sisi klien tanpa route khusus. Posisi scroll direset saat tampilan utama berganti. Route administrator dibedakan dari halaman publik.
 
 ## Halaman dan fitur
 
@@ -90,16 +131,16 @@ Perpindahan tampilan dilakukan di sisi klien tanpa perpindahan route. Tombol kem
 
 - Hero dan ajakan untuk masuk atau menjelajahi dashboard.
 - Statistik ringkas nasabah, setoran, dan estimasi emisi.
-- Bagian layanan, alur setor sampah, preview data, ajakan bergabung, dan footer.
-- Navigasi anchor untuk Beranda, Layanan, Data Lingkungan, Analisis, dan Tentang. Indikator aktif mengikuti klik dan posisi scroll.
+- Bagian layanan, alur setor sampah, kalkulator nilai sampah, data lingkungan, ajakan bergabung, dan footer.
+- Navigasi anchor untuk Beranda, Layanan, Kalkulator Sampah, Data Lingkungan, dan Tentang. Indikator aktif mengikuti posisi scroll.
 - Loading screen sambutan sebelum landing page tampil. Kartu sapaan bertumpuk dan bergantian: “Selamat Datang”, “Wilujeng Sumping”, “Sugeng Rawuh”, dan “Welcome”.
 
 ### Masuk dan daftar
 
-- Mode masuk menyediakan pilihan **Nasabah**, **Administrator**, dan **Intelijen**.
+- Login dan pendaftaran pada halaman utama khusus untuk nasabah.
+- Login administrator memiliki URL terpisah di `/admin`.
 - Mode daftar berisi input nama, email, NIK opsional, telepon, kata sandi, dan konfirmasi kata sandi.
 - Tombol mata menampilkan atau menyembunyikan kata sandi.
-- Ada opsi demo sebagai nasabah.
 - Tombol “Lupa password?” saat ini hanya elemen antarmuka dan belum menjalankan alur reset kata sandi.
 
 ### Workspace nasabah
@@ -107,7 +148,7 @@ Perpindahan tampilan dilakukan di sisi klien tanpa perpindahan route. Tombol kem
 Navigasi nasabah mencakup:
 
 - **Beranda:** saldo, total setoran dan transaksi, kontribusi lingkungan, grafik, aksi cepat, dan transaksi terbaru.
-- **Setoran Sampah:** tampilan langkah koneksi ECO ATM, deteksi, penimbangan, dan konfirmasi.
+- **Setoran Sampah:** alur pindai QR ECO-ATM, koneksi perangkat, deteksi, penimbangan, dan konfirmasi.
 - **Riwayat Transaksi:** tabel, ringkasan, filter, dan paginasi contoh.
 - **Tabungan & Penarikan:** saldo, form penarikan, pilihan tujuan pembayaran, dan status penarikan.
 - **Kontribusi Lingkungan:** estimasi dampak dan ringkasan lingkungan.
@@ -121,11 +162,10 @@ Navigasi administrator mencakup:
 - **Manajemen Nasabah:** daftar, status, dan ringkasan nasabah.
 - **Jenis & Tarif Sampah:** kategori sampah, harga per kilogram, dan volume.
 - **Transaksi Setoran** dan **Penarikan Dana**.
-- **Perangkat ATM IoT** dan **Lokasi ATM:** status perangkat, kapasitas, jaringan, serta peta vektor Karawang.
-- **Environmental Open Data:** daftar dataset publik.
+- **Perangkat ATM IoT:** pemantauan satu perangkat ECO-ATM di area kampus.
 - **Analytics & Prediction:** estimasi dan visualisasi analitik.
 - **Laporan:** kartu kategori laporan dan opsi format ekspor.
-- **Pengaturan:** profil, notifikasi, keamanan, hak akses, dan konfigurasi sistem.
+- **Pengaturan:** halaman Profil & Akun, Notifikasi, Keamanan, Hak Akses, dan Konfigurasi Sistem.
 
 ### Workspace intelijen
 

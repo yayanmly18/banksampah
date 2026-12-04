@@ -1,2 +1,2 @@
-# AgentPlat packages this default favicon directly from source without LFS hydration.
+# Keep the small favicon as a regular binary file.
 favicon.png -filter -diff -merge -text
