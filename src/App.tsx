@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -46,6 +46,54 @@ function Logo({ light = false, compact = false }: { light?: boolean, compact?: b
 }
 
 const format = new Intl.NumberFormat('id-ID')
+const PUBLIC_NAV: [string,string][] = [['/beranda','Beranda'],['/bank-sampah','Bank Sampah'],['/data-lingkungan','Data Lingkungan'],['/dataset','Dataset']]
+const PUBLIC_FOOTER_NAV: [string,string][] = [...PUBLIC_NAV,['/tentang','Tentang']]
+const ABOUT_NAV: [string,string][] = [['/tentang','Tentang RESIKA'],['/panduan','Panduan Penggunaan'],['/faq','FAQ'],['/kebijakan-data','Kebijakan Data'],['/kebijakan-privasi','Kebijakan Privasi']]
+const PUBLIC_PAGE_TITLES: Record<string,string> = Object.fromEntries([...PUBLIC_FOOTER_NAV,...ABOUT_NAV])
+const publicHref=(path:string)=>path==='/bank-sampah'&&localStorage.getItem('resika-role')==='customer'?'/dashboard':path==='/bank-sampah'?'/login':path
+
+function PublicNavLinks({activePath,onNavigate}:{activePath:string,onNavigate?:()=>void}){
+ const [aboutOpen,setAboutOpen]=useState(false)
+ const dropdownRef=useRef<HTMLDetailsElement>(null)
+ useEffect(()=>{
+  if(!aboutOpen)return
+  const closeOutside=(event:PointerEvent)=>{if(!dropdownRef.current?.contains(event.target as Node))setAboutOpen(false)}
+  const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setAboutOpen(false);dropdownRef.current?.querySelector('summary')?.focus()}}
+  document.addEventListener('pointerdown',closeOutside)
+  document.addEventListener('keydown',closeOnEscape)
+  return ()=>{document.removeEventListener('pointerdown',closeOutside);document.removeEventListener('keydown',closeOnEscape)}
+ },[aboutOpen])
+ const aboutActive=ABOUT_NAV.some(([path])=>path===activePath)
+ return <>
+  {PUBLIC_NAV.map(([path,label])=><a key={path} href={publicHref(path)} className={path===activePath?'active':''} aria-current={path===activePath?'page':undefined} onClick={onNavigate}>{label}</a>)}
+  <details className={`nav-dropdown${aboutOpen?' is-open':''}`} ref={dropdownRef} open={aboutOpen} onToggle={event=>setAboutOpen(event.currentTarget.open)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setAboutOpen(false)}}>
+   <summary className={`nav-dropdown-trigger${aboutActive?' active':''}`}>Tentang <svg className="nav-dropdown-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></summary>
+   <div id="about-submenu" className="nav-dropdown-menu" aria-label="Halaman Tentang">{ABOUT_NAV.map(([path,label])=><a key={path} href={path} className={path===activePath?'active':''} aria-current={path===activePath?'page':undefined} onClick={()=>{setAboutOpen(false);onNavigate?.()}}>{label}</a>)}</div>
+  </details>
+ </>
+}
+
+function SiteNavbar({activePath,onLogin}:{activePath:string,onLogin:()=>void}){
+ const [islandOpen,setIslandOpen]=useState(false)
+ const navRef=useRef<HTMLElement>(null)
+ const linksId='primary-links'
+ useGSAP(()=>{
+  const media=gsap.matchMedia()
+  media.add('(min-width: 781px)',()=>{
+   const navbar=navRef.current
+   if(!navbar)return
+   const trigger=ScrollTrigger.create({start:72,end:()=>ScrollTrigger.maxScroll(window)+1,toggleClass:{targets:navbar,className:'nav-island'},invalidateOnRefresh:true,onLeaveBack:()=>setIslandOpen(false)})
+   return ()=>trigger.kill()
+  })
+  return ()=>media.revert()
+ },{scope:navRef})
+ return <header ref={navRef} className={`nav${islandOpen?' island-open':''}`}>
+  <div className="nav-brand"><Logo light/></div>
+  <button className="island-logo" type="button" aria-label={islandOpen?'Tutup navigasi':'Buka navigasi'} aria-expanded={islandOpen} aria-controls={linksId} onClick={()=>setIslandOpen(open=>!open)}><Logo light compact/></button>
+  <nav id={linksId} aria-label="Navigasi utama"><PublicNavLinks activePath={activePath} onNavigate={()=>setIslandOpen(false)}/></nav>
+  <div className="nav-actions"><button className="text-btn" onClick={onLogin}>Masuk</button><button className="pill-btn" onClick={onLogin}>Daftar <Icon name="arrow" size={16}/></button><button className="island-toggle" type="button" aria-label={islandOpen?'Tutup menu':'Buka menu'} aria-expanded={islandOpen} aria-controls={linksId} onClick={()=>setIslandOpen(open=>!open)}><Icon name={islandOpen?'close':'menu'} size={18}/></button></div>
+ </header>
+}
 
 function CountUp({ value, decimals = 0, suffix = '' }: { value: number, decimals?: number, suffix?: string }) {
   const initialValue = new Intl.NumberFormat('id-ID', {
@@ -68,11 +116,10 @@ function Sparkline({ purple = false }: { purple?: boolean }) {
 
 function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => void }) {
   const landingRef = useRef<HTMLDivElement>(null)
-  const [islandOpen, setIslandOpen] = useState(false)
   const [activeNav, setActiveNav] = useState('beranda')
 
   useEffect(()=>{
-    const sectionIds=['beranda','layanan','data','environment-data','tentang']
+    const sectionIds=['beranda','bank-sampah','environment-data','dataset','tentang']
     let frame=0
     const updateActiveSection=()=>{
       frame=0
@@ -101,17 +148,6 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       reduceMotion: '(prefers-reduced-motion: reduce)',
       desktop: '(min-width: 781px)',
     }, ({ conditions }) => {
-      const navbar = root.querySelector<HTMLElement>('.nav')
-      if (navbar) {
-        ScrollTrigger.create({
-          start: 72,
-          end: () => ScrollTrigger.maxScroll(window) + 1,
-          toggleClass: { targets: navbar, className: 'nav-island' },
-          invalidateOnRefresh: true,
-          onLeaveBack: contextSafe(() => setIslandOpen(false)),
-        })
-      }
-
       if (conditions?.reduceMotion) return
 
       const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
@@ -133,6 +169,8 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
         { targets: '.process-section .section-head > *', trigger: '.process-section' },
         { targets: '.waste-calculator .preview-copy, .waste-calculator .calculator-card', trigger: '.waste-calculator' },
         { targets: '.environment-data-section .preview-copy, .environment-data-section .preview-dashboard', trigger: '.environment-data-section' },
+        { targets: '.open-source-intro > *', trigger: '.open-source-intro' },
+        { targets: '.environment-intro > *', trigger: '.environment-intro' },
         { targets: '.cta > *', trigger: '.cta' },
         { targets: '.footer-promo', trigger: '.footer-promo' },
         { targets: '.footer-main > *', trigger: '.footer-main' },
@@ -401,19 +439,9 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
     return () => media.revert()
   }, { scope: landingRef })
 
+  const activePath=activeNav==='environment-data'?'/data-lingkungan':`/${activeNav}`
   return <div className="landing" ref={landingRef}>
-    <header className={`nav ${islandOpen ? 'island-open' : ''}`}>
-      <div className="nav-brand"><Logo light /></div>
-      <button className="island-logo" type="button" aria-label={islandOpen?'Tutup navigasi':'Buka navigasi'} aria-expanded={islandOpen} aria-controls="landing-links" onClick={()=>setIslandOpen((open)=>!open)}><Logo light compact/></button>
-      <nav id="landing-links" aria-label="Navigasi utama">
-        {[['beranda','Beranda'],['layanan','Layanan'],['data','Kalkulator Sampah'],['environment-data','Data Lingkungan'],['tentang','Tentang']].map(([id,label])=><a key={id} href={`#${id}`} className={activeNav===id?'active':''} aria-current={activeNav===id?'location':undefined} onClick={()=>{setActiveNav(id);setIslandOpen(false)}}>{label}</a>)}
-      </nav>
-      <div className="nav-actions">
-        <button className="text-btn" onClick={onLogin}>Masuk</button>
-        <button className="pill-btn" onClick={onLogin}>Daftar <Icon name="arrow" size={16}/></button>
-        <button className="island-toggle" type="button" aria-label={islandOpen?'Tutup menu':'Buka menu'} aria-expanded={islandOpen} aria-controls="landing-links" onClick={()=>setIslandOpen((open)=>!open)}><Icon name={islandOpen?'close':'menu'} size={18}/></button>
-      </div>
-    </header>
+    <SiteNavbar activePath={activePath} onLogin={onLogin}/>
 
     <main>
       <section className="hero" id="beranda">
@@ -445,7 +473,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
         {[['1.240','Nasabah terdaftar'],['8.492','Total setoran'],['1,16 tCO₂e','Estimasi emisi tereduksi']].map((s,i)=><div className="public-stat" key={s[1]}><span className={`stat-symbol s${i}`}><Icon name={i===0?'users':i===1?'history':'chart'} size={21}/></span><div><small>{s[1]}</small><b>{s[0]}</b></div></div>)}
       </section>
 
-      <section className="section feature-section" id="layanan">
+      <section className="section feature-section" id="bank-sampah">
         <div className="section-head"><div><span className="section-kicker">SATU PLATFORM, TIGA KEKUATAN</span><h2 aria-label="Teknologi yang mengubah cara kita menjaga lingkungan."><span aria-hidden="true">{'Teknologi yang mengubah'.split('').map((char, index) => <span className="type-char" key={`feature-first-${index}`}>{char === ' ' ? '\u00a0' : char}</span>)}</span><br/><span aria-hidden="true">{'cara kita menjaga lingkungan.'.split('').map((char, index) => <span className="type-char" key={`feature-second-${index}`}>{char === ' ' ? '\u00a0' : char}</span>)}</span></h2></div><p>Dari sampah rumah tangga hingga wawasan lingkungan berskala kabupaten, semua saling terhubung.</p></div>
         <div className="feature-grid">
           <FeatureCard num="01" icon="atm" title="Smart Waste Bank" text="Pengelolaan bank sampah digital terintegrasi dengan mesin ATM sampah berbasis IoT." accent="green"/>
@@ -460,6 +488,10 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       </section>
 
       <WasteValueCalculator/>
+      <section className="saving-cta" aria-labelledby="saving-cta-title">
+        <div><span className="section-kicker">BANK SAMPAH RESIKA</span><h2 id="saving-cta-title">Mulai menabung dari sampahmu.</h2><p>Setorkan sampah terpilah, kumpulkan saldo, dan pantau tabunganmu melalui dashboard nasabah.</p></div>
+        <a className="primary-btn" href={publicHref('/bank-sampah')}>Mulai menabung <Icon name="arrow" size={18}/></a>
+      </section>
       <section className="section data-preview environment-data-section" id="environment-data">
         <div className="preview-copy"><span className="section-kicker">PANTAU LINGKUNGAN</span><h2><span className="environment-title-line">Pantau Karawang.</span><br/><span className="environment-title-line">Pahami dampaknya.</span></h2><p>Lihat ringkasan data terbuka, kondisi lingkungan, dan proyeksi pengelolaan sampah Karawang. Angka di bawah ini masih simulasi untuk pratinjau.</p><button className="dark-btn" onClick={onEnter}>Jelajahi dashboard <Icon name="arrow" size={17}/></button></div>
         <div className="preview-dashboard">
@@ -467,12 +499,19 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
           <div className="landing-module-labels"><span>PORTAL OPEN DATA</span><span>DASHBOARD LINGKUNGAN</span><span>HASIL PREDIKSI</span></div>
           <div className="mock-kpis"><div><small>Sampah Terkelola</small><b>2.840 <i>kg</i></b><em>↑ 12,4%</em></div><div><small>Reduksi Emisi</small><b>1,16 <i>tCO₂e</i></b><em>Estimasi</em></div><div><small>Kualitas Udara</small><b>42 <i>AQI</i></b><em>Baik · PM2.5 12 µg/m³</em></div></div>
           <div className="mock-chart"><div className="chart-title"><b>Tren Pengumpulan Sampah</b><span><i></i> Aktual <i></i> Target</span></div><Chart/></div>
-          <div className="landing-module-details"><article><small>PORTAL OPEN DATA</small><b>Dataset lingkungan Karawang</b><span>Persampahan · Udara · Air · Tutupan lahan</span><em>CSV · JSON · XLSX</em></article><article><small>HASIL PREDIKSI · 30 HARI</small><b>3,09 ton <i>↑ 8,7%</i></b><span>Proyeksi volume sampah · interval kepercayaan 86%</span><em>Estimasi model, bukan data aktual</em></article></div>
+          <div className="landing-module-details"><article id="dataset"><small>PORTAL OPEN DATA</small><b>Dataset lingkungan Karawang</b><span>Persampahan · Udara · Air · Tutupan lahan</span><em>CSV · JSON · XLSX</em></article><article><small>HASIL PREDIKSI · 30 HARI</small><b>3,09 ton <i>↑ 8,7%</i></b><span>Proyeksi volume sampah · interval kepercayaan 86%</span><em>Estimasi model, bukan data aktual</em></article></div>
           <div className="mock-bottom"><div className="donut"><div><b>68%</b><small>Didaur ulang</small></div></div><div className="mini-map"><Icon name="map" size={50}/><span className="pin p1"></span><span className="pin p2"></span><span className="pin p3"></span><b>12 Kecamatan</b></div></div>
         </div>
       </section>
 
-      <section className="cta"><div><span className="section-kicker">BERGERAK BERSAMA</span><h2>Mulai perubahan dari sampah<br/>yang kita kelola.</h2></div><button className="light-btn" onClick={onLogin}>Buat akun gratis <Icon name="arrow" size={18}/></button></section>
+      <section className="open-source-intro" aria-labelledby="open-source-intro-title">
+        <div className="open-source-copy"><span className="section-kicker">OPEN SOURCE DATASET SAMPAH</span><h2 id="open-source-intro-title">Data sampah terbuka untuk semua.</h2><p>Lihat pratinjau dan unduh dataset sampah dalam format CSV. Dataset RESIKA dapat digunakan kembali dengan atribusi sesuai lisensi CC BY 4.0.</p><a className="primary-btn" href="/dataset">Jelajahi dataset <Icon name="arrow" size={18}/></a></div>
+        <div className="open-source-visual" aria-hidden="true"><span><Icon name="database" size={30}/><b>DATASET</b></span><i>CSV</i><i>CC BY 4.0</i><i>TERBUKA</i></div>
+      </section>
+      <section className="environment-intro" aria-labelledby="environment-intro-title">
+        <div className="environment-intro-visual" aria-hidden="true"><div><span><Icon name="database"/></span><b>Data historis</b></div><i>→</i><div><span><Icon name="settings"/></span><b>Data mining</b></div><i>→</i><div><span><Icon name="chart"/></span><b>Hasil & prediksi</b></div></div>
+        <div className="environment-intro-copy"><span className="section-kicker">DATA LINGKUNGAN</span><h2 id="environment-intro-title">Pahami tren lingkungan Karawang.</h2><p>Data historis sampah diolah dengan metode data mining untuk menampilkan tren, prediksi volume, dan evaluasi model. Lihat hasil pengolahannya di halaman Data Lingkungan.</p><a className="dark-btn" href="/data-lingkungan">Lihat hasil data mining <Icon name="arrow" size={17}/></a></div>
+      </section>
     </main>
     <footer className="site-footer" id="tentang">
       <section className="footer-promo" aria-label="Ajakan bergabung">
@@ -484,13 +523,44 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       <div className="footer-main">
         <div className="footer-brand"><Logo light/><p>Teknologi untuk Karawang yang lebih hijau, cerdas, dan berkelanjutan.</p><span className="footer-note"><Icon name="leaf" size={16}/> Dampak lokal, masa depan lebih baik.</span></div>
         <nav className="footer-links" aria-label="Navigasi footer">
-          <div><b>Jelajahi</b><a href="#beranda" className={activeNav==='beranda'?'active':''} onClick={()=>setActiveNav('beranda')}>Beranda</a><a href="#layanan" className={activeNav==='layanan'?'active':''} onClick={()=>setActiveNav('layanan')}>Layanan</a><a href="#data" className={activeNav==='data'?'active':''} onClick={()=>setActiveNav('data')}>Kalkulator sampah</a><a href="#environment-data" className={activeNav==='environment-data'?'active':''} onClick={()=>setActiveNav('environment-data')}>Data lingkungan</a></div>
-          <div><b>Mulai</b><button onClick={onEnter}>Jelajahi dashboard</button><button onClick={onLogin}>Masuk atau daftar</button><a href="#tentang" className={activeNav==='tentang'?'active':''} onClick={()=>setActiveNav('tentang')}>Tentang platform</a></div>
+          <div><b>Jelajahi</b>{PUBLIC_FOOTER_NAV.map(([path,label])=><a href={publicHref(path)} key={path}>{label}</a>)}</div>
+          <div><b>Mulai</b><button onClick={onEnter}>Jelajahi dashboard</button><button onClick={onLogin}>Masuk atau daftar</button><a href="/tentang">Tentang platform</a></div>
         </nav>
       </div>
       <div className="footer-bottom"><small>© 2026 RESIKA · Recycle UNSIKA</small><span>Dibangun untuk warga dan lingkungan Karawang</span><a href="#beranda" onClick={()=>setActiveNav('beranda')}>Kembali ke atas ↑</a></div>
     </footer>
   </div>
+}
+
+function PublicPage({ path, onLogin, onEnter }: { path:string, onLogin:()=>void, onEnter:()=>void }) {
+  const contentRef=useRef<HTMLDivElement>(null)
+  useGSAP(()=>{
+    const content=contentRef.current
+    if(!content||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    gsap.fromTo(content,{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.34,ease:'power2.out',clearProps:'transform,opacity,visibility'})
+  },{scope:contentRef,dependencies:[path],revertOnUpdate:true})
+  return <div className="public-page">
+    <div className="public-nav-shell"><SiteNavbar activePath={path} onLogin={onLogin}/></div>
+    <div className="public-page-content" ref={contentRef}>{path==='/dataset' ? <main className="public-content"><PageHead kicker="SATU DATA KARAWANG" title="Dataset" desc="Jelajahi dan manfaatkan dataset lingkungan Karawang secara terbuka."/><OpenData/></main>
+    : path==='/bank-sampah' ? <main className="public-content"><PageHead kicker="LAYANAN PENGELOLAAN SAMPAH" title="Bank Sampah Digital" desc="Kelola setoran, pantau saldo, dan lihat dampak lingkungan dari setiap transaksi."/><div className="feature-grid public-feature-grid"><FeatureCard num="01" icon="atm" title="Setor Sampah" text="Setorkan sampah terpilah melalui bank sampah dan ECO ATM terintegrasi." accent="green"/><FeatureCard num="02" icon="wallet" title="Saldo Transparan" text="Pantau nilai setoran dan riwayat transaksi dalam satu akun." accent="blue"/><FeatureCard num="03" icon="leaf" title="Dampak Terukur" text="Lihat kontribusi pengelolaan sampah terhadap lingkungan." accent="purple"/></div><WasteValueCalculator/><button className="primary-btn public-cta" onClick={onLogin}>Mulai sekarang <Icon name="arrow" size={18}/></button></main>
+    : path==='/data-lingkungan' ? <main className="public-content"><Intelligence page="Data Lingkungan"/></main>
+    : ABOUT_NAV.some(([url])=>url===path)&&path!=='/tentang' ? <AboutSubpage path={path}/>
+    : <main className="public-content"><PageHead kicker="TENTANG RESIKA" title="Teknologi untuk Karawang yang lebih hijau." desc="RESIKA menghubungkan pengelolaan bank sampah, data lingkungan, dan partisipasi warga dalam satu ekosistem digital."/><section className="public-info-card about-overview"><span className="section-kicker">RECYCLE UNSIKA</span><h2>Data dan layanan lingkungan, terhubung dalam satu portal.</h2><p>RESIKA membantu warga mengakses layanan bank sampah, memahami informasi lingkungan, dan menggunakan dataset persampahan. Informasi dan angka pratinjau diberi keterangan agar konteks dan sumbernya jelas.</p><a className="primary-btn" href="/dataset">Jelajahi dataset <Icon name="arrow" size={18}/></a></section><section className="about-services" aria-labelledby="about-services-title"><div><span className="section-kicker">LAYANAN PORTAL</span><h2 id="about-services-title">Pilih layanan yang kamu butuhkan.</h2></div><div className="about-service-grid"><a href={publicHref('/bank-sampah')}><span className="icon-tile green"><Icon name="atm"/></span><b>Bank Sampah</b><p>Setor sampah dan pantau tabungan nasabah.</p><span className="about-service-link">Buka layanan <Icon name="arrow" size={15}/></span></a><a href="/data-lingkungan"><span className="icon-tile blue"><Icon name="chart"/></span><b>Data Lingkungan</b><p>Lihat hasil pengolahan data dan prediksi lingkungan.</p><span className="about-service-link">Lihat hasil <Icon name="arrow" size={15}/></span></a><a href="/dataset"><span className="icon-tile purple"><Icon name="database"/></span><b>Dataset Sampah</b><p>Pratinjau dan unduh dataset terbuka dalam format CSV.</p><span className="about-service-link">Jelajahi data <Icon name="arrow" size={15}/></span></a></div></section><section className="about-workflow"><span className="section-kicker">CARA MENGGUNAKAN DATA</span><h2>Dari pencarian sampai pemanfaatan.</h2><ol><li><b>Temukan</b><span>Cari dataset berdasarkan topik atau kategori.</span></li><li><b>Tinjau</b><span>Buka pratinjau dan periksa metadata serta catatan data.</span></li><li><b>Unduh</b><span>Ambil berkas CSV dan gunakan sesuai lisensi yang tercantum.</span></li></ol></section></main>}</div>
+    <footer className="public-footer"><Logo/><span>© 2026 RESIKA · Recycle UNSIKA</span>{PUBLIC_FOOTER_NAV.map(([url,label])=><a href={publicHref(url)} key={url}>{label}</a>)}</footer>
+  </div>
+}
+
+function AboutSubpage({path}:{path:string}){
+ if(path==='/panduan')return <main className="public-content"><PageHead kicker="PUSAT BANTUAN" title="Panduan Penggunaan" desc="Langkah singkat untuk menemukan, meninjau, dan menggunakan data terbuka RESIKA."/><section className="about-workflow"><span className="section-kicker">ALUR EKSPLORASI DATA</span><h2>Mulai dari kebutuhanmu.</h2><ol><li><b>Cari dataset</b><span>Masukkan kata kunci atau pilih kategori di halaman Dataset.</span></li><li><b>Periksa detail</b><span>Buka pratinjau untuk melihat kolom dan catatan status data.</span></li><li><b>Unduh CSV</b><span>Unduh berkas lalu olah dengan perangkat yang kamu gunakan.</span></li></ol><p className="about-policy-note">Perhatikan keterangan simulasi atau estimasi pada setiap dataset. Data contoh RESIKA bukan data resmi terverifikasi.</p><a className="primary-btn" href="/dataset">Buka Dataset <Icon name="arrow" size={18}/></a></section></main>
+ if(path==='/faq')return <FaqPage/>
+ if(path==='/kebijakan-data')return <main className="public-content"><PageHead kicker="TRANSPARANSI DATA" title="Kebijakan Data" desc="Keterangan tentang sumber, status, penggunaan, dan lisensi dataset di RESIKA."/><section className="public-info-card about-policy"><h2>Status dan sumber data</h2><p>Dataset yang tersedia pada pratinjau portal ini berasal dari contoh data aplikasi RESIKA. Angka berstatus simulasi atau estimasi bukan statistik resmi yang telah diverifikasi.</p><h3>Penggunaan dataset</h3><p>File CSV pada katalog menggunakan lisensi CC BY 4.0. Cantumkan atribusi RESIKA saat menggunakan atau membagikan ulang dataset, dan sertakan keterangan status datanya.</p><h3>Pembaruan</h3><p>Tanggal pembaruan ditampilkan pada setiap kartu dataset. Periksa metadata dan status pada pratinjau sebelum memakai data untuk analisis atau keputusan.</p></section></main>
+ return <main className="public-content"><PageHead kicker="TRANSPARANSI PORTAL" title="Kebijakan Privasi" desc="Informasi tentang data akun yang digunakan dalam prototipe RESIKA."/><section className="public-info-card about-policy"><h2>Data akun pada prototipe</h2><p>Alur masuk saat ini merupakan prototipe antarmuka. Aplikasi hanya menyimpan jenis peran yang dipilih di penyimpanan browser untuk membuka tampilan dashboard. Formulir masuk tidak mengirim nama, email, atau kata sandi ke layanan autentikasi.</p><h3>Kelola penyimpanan browser</h3><p>Keluar dari dashboard untuk menghapus penanda sesi RESIKA dari browser. Menghapus data situs pada pengaturan browser juga akan menghapus penyimpanan tersebut.</p><p>Jangan masukkan kata sandi atau informasi pribadi yang sebenarnya pada prototipe ini.</p></section></main>
+}
+
+function FaqPage(){
+ const [openQuestion,setOpenQuestion]=useState<string|null>(null)
+ const questions=[['Apa itu RESIKA?','RESIKA menghubungkan layanan bank sampah dengan informasi lingkungan dan dataset persampahan Karawang.'],['Bagaimana cara mengunduh dataset?','Buka halaman Dataset, pilih dataset untuk melihat pratinjau, lalu tekan Unduh CSV.'],['Apakah semua angka merupakan data resmi?','Tidak. Beberapa angka pada pratinjau adalah simulasi atau estimasi dan diberi keterangan. Periksa status data pada pratinjau sebelum menggunakannya.'],['Bagaimana cara menabung dari sampah?','Masuk ke akun nasabah melalui menu Bank Sampah untuk membuka dashboard dan layanan setoran.']]
+ return <main className="public-content"><PageHead kicker="PUSAT BANTUAN" title="Pertanyaan Umum" desc="Jawaban singkat tentang layanan, dataset, dan informasi lingkungan di RESIKA."/><section className="about-faq" aria-label="Pertanyaan yang sering diajukan">{questions.map(([question,answer],index)=>{const isOpen=openQuestion===question;const answerId=`faq-answer-${index}`;return <article className="about-faq-item" key={question}><button id={`faq-question-${index}`} className="faq-question" type="button" aria-expanded={isOpen} aria-controls={answerId} onClick={()=>setOpenQuestion(isOpen?null:question)}>{question}<span aria-hidden="true">{isOpen?'−':'+'}</span></button><div id={answerId} className={`faq-answer${isOpen?' is-open':''}`} role="region" aria-labelledby={`faq-question-${index}`} aria-hidden={!isOpen}><div><p>{answer}</p></div></div></article>})}</section></main>
 }
 
 function WasteValueCalculator(){
@@ -901,9 +971,40 @@ function Devices(){
  const toggleMaintenance=()=>{setMaintenance(value=>!value);setFeedback(maintenance?'Mode pemeliharaan dinonaktifkan.':'Mode pemeliharaan diaktifkan untuk ECO-ATM kampus.')}
  return <div className="device-monitoring-page campus-device-page"><PageHead kicker="MONITORING PERANGKAT · AREA KAMPUS" title="ECO-ATM Kampus" desc="Pantau kondisi satu perangkat bank sampah yang beroperasi di lingkungan kampus."><span className={`live-badge${maintenance?' maintenance-badge':''}`}><i/> {maintenance?'PEMELIHARAAN':'ONLINE'}</span></PageHead><div className="kpi-grid four compact"><Kpi icon="atm" title="Perangkat terpasang" value="1" sub="ECO-ATM kampus"/><Kpi icon="database" title="Kapasitas terisi" value="64%" delta="36% tersedia" color="blue" sub="Volume wadah saat ini"/><Kpi icon="settings" title="Kondisi sensor" value="Normal" color="purple" sub="Sensor berat dan identifikasi"/><Kpi icon="history" title="Setoran hari ini" value="7" color="orange" sub="Transaksi tercatat"/></div><div className="campus-device-layout"><section className="card campus-device-card"><div className="campus-device-heading"><span className="icon-tile green"><Icon name="atm" size={24}/></span><div><small>IDENTITAS PERANGKAT</small><h2>ECO-ATM-008</h2></div><span className={`status ${maintenance?'pending':'success'}`}><i/>{maintenance?'Pemeliharaan':'Beroperasi'}</span></div><div className="campus-device-info"><span><small>LOKASI</small><b>Area Kampus</b></span><span><small>KONEKSI IoT</small><b>{maintenance?'Dijeda sementara':'Terhubung · Stabil'}</b></span><span><small>SINKRONISASI TERAKHIR</small><b>{lastSync}</b></span></div><div className="campus-capacity"><div><span>Kapasitas wadah</span><b>64% terisi</b></div><i><em style={{width:'64%'}}/></i><small>36% kapasitas masih tersedia</small></div><div className="campus-device-actions"><button className="outline-btn" onClick={syncDevice}><Icon name="history" size={17}/> Sinkronkan perangkat</button><button className={maintenance?'solid-btn':'outline-btn'} onClick={toggleMaintenance}><Icon name="settings" size={17}/>{maintenance?'Akhiri pemeliharaan':'Jadwalkan pemeliharaan'}</button></div>{feedback&&<p className="campus-device-feedback" role="status">{feedback}</p>}</section><section className="card campus-sensor-card"><CardTitle title="Pemeriksaan perangkat" sub="Status sensor dan konektivitas"/><div className="campus-sensor-row"><span className="sensor-check-icon">✓</span><span><b>Sensor berat</b><small>Siap membaca bobot setoran</small></span><em>Normal</em></div><div className="campus-sensor-row"><span className="sensor-check-icon">✓</span><span><b>Sensor identifikasi</b><small>Pengenalan kategori sampah aktif</small></span><em>Aktif</em></div><div className="campus-sensor-row"><span className="sensor-check-icon">✓</span><span><b>Koneksi perangkat</b><small>Jaringan IoT dan sinkronisasi data</small></span><em>{maintenance?'Dijeda':'Stabil'}</em></div><div className="campus-activity"><b>Aktivitas terakhir</b><span><small>09:42</small> Setoran botol PET · 4,8 kg</span><span><small>09:18</small> Setoran kardus · 7,2 kg</span><span><small>08:56</small> Sinkronisasi data berhasil</span></div></section></div></div>
 }
+type OpenDataset={id:string;category:string;title:string;description:string;updated:string;color:string;headers:string[];rows:string[][]}
+const openWasteDatasets:OpenDataset[]=[
+ {id:'setoran',category:'Setoran Sampah',title:'Contoh Catatan Setoran Sampah',description:'Contoh catatan transaksi setoran dengan jenis, berat, nilai, dan status.',updated:'24 Jun 2025',color:'green',headers:['id_transaksi','tanggal','jenis_sampah','berat','nilai_setoran','status'],rows:txRows.map(row=>[row[0],row[1],row[2],row[3],row[4],row[5]])},
+ {id:'komposisi',category:'Komposisi Sampah',title:'Komposisi Sampah Terkelola',description:'Ringkasan komposisi sampah yang ditampilkan pada pratinjau dashboard RESIKA.',updated:'24 Jun 2025',color:'blue',headers:['jenis_sampah','persentase','berat_kg','status_data'],rows:[['Plastik','38%','1079.2','simulasi'],['Kertas','26%','738.4','simulasi'],['Logam','19%','539.6','simulasi'],['Lainnya','17%','482.8','simulasi']]},
+ {id:'tarif',category:'Tarif Sampah',title:'Tarif Acuan Jenis Sampah',description:'Daftar tarif per kilogram yang digunakan pada kalkulator sampah RESIKA.',updated:'20 Jun 2025',color:'purple',headers:['jenis_sampah','kategori','tarif_rupiah_per_kg','status_data'],rows:[['Botol Plastik PET','Plastik','5000','contoh aplikasi'],['Kardus Bersih','Kertas','2500','contoh aplikasi'],['Kaleng Aluminium','Logam','15000','contoh aplikasi'],['Botol Kaca','Kaca','1200','contoh aplikasi']]},
+ {id:'prediksi',category:'Prediksi Sampah',title:'Ringkasan Prediksi Volume Sampah',description:'Ringkasan angka historis dan proyeksi pada pratinjau model lingkungan RESIKA.',updated:'18 Jun 2025',color:'orange',headers:['indikator','periode','volume_ton','status_data'],rows:[['Volume terkelola','Historis terakhir','2.84','contoh aplikasi'],['Volume terkelola','Prediksi 30 hari','3.09','estimasi model']]},
+]
+
 function OpenData(){
- const sets=[['Persampahan','Rekapitulasi Pengelolaan Sampah per Kecamatan','Data agregat bulanan pengumpulan dan pengelolaan sampah di wilayah Karawang.','CSV · XLSX','24 Jun 2025','green'],['Kualitas Udara','Indeks Standar Pencemar Udara Karawang','Pemantauan parameter kualitas udara dari stasiun pengamatan lingkungan.','CSV · JSON','22 Jun 2025','blue'],['Kualitas Air','Pemantauan Kualitas Air Sungai Citarum','Hasil pengukuran berkala parameter fisika dan kimia pada titik pantau.','CSV · PDF','18 Jun 2025','purple'],['Tutupan Lahan','Perubahan Tutupan Lahan Kabupaten Karawang','Klasifikasi tutupan lahan berdasarkan citra dan observasi periodik.','GeoJSON · SHP','10 Jun 2025','orange']]
- return <div className="open-data-page"><div className="open-hero"><div><span>ENVIRONMENTAL OPEN DATA</span><h1>Data lingkungan untuk<br/>Karawang yang <em>terbuka.</em></h1><p>Jelajahi, akses, dan manfaatkan data lingkungan Kabupaten Karawang secara transparan.</p><label><Icon name="search"/><input placeholder="Cari dataset, topik, atau kata kunci..."/><button>Cari dataset</button></label></div><div className="data-orb"><Icon name="database" size={58}/><span></span><span></span><span></span></div></div><div className="category-chips">{['Semua dataset','Persampahan','Kualitas Udara','Kualitas Air','Emisi','Pengelolaan','Tutupan Lahan'].map((x,i)=><button key={x} className={i===0?'active':''}>{x}</button>)}</div><div className="dataset-head"><div><b>Dataset terbaru</b><small>64 dataset tersedia untuk diakses publik</small></div><NeoDropdown label="Urutkan dataset" defaultValue="latest" options={[{value:'latest',label:'Urutkan: Terbaru'},{value:'oldest',label:'Urutkan: Terlama'},{value:'name',label:'Urutkan: Nama A–Z'}]}/></div><div className="dataset-grid">{sets.map(s=><div className="card dataset-card" key={s[1]}><div><span className={`icon-tile ${s[5]}`}><Icon name="database"/></span><span>{s[0]}</span></div><h3>{s[1]}</h3><p>{s[2]}</p><div className="meta"><span><Icon name="history" size={14}/> Diperbarui {s[4]}</span><span><Icon name="download" size={14}/> {s[3]}</span></div><button>Jelajahi dataset <Icon name="arrow" size={16}/></button></div>)}</div></div>
+ const [query,setQuery]=useState('')
+ const [category,setCategory]=useState('Semua dataset')
+ const [sort,setSort]=useState('latest')
+ const [selectedId,setSelectedId]=useState<string|null>(null)
+ const resultsRef=useRef<HTMLDivElement>(null)
+ const categories=['Semua dataset',...openWasteDatasets.map(dataset=>dataset.category)]
+ const filtered=openWasteDatasets.filter(dataset=>(category==='Semua dataset'||dataset.category===category)&&`${dataset.title} ${dataset.description} ${dataset.category}`.toLowerCase().includes(query.trim().toLowerCase()))
+ const sorted=[...filtered].sort((a,b)=>sort==='name'?a.title.localeCompare(b.title):sort==='oldest'?Date.parse(a.updated)-Date.parse(b.updated):Date.parse(b.updated)-Date.parse(a.updated))
+ const selected=openWasteDatasets.find(dataset=>dataset.id===selectedId)
+ const download=(dataset:OpenDataset)=>{
+  const escape=(value:string)=>`"${value.replace(/"/g,'""')}"`
+  const csv=[dataset.headers,...dataset.rows].map(row=>row.map(escape).join(',')).join('\r\n')
+  const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'})
+  const url=URL.createObjectURL(blob)
+  const link=document.createElement('a')
+  link.href=url;link.download=`resika-${dataset.id}.csv`;link.click()
+  window.setTimeout(()=>URL.revokeObjectURL(url),1000)
+ }
+ return <div className="open-data-page"><div className="open-hero"><div><span>OPEN DATA · SAMPAH</span><h1>Dataset sampah<br/>Karawang yang <em>terbuka.</em></h1><p>Lihat isi dataset, temukan data yang dibutuhkan, lalu unduh untuk diolah kembali.</p><form className="dataset-search" role="search" onSubmit={event=>{event.preventDefault();resultsRef.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});resultsRef.current?.focus()}}><Icon name="search"/><input value={query} onChange={event=>setQuery(event.target.value)} aria-label="Cari dataset sampah" placeholder="Cari dataset, topik, atau kata kunci..."/><button type="submit">Cari dataset</button></form></div><div className="data-orb"><Icon name="database" size={58}/><span></span><span></span><span></span></div></div>
+  <div className="category-chips" role="group" aria-label="Filter kategori dataset">{categories.map(item=><button type="button" key={item} className={category===item?'active':''} aria-pressed={category===item} onClick={()=>setCategory(item)}>{item}</button>)}</div>
+  <div className="dataset-head" ref={resultsRef} tabIndex={-1}><div><b>Dataset sampah</b><small aria-live="polite">Menampilkan {filtered.length} dari {openWasteDatasets.length} dataset · CSV · Lisensi CC BY 4.0</small></div><label className="dataset-sort">Urutkan<select aria-label="Urutkan dataset" value={sort} onChange={event=>setSort(event.target.value)}><option value="latest">Terbaru</option><option value="oldest">Terlama</option><option value="name">Nama A–Z</option></select></label></div>
+  <div className="dataset-grid">{sorted.map(dataset=><article className="card dataset-card" key={dataset.id}><div><span className={`icon-tile ${dataset.color}`}><Icon name="database"/></span><span>{dataset.category}</span></div><h3>{dataset.title}</h3><p>{dataset.description}</p><div className="meta"><span><Icon name="history" size={14}/> Diperbarui {dataset.updated}</span><span><Icon name="download" size={14}/> CSV · {dataset.rows.length} baris</span></div><div className="dataset-actions"><button type="button" aria-expanded={selectedId===dataset.id} onClick={()=>setSelectedId(selectedId===dataset.id?null:dataset.id)}>{selectedId===dataset.id?'Tutup pratinjau':'Lihat dataset'} <Icon name="arrow" size={16}/></button><button type="button" className="dataset-download" onClick={()=>download(dataset)}><Icon name="download" size={15}/> Unduh CSV</button></div></article>)}</div>
+  {sorted.length===0&&<div className="card dataset-empty" role="status"><p>Tidak ada dataset yang cocok dengan pencarian atau filter ini.</p><button type="button" className="outline-btn" onClick={()=>{setQuery('');setCategory('Semua dataset')}}>Hapus pencarian dan filter</button></div>}
+  {selected&&<section className="card dataset-preview" aria-label={`Pratinjau ${selected.title}`} aria-live="polite"><div className="dataset-preview-head"><div><small>PRATINJAU DATASET · {selected.category.toUpperCase()}</small><h2>{selected.title}</h2><p>{selected.description}</p></div><button className="solid-btn" type="button" onClick={()=>download(selected)}><Icon name="download" size={16}/> Unduh CSV</button></div><div className="table-scroll"><table><thead><tr>{selected.headers.map(header=><th key={header}>{header.replace(/_/g,' ')}</th>)}</tr></thead><tbody>{selected.rows.map((row,index)=><tr key={`${selected.id}-${index}`}>{row.map((value,column)=><td key={`${selected.id}-${index}-${column}`}>{value}</td>)}</tr>)}</tbody></table></div><p className="dataset-license">Lisensi CC BY 4.0 · Data contoh dari pratinjau RESIKA. Angka berstatus simulasi atau estimasi bukan data resmi terverifikasi.</p></section>}
+ </div>
 }
 
 function Intelligence({page}:{page:string}) {
@@ -922,7 +1023,7 @@ function Intelligence({page}:{page:string}) {
  },{scope:intelligenceRef,dependencies:[page],revertOnUpdate:true})
  if(page==='Open Data') return <OpenData/>
  if(page==='Simulasi Skenario') return <div className="scenario-page"><PageHead kicker="SCENARIO LAB" title="Simulasi Skenario" desc="Eksplorasi potensi dampak dengan mengubah parameter pengelolaan sampah."><button className="outline-btn">Simpan skenario</button></PageHead><div className="simulation-grid"><div className="card controls"><CardTitle title="Parameter skenario" sub="Sesuaikan nilai untuk melihat proyeksi"/><label className="scenario-control" htmlFor="scenario-volume"><span className="scenario-control-head"><span>Volume pengumpulan</span><b>{volume} <small>ton / bulan</small></b></span><input id="scenario-volume" type="range" min="10" max="120" value={volume} onChange={e=>setVolume(+e.target.value)}/><span className="range-labels"><i>10 ton</i><i>120 ton</i></span></label><label className="scenario-control" htmlFor="scenario-recycle"><span className="scenario-control-head"><span>Persentase daur ulang</span><b>{recycle}<small>%</small></b></span><input id="scenario-recycle" type="range" min="10" max="95" value={recycle} onChange={e=>setRecycle(+e.target.value)}/><span className="range-labels"><i>10%</i><i>95%</i></span></label><div className="composition"><div className="composition-heading"><small>KOMPOSISI SAMPAH</small><span>Komposisi saat ini</span></div><div className="composition-grid">{[['Plastik','38%'],['Kertas','26%'],['Logam','19%'],['Lainnya','17%']].map((x,i)=><span className={`composition-item composition-${i+1}`} key={x[0]}><b>{x[0]}</b><i>{x[1]}</i></span>)}</div></div></div><div className="card projection"><span className="estimate-pill">HASIL PROYEKSI · ESTIMASI</span><h2>Dampak lingkungan skenario</h2><div className="projection-main"><Icon name="leaf" size={38}/><span><small>Estimasi reduksi emisi</small><b>{Math.round(volume*recycle*.018)} ton CO₂e</b><em>per bulan</em></span></div><div className="project-kpis"><span><small>SAMPAH DIDAUR ULANG</small><b>{(volume*recycle/100).toFixed(1)} ton</b></span><span><small>RESIDU DIALIHKAN</small><b>{(volume*(100-recycle)/100).toFixed(1)} ton</b></span><span><small>SETARA POHON</small><b>± {Math.round(volume*recycle*.22)}</b></span></div><p className="methodology-note"><Icon name="bell" size={16}/><span><b>Catatan metodologi</b><small>Hasil merupakan estimasi skenario, bukan pengukuran aktual. Faktor emisi mengacu pada parameter model yang dapat diperbarui.</small></span></p></div></div></div>
- return <div className="intelligence-page" ref={intelligenceRef}><PageHead kicker="ENVIRONMENTAL INTELLIGENCE" title={page==='Overview Intelligence'?'Intelligence Overview':page} desc="Analisis historis, estimasi dampak, dan prediksi untuk keputusan lingkungan yang lebih baik."><button className="outline-btn"><Icon name="download" size={17}/> Unduh analisis</button></PageHead><div className="insight-banner"><span><Icon name="chart"/></span><div><small>INSIGHT UTAMA · MODEL JUNI 2025</small><b>Volume sampah terkelola diproyeksikan meningkat 8,7% dalam 30 hari.</b><p>Prediksi berbasis pola historis 18 bulan. Interval kepercayaan 86%.</p></div><button>Lihat metodologi</button></div><div className="kpi-grid four"><Kpi icon="leaf" title="Data Historis Terakhir" value="2,84 ton" delta="+12,4%" sub="Pengukuran aktual"/><Kpi icon="chart" title="Prediksi 30 Hari" value="3,09 ton" delta="+8,7%" color="purple" sub="Prediksi ML"/><Kpi icon="leaf" title="Estimasi Reduksi" value="1,16 tCO₂e" color="blue" sub="Estimasi model"/><Kpi icon="database" title="Akurasi Model" value="91,2%" color="orange" sub="MAPE 8,8%"/></div><div className="dashboard-grid intel-grid"><div className="card chart-card span2"><CardTitle title="Historis aktual & prediksi volume sampah" sub="Jan 2024 - Jul 2025"/><div className="chart-legend"><span><i className="green"/> Aktual</span><span><i className="purple"/> Prediksi ML</span><span><i className="gray"/> Interval prediksi</span></div><Chart purple/><div className="prediction-zone">PERIODE PREDIKSI</div></div><div className="card model-card"><CardTitle title="Informasi model"/><span><small>MODEL AKTIF</small><b>Gradient Boosting v2.4</b></span><span><small>DILATIH TERAKHIR</small><b>01 Juni 2025</b></span><div className="metric"><span><b>91,2%</b><small>Akurasi</small></span><span><b>8,8%</b><small>MAPE</small></span></div><p>Prediksi bukan data aktual dan dapat berubah seiring pembaruan data.</p></div></div></div>
+ return <div className="intelligence-page" ref={intelligenceRef}><PageHead kicker="ENVIRONMENTAL INTELLIGENCE · DATA MINING" title={page==='Overview Intelligence'?'Intelligence Overview':page} desc={page==='Hasil Data Mining'||page==='Data Lingkungan'?'Hasil pengolahan data historis sampah Karawang menggunakan model machine learning, disertai prediksi dan evaluasi akurasi.':'Analisis historis, estimasi dampak, dan prediksi untuk keputusan lingkungan yang lebih baik.'}><button className="outline-btn"><Icon name="download" size={17}/> Unduh analisis</button></PageHead><div className="insight-banner"><span><Icon name="chart"/></span><div><small>INSIGHT UTAMA · MODEL JUNI 2025</small><b>Volume sampah terkelola diproyeksikan meningkat 8,7% dalam 30 hari.</b><p>Prediksi berbasis pola historis 18 bulan. Interval kepercayaan 86%.</p></div><button>Lihat metodologi</button></div><div className="kpi-grid four"><Kpi icon="leaf" title="Data Historis Terakhir" value="2,84 ton" delta="+12,4%" sub="Pengukuran aktual"/><Kpi icon="chart" title="Prediksi 30 Hari" value="3,09 ton" delta="+8,7%" color="purple" sub="Prediksi ML"/><Kpi icon="leaf" title="Estimasi Reduksi" value="1,16 tCO₂e" color="blue" sub="Estimasi model"/><Kpi icon="database" title="Akurasi Model" value="91,2%" color="orange" sub="MAPE 8,8%"/></div><div className="dashboard-grid intel-grid"><div className="card chart-card span2"><CardTitle title="Historis aktual & prediksi volume sampah" sub="Jan 2024 - Jul 2025"/><div className="chart-legend"><span><i className="green"/> Aktual</span><span><i className="purple"/> Prediksi ML</span><span><i className="gray"/> Interval prediksi</span></div><Chart purple/><div className="prediction-zone">PERIODE PREDIKSI</div></div><div className="card model-card"><CardTitle title="Informasi model"/><span><small>MODEL AKTIF</small><b>Gradient Boosting v2.4</b></span><span><small>DILATIH TERAKHIR</small><b>01 Juni 2025</b></span><div className="metric"><span><b>91,2%</b><small>Akurasi</small></span><span><b>8,8%</b><small>MAPE</small></span></div><p>Prediksi bukan data aktual dan dapat berubah seiring pembaruan data.</p></div></div></div>
 }
 
 function Environment(){return <Intelligence page="Estimasi Emisi"/>}
@@ -985,16 +1086,53 @@ function LandingLoader({leaving=false}:{leaving?:boolean}){
 }
 
 export default function App() {
-  const currentPath=window.location.pathname.replace(/\/+$/,'')||'/'
+  const [currentPath,setCurrentPath]=useState(()=>window.location.pathname.replace(/\/+$/,'')||'/')
   const isAdminRoute=currentPath.startsWith('/admin')
   const isAdminLoginRoute=currentPath==='/admin'||currentPath==='/admin/login'
   const isAdminDashboardRoute=currentPath==='/admin/dashboard'
-  const [view,setView]=useState<'landing'|'auth'|'workspace'>(isAdminLoginRoute?'auth':isAdminDashboardRoute?'workspace':'landing')
+  const isLoginRoute=currentPath==='/login'
+  const isCustomerDashboardRoute=currentPath==='/dashboard'
+  const isBankSampahRoute=currentPath==='/bank-sampah'
+  const hasCustomerSession=localStorage.getItem('resika-role')==='customer'
+  const [view,setView]=useState<'landing'|'auth'|'workspace'>(isAdminLoginRoute||isLoginRoute||isBankSampahRoute&&!hasCustomerSession?'auth':isAdminDashboardRoute||isCustomerDashboardRoute||isBankSampahRoute?'workspace':'landing')
   const [workspaceRole,setWorkspaceRole]=useState<WorkspaceRole>(isAdminRoute?'admin':'customer')
   const [isLandingLoading,setIsLandingLoading]=useState(true)
   const [isLandingLoaderLeaving,setIsLandingLoaderLeaving]=useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
   const previousView = useRef<typeof view | null>(null)
+  const navigateTo=useCallback((destination:string)=>{
+    const target=new URL(destination,window.location.href)
+    if(target.origin!==window.location.origin){window.location.assign(target.href);return}
+    const nextPath=target.pathname.replace(/\/+$/,'')||'/'
+    const nextUrl=`${nextPath}${target.search}${target.hash}`
+    if(nextUrl===`${window.location.pathname}${window.location.search}${window.location.hash}`){window.scrollTo({top:0,left:0,behavior:'instant'});return}
+    window.history.pushState({},'',nextUrl)
+    setCurrentPath(nextPath)
+    if(nextPath==='/login'||nextPath==='/admin'||nextPath==='/admin/login')setView('auth')
+    else if(nextPath==='/dashboard'||nextPath==='/admin/dashboard'){
+      setWorkspaceRole(nextPath.startsWith('/admin')?'admin':'customer')
+      setView('workspace')
+    }else setView('landing')
+    window.scrollTo({top:0,left:0,behavior:'instant'})
+  },[])
+  useEffect(()=>{
+    const restoreRoute=()=>{
+      const nextPath=window.location.pathname.replace(/\/+$/,'')||'/'
+      setCurrentPath(nextPath)
+      if(nextPath==='/login'||nextPath==='/admin'||nextPath==='/admin/login')setView('auth')
+      else if(nextPath==='/dashboard'||nextPath==='/admin/dashboard'){
+        setWorkspaceRole(nextPath.startsWith('/admin')?'admin':'customer')
+        setView('workspace')
+      }else setView('landing')
+      window.scrollTo({top:0,left:0,behavior:'instant'})
+    }
+    window.addEventListener('popstate',restoreRoute)
+    return ()=>window.removeEventListener('popstate',restoreRoute)
+  },[])
+  useEffect(()=>{
+    if(isCustomerDashboardRoute&&localStorage.getItem('resika-role')!=='customer')navigateTo('/login')
+    if(isBankSampahRoute)navigateTo(localStorage.getItem('resika-role')==='customer'?'/dashboard':'/login')
+  },[isCustomerDashboardRoute,isBankSampahRoute,navigateTo])
   useLayoutEffect(()=>{
     if(window.location.hash){
       window.history.replaceState(window.history.state,'',`${window.location.pathname}${window.location.search}`)
@@ -1010,7 +1148,8 @@ export default function App() {
     const hideTimeout=window.setTimeout(()=>setIsLandingLoading(false),reducedMotion?250:3800)
     return ()=>{window.clearTimeout(leaveTimeout);window.clearTimeout(hideTimeout)}
   },[view])
-  const page=useMemo(()=>view==='landing'?<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth adminMode={isAdminLoginRoute} onDone={(role)=>{setWorkspaceRole(role);if(role==='admin')window.history.pushState({},'','/admin/dashboard');setView('workspace')}} onBack={()=>{if(isAdminRoute)window.location.assign('/');else window.location.reload()}}/>:<Workspace initialRole={workspaceRole} onHome={()=>{if(isAdminRoute)window.location.assign('/');else window.location.reload()}}/>,[view,workspaceRole,isAdminRoute,isAdminLoginRoute])
+  const isPublicDetailRoute=Object.prototype.hasOwnProperty.call(PUBLIC_PAGE_TITLES,currentPath)&&currentPath!=='/beranda'&&!isBankSampahRoute
+  const page=useMemo(()=>view==='landing'?isPublicDetailRoute?<PublicPage path={currentPath} onLogin={()=>setView('auth')} onEnter={()=>setView('workspace')}/>:<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth adminMode={isAdminLoginRoute} onDone={(role)=>{localStorage.setItem('resika-role',role);setWorkspaceRole(role);navigateTo(role==='admin'?'/admin/dashboard':'/dashboard')}} onBack={()=>{if(isAdminRoute||isLoginRoute)navigateTo('/');else setView('landing')}}/>:<Workspace initialRole={workspaceRole} onHome={()=>{localStorage.removeItem('resika-role');navigateTo('/beranda')}}/>,[view,workspaceRole,isAdminRoute,isAdminLoginRoute,isLoginRoute,isPublicDetailRoute,currentPath,navigateTo])
   useGSAP(() => {
     const stage = stageRef.current
     const previous = previousView.current
@@ -1023,5 +1162,15 @@ export default function App() {
     )
   }, { scope: stageRef, dependencies: [view], revertOnUpdate: true })
 
-  return <div className="app-stage" ref={stageRef}>{page}{view==='landing'&&isLandingLoading&&<LandingLoader leaving={isLandingLoaderLeaving}/>}</div>
+  return <div className="app-stage" ref={stageRef} onClick={event=>{
+    const target=event.target as Element
+    const anchor=target.closest('a[href]') as HTMLAnchorElement|null
+    if(!anchor||event.defaultPrevented||anchor.hasAttribute('download')||anchor.target==='_blank'||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+    const href=anchor.getAttribute('href')
+    if(!href||href.startsWith('#'))return
+    const url=new URL(href,window.location.href)
+    if(url.origin!==window.location.origin)return
+    event.preventDefault()
+    navigateTo(`${url.pathname}${url.search}${url.hash}`)
+  }}>{page}{view==='landing'&&!isPublicDetailRoute&&isLandingLoading&&<LandingLoader leaving={isLandingLoaderLeaving}/>}</div>
 }
