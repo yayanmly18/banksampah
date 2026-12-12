@@ -95,6 +95,25 @@ function SiteNavbar({activePath,onLogin}:{activePath:string,onLogin:()=>void}){
  </header>
 }
 
+function SiteFooter({onLogin,onEnter}:{onLogin:()=>void,onEnter:()=>void}){
+ return <footer className="site-footer" id="tentang">
+  <section className="footer-promo" aria-label="Ajakan bergabung">
+   <div className="footer-promo-copy"><h2>Sampahmu punya<br/><em>cerita baru.</em></h2><p>Mulai pilah, setor, dan lihat dampak baiknya tumbuh bersama.</p></div>
+   <img className="footer-mascot" src={publicAsset('eco-footer-mascot.png')} alt="" aria-hidden="true"/>
+   <div className="footer-promo-action"><button onClick={onLogin}>Gabung sekarang <Icon name="arrow" size={18}/></button></div>
+   <span className="footer-spark" aria-hidden="true"><Icon name="plus" size={48}/></span>
+  </section>
+  <div className="footer-main">
+   <div className="footer-brand"><Logo light/><p>Teknologi untuk Karawang yang lebih hijau, cerdas, dan berkelanjutan.</p><span className="footer-note"><Icon name="leaf" size={16}/> Dampak lokal, masa depan lebih baik.</span></div>
+   <nav className="footer-links" aria-label="Navigasi footer">
+    <div><b>Jelajahi</b>{PUBLIC_FOOTER_NAV.map(([path,label])=><a href={publicHref(path)} key={path}>{label}</a>)}</div>
+    <div><b>Mulai</b><button onClick={onEnter}>Jelajahi dashboard</button><button onClick={onLogin}>Masuk atau daftar</button><a href="/tentang">Tentang platform</a></div>
+   </nav>
+  </div>
+  <div className="footer-bottom"><small>© 2026 RESIKA · Recycle UNSIKA</small><button type="button" onClick={()=>window.scrollTo({top:0,left:0,behavior:'smooth'})}>Kembali ke atas ↑</button></div>
+ </footer>
+}
+
 function CountUp({ value, decimals = 0, suffix = '' }: { value: number, decimals?: number, suffix?: string }) {
   const initialValue = new Intl.NumberFormat('id-ID', {
     minimumFractionDigits: decimals,
@@ -315,7 +334,6 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
 
         gsap.to('.hero-copy', {
           y: -46,
-          autoAlpha: .35,
           ease: 'none',
           scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 },
         })
@@ -513,22 +531,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
         <div className="environment-intro-copy"><span className="section-kicker">DATA LINGKUNGAN</span><h2 id="environment-intro-title">Pahami tren lingkungan Karawang.</h2><p>Data historis sampah diolah dengan metode data mining untuk menampilkan tren, prediksi volume, dan evaluasi model. Lihat hasil pengolahannya di halaman Data Lingkungan.</p><a className="dark-btn" href="/data-lingkungan">Lihat hasil data mining <Icon name="arrow" size={17}/></a></div>
       </section>
     </main>
-    <footer className="site-footer" id="tentang">
-      <section className="footer-promo" aria-label="Ajakan bergabung">
-        <div className="footer-promo-copy"><h2>Sampahmu punya<br/><em>cerita baru.</em></h2><p>Mulai pilah, setor, dan lihat dampak baiknya tumbuh bersama.</p></div>
-        <img className="footer-mascot" src={publicAsset('eco-footer-mascot.png')} alt="" aria-hidden="true" />
-        <div className="footer-promo-action"><button onClick={onLogin}>Gabung sekarang <Icon name="arrow" size={18}/></button></div>
-        <span className="footer-spark" aria-hidden="true"><Icon name="plus" size={48}/></span>
-      </section>
-      <div className="footer-main">
-        <div className="footer-brand"><Logo light/><p>Teknologi untuk Karawang yang lebih hijau, cerdas, dan berkelanjutan.</p><span className="footer-note"><Icon name="leaf" size={16}/> Dampak lokal, masa depan lebih baik.</span></div>
-        <nav className="footer-links" aria-label="Navigasi footer">
-          <div><b>Jelajahi</b>{PUBLIC_FOOTER_NAV.map(([path,label])=><a href={publicHref(path)} key={path}>{label}</a>)}</div>
-          <div><b>Mulai</b><button onClick={onEnter}>Jelajahi dashboard</button><button onClick={onLogin}>Masuk atau daftar</button><a href="/tentang">Tentang platform</a></div>
-        </nav>
-      </div>
-      <div className="footer-bottom"><small>© 2026 RESIKA · Recycle UNSIKA</small><span>Dibangun untuk warga dan lingkungan Karawang</span><a href="#beranda" onClick={()=>setActiveNav('beranda')}>Kembali ke atas ↑</a></div>
-    </footer>
+    <SiteFooter onLogin={onLogin} onEnter={onEnter}/>
   </div>
 }
 
@@ -546,7 +549,7 @@ function PublicPage({ path, onLogin, onEnter }: { path:string, onLogin:()=>void,
     : path==='/data-lingkungan' ? <main className="public-content"><Intelligence page="Data Lingkungan"/></main>
     : ABOUT_NAV.some(([url])=>url===path)&&path!=='/tentang' ? <AboutSubpage path={path}/>
     : <main className="public-content"><PageHead kicker="TENTANG RESIKA" title="Teknologi untuk Karawang yang lebih hijau." desc="RESIKA menghubungkan pengelolaan bank sampah, data lingkungan, dan partisipasi warga dalam satu ekosistem digital."/><section className="public-info-card about-overview"><span className="section-kicker">RECYCLE UNSIKA</span><h2>Data dan layanan lingkungan, terhubung dalam satu portal.</h2><p>RESIKA membantu warga mengakses layanan bank sampah, memahami informasi lingkungan, dan menggunakan dataset persampahan. Informasi dan angka pratinjau diberi keterangan agar konteks dan sumbernya jelas.</p><a className="primary-btn" href="/dataset">Jelajahi dataset <Icon name="arrow" size={18}/></a></section><section className="about-services" aria-labelledby="about-services-title"><div><span className="section-kicker">LAYANAN PORTAL</span><h2 id="about-services-title">Pilih layanan yang kamu butuhkan.</h2></div><div className="about-service-grid"><a href={publicHref('/bank-sampah')}><span className="icon-tile green"><Icon name="atm"/></span><b>Bank Sampah</b><p>Setor sampah dan pantau tabungan nasabah.</p><span className="about-service-link">Buka layanan <Icon name="arrow" size={15}/></span></a><a href="/data-lingkungan"><span className="icon-tile blue"><Icon name="chart"/></span><b>Data Lingkungan</b><p>Lihat hasil pengolahan data dan prediksi lingkungan.</p><span className="about-service-link">Lihat hasil <Icon name="arrow" size={15}/></span></a><a href="/dataset"><span className="icon-tile purple"><Icon name="database"/></span><b>Dataset Sampah</b><p>Pratinjau dan unduh dataset terbuka dalam format CSV.</p><span className="about-service-link">Jelajahi data <Icon name="arrow" size={15}/></span></a></div></section><section className="about-workflow"><span className="section-kicker">CARA MENGGUNAKAN DATA</span><h2>Dari pencarian sampai pemanfaatan.</h2><ol><li><b>Temukan</b><span>Cari dataset berdasarkan topik atau kategori.</span></li><li><b>Tinjau</b><span>Buka pratinjau dan periksa metadata serta catatan data.</span></li><li><b>Unduh</b><span>Ambil berkas CSV dan gunakan sesuai lisensi yang tercantum.</span></li></ol></section></main>}</div>
-    <footer className="public-footer"><Logo/><span>© 2026 RESIKA · Recycle UNSIKA</span>{PUBLIC_FOOTER_NAV.map(([url,label])=><a href={publicHref(url)} key={url}>{label}</a>)}</footer>
+    <SiteFooter onLogin={onLogin} onEnter={onEnter}/>
   </div>
 }
 
@@ -1100,35 +1103,34 @@ export default function App() {
   const [isLandingLoaderLeaving,setIsLandingLoaderLeaving]=useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
   const previousView = useRef<typeof view | null>(null)
-  const navigateTo=useCallback((destination:string)=>{
-    const target=new URL(destination,window.location.href)
-    if(target.origin!==window.location.origin){window.location.assign(target.href);return}
-    const nextPath=target.pathname.replace(/\/+$/,'')||'/'
-    const nextUrl=`${nextPath}${target.search}${target.hash}`
-    if(nextUrl===`${window.location.pathname}${window.location.search}${window.location.hash}`){window.scrollTo({top:0,left:0,behavior:'instant'});return}
-    window.history.pushState({},'',nextUrl)
+  const hasPlayedLandingLoader = useRef(view!=='landing')
+  const syncRoute=useCallback((nextPath:string)=>{
     setCurrentPath(nextPath)
     if(nextPath==='/login'||nextPath==='/admin'||nextPath==='/admin/login')setView('auth')
     else if(nextPath==='/dashboard'||nextPath==='/admin/dashboard'){
       setWorkspaceRole(nextPath.startsWith('/admin')?'admin':'customer')
       setView('workspace')
     }else setView('landing')
-    window.scrollTo({top:0,left:0,behavior:'instant'})
   },[])
+  const navigateTo=useCallback((destination:string)=>{
+    const target=new URL(destination,window.location.href)
+    if(target.origin!==window.location.origin){window.location.assign(target.href);return}
+    const nextPath=target.pathname.replace(/\/+$/,'')||'/'
+    const nextUrl=`${nextPath}${target.search}${target.hash}`
+    if(nextUrl===`${window.location.pathname}${window.location.search}${window.location.hash}`){syncRoute(nextPath);window.scrollTo({top:0,left:0,behavior:'instant'});return}
+    window.history.pushState({},'',nextUrl)
+    syncRoute(nextPath)
+    window.scrollTo({top:0,left:0,behavior:'instant'})
+  },[syncRoute])
   useEffect(()=>{
     const restoreRoute=()=>{
       const nextPath=window.location.pathname.replace(/\/+$/,'')||'/'
-      setCurrentPath(nextPath)
-      if(nextPath==='/login'||nextPath==='/admin'||nextPath==='/admin/login')setView('auth')
-      else if(nextPath==='/dashboard'||nextPath==='/admin/dashboard'){
-        setWorkspaceRole(nextPath.startsWith('/admin')?'admin':'customer')
-        setView('workspace')
-      }else setView('landing')
+      syncRoute(nextPath)
       window.scrollTo({top:0,left:0,behavior:'instant'})
     }
     window.addEventListener('popstate',restoreRoute)
     return ()=>window.removeEventListener('popstate',restoreRoute)
-  },[])
+  },[syncRoute])
   useEffect(()=>{
     if(isCustomerDashboardRoute&&localStorage.getItem('resika-role')!=='customer')navigateTo('/login')
     if(isBankSampahRoute)navigateTo(localStorage.getItem('resika-role')==='customer'?'/dashboard':'/login')
@@ -1141,6 +1143,8 @@ export default function App() {
   },[view])
   useEffect(()=>{
     if(view!=='landing'){setIsLandingLoading(false);setIsLandingLoaderLeaving(false);return}
+    if(hasPlayedLandingLoader.current){setIsLandingLoading(false);setIsLandingLoaderLeaving(false);return}
+    hasPlayedLandingLoader.current=true
     setIsLandingLoading(true)
     setIsLandingLoaderLeaving(false)
     const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1149,7 +1153,7 @@ export default function App() {
     return ()=>{window.clearTimeout(leaveTimeout);window.clearTimeout(hideTimeout)}
   },[view])
   const isPublicDetailRoute=Object.prototype.hasOwnProperty.call(PUBLIC_PAGE_TITLES,currentPath)&&currentPath!=='/beranda'&&!isBankSampahRoute
-  const page=useMemo(()=>view==='landing'?isPublicDetailRoute?<PublicPage path={currentPath} onLogin={()=>setView('auth')} onEnter={()=>setView('workspace')}/>:<Landing onEnter={()=>setView('workspace')} onLogin={()=>setView('auth')}/>:view==='auth'?<Auth adminMode={isAdminLoginRoute} onDone={(role)=>{localStorage.setItem('resika-role',role);setWorkspaceRole(role);navigateTo(role==='admin'?'/admin/dashboard':'/dashboard')}} onBack={()=>{if(isAdminRoute||isLoginRoute)navigateTo('/');else setView('landing')}}/>:<Workspace initialRole={workspaceRole} onHome={()=>{localStorage.removeItem('resika-role');navigateTo('/beranda')}}/>,[view,workspaceRole,isAdminRoute,isAdminLoginRoute,isLoginRoute,isPublicDetailRoute,currentPath,navigateTo])
+  const page=useMemo(()=>view==='landing'?isPublicDetailRoute?<PublicPage path={currentPath} onLogin={()=>navigateTo('/login')} onEnter={()=>setView('workspace')}/>:<Landing onEnter={()=>setView('workspace')} onLogin={()=>navigateTo('/login')}/>:view==='auth'?<Auth adminMode={isAdminLoginRoute} onDone={(role)=>{localStorage.setItem('resika-role',role);setWorkspaceRole(role);navigateTo(role==='admin'?'/admin/dashboard':'/dashboard')}} onBack={()=>navigateTo(isAdminRoute?'/':'/beranda')}/>:<Workspace initialRole={workspaceRole} onHome={()=>{localStorage.removeItem('resika-role');navigateTo('/beranda')}}/>,[view,workspaceRole,isAdminRoute,isAdminLoginRoute,isPublicDetailRoute,currentPath,navigateTo])
   useGSAP(() => {
     const stage = stageRef.current
     const previous = previousView.current
