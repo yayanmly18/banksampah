@@ -2,7 +2,15 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import ecoHeroCharacter from './assets/eco-hero-character.png'
+import ecoHeroCharacter from './assets/eco-hero-mascot.png'
+import ecoMascotIntelligence from './assets/eco-mascot-intelligence.png'
+import ecoMascotLogin from './assets/eco-mascot-login.png'
+import ecoMascotOpenData from './assets/eco-mascot-open-data.png'
+import ecoMascotRegister from './assets/eco-mascot-register.png'
+import ecoMascotSorting from './assets/eco-mascot-sorting.png'
+import ecoMascotDetection from './assets/eco-mascot-detection.png'
+import ecoMascotImpact from './assets/eco-mascot-impact.png'
+import ecoMascotSavings from './assets/eco-mascot-savings.png'
 import { karawangDistricts, karawangMapBounds } from './data/karawangDistricts'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -99,7 +107,7 @@ function SiteFooter({onLogin,onEnter}:{onLogin:()=>void,onEnter:()=>void}){
  return <footer className="site-footer" id="tentang">
   <section className="footer-promo" aria-label="Ajakan bergabung">
    <div className="footer-promo-copy"><h2>Sampahmu punya<br/><em>cerita baru.</em></h2><p>Mulai pilah, setor, dan lihat dampak baiknya tumbuh bersama.</p></div>
-   <img className="footer-mascot" src={publicAsset('eco-footer-mascot.png')} alt="" aria-hidden="true"/>
+   <img className="footer-mascot" src={ecoMascotSavings} alt="" aria-hidden="true"/>
    <div className="footer-promo-action"><button onClick={onLogin}>Gabung sekarang <Icon name="arrow" size={18}/></button></div>
    <span className="footer-spark" aria-hidden="true"><Icon name="plus" size={48}/></span>
   </section>
@@ -179,7 +187,6 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
         .from('.trust', { autoAlpha: 0, y: 10, duration: .4 }, '-=.16')
         .from('.hero-visual>img', { autoAlpha: 0, scale: .94, y: 18, duration: .8 }, '-=.7')
         .from('.hero-visual .float-card', { autoAlpha: 0, y: 18, stagger: .12, duration: .45 }, '-=.5')
-        .from('.hero-visual .scan-label', { autoAlpha: 0, scale: .9, duration: .3 }, '-=.2')
 
       const revealGroups = [
         { targets: '.public-stat', trigger: '.public-stats' },
@@ -479,11 +486,10 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
         </div>
         <div className="hero-visual">
           <div className="orbit"></div>
-          <img src={ecoHeroCharacter} alt="Relawan eco-tech perempuan bergaya kartun, memegang pemindai daur ulang dan memberi acungan jempol"/>
+          <img src={ecoHeroCharacter} alt="Maskot botol plastik bekas yang menumbuhkan tunas dan memegang koin, simbol sampah bernilai"/>
           <div className="float-card fc-one"><span className="icon-tile green"><Icon name="atm"/></span><div><b>Setor Sampah</b><small>Terhubung ATM IoT</small></div><span className="live-dot"></span></div>
           <div className="float-card fc-two"><span className="icon-tile blue"><Icon name="database"/></span><div><b>Data Lingkungan</b><small>Terbuka & transparan</small></div></div>
           <div className="float-card fc-three"><span className="icon-tile purple"><Icon name="chart"/></span><div><b>Analisis & Prediksi</b><small>Ditenagai machine learning</small></div></div>
-          <div className="scan-label"><span></span> ECO ATM · ONLINE</div>
         </div>
       </section>
 
@@ -494,15 +500,25 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       <section className="section feature-section" id="bank-sampah">
         <div className="section-head"><div><span className="section-kicker">SATU PLATFORM, TIGA KEKUATAN</span><h2 aria-label="Teknologi yang mengubah cara kita menjaga lingkungan."><span aria-hidden="true">{'Teknologi yang mengubah'.split('').map((char, index) => <span className="type-char" key={`feature-first-${index}`}>{char === ' ' ? '\u00a0' : char}</span>)}</span><br/><span aria-hidden="true">{'cara kita menjaga lingkungan.'.split('').map((char, index) => <span className="type-char" key={`feature-second-${index}`}>{char === ' ' ? '\u00a0' : char}</span>)}</span></h2></div><p>Dari sampah rumah tangga hingga wawasan lingkungan berskala kabupaten, semua saling terhubung.</p></div>
         <div className="feature-grid">
-          <FeatureCard num="01" icon="atm" title="Smart Waste Bank" text="Pengelolaan bank sampah digital terintegrasi dengan mesin ATM sampah berbasis IoT." accent="green"/>
-          <FeatureCard num="02" icon="database" title="Environmental Open Data" text="Akses transparan ke dataset lingkungan Karawang yang mudah dieksplorasi dan digunakan." accent="blue"/>
-          <FeatureCard num="03" icon="chart" title="Environmental Intelligence" text="Analisis dampak, estimasi lingkungan, dan prediksi berbasis machine learning." accent="purple"/>
+          <FeatureCard num="01" icon="atm" title="Smart Waste Bank" text="Pengelolaan bank sampah digital terintegrasi dengan mesin ATM sampah berbasis IoT." accent="green" mascot={ecoMascotSorting}/>
+          <FeatureCard num="02" icon="database" title="Environmental Open Data" text="Akses transparan ke dataset lingkungan Karawang yang mudah dieksplorasi dan digunakan." accent="blue" mascot={ecoMascotOpenData}/>
+          <FeatureCard num="03" icon="chart" title="Environmental Intelligence" text="Analisis dampak, estimasi lingkungan, dan prediksi berbasis machine learning." accent="purple" mascot={ecoMascotIntelligence}/>
         </div>
       </section>
 
       <section className="section process-section">
         <div className="section-head centered"><div><span className="section-kicker">MUDAH DIMULAI</span><h2>Lima langkah untuk dampak nyata.</h2></div></div>
-        <div className="process-line"><span className="process-track" aria-hidden="true"/>{[['users','Registrasi','Buat akun nasabah'],['atm','Setor Sampah','Datang ke ECO ATM'],['database','Deteksi Otomatis','Sensor mengenali sampah'],['wallet','Transaksi Tercatat','Saldo masuk otomatis'],['leaf','Dampak Lingkungan','Pantau kontribusimu']].map(([icon,title,description],i)=><div className="process-step" key={title}><div className="process-step-top"><span className="step-number">{String(i+1).padStart(2,'0')}</span><span className="step-icon"><Icon name={icon as IconName} size={22}/></span></div><b>{title}</b><small>{description}</small><span className="step-arrow" aria-hidden="true">↗</span></div>)}</div>
+        <div className="process-line"><span className="process-track" aria-hidden="true"/>{[
+          ['users','Registrasi','Buat akun nasabah',ecoMascotRegister],
+          ['atm','Setor Sampah','Datang ke ECO ATM',ecoMascotSorting],
+          ['database','Deteksi Otomatis','Sensor mengenali sampah',ecoMascotDetection],
+          ['wallet','Transaksi Tercatat','Saldo masuk otomatis',ecoMascotSavings],
+          ['leaf','Dampak Lingkungan','Pantau kontribusimu',ecoMascotImpact],
+        ].map(([icon,title,description,mascot],i)=><div className="process-step" key={title}>
+          <img className="process-mascot" src={mascot} alt="" aria-hidden="true"/>
+          <div className="process-step-top"><span className="step-number">{String(i+1).padStart(2,'0')}</span><span className="step-icon"><Icon name={icon as IconName} size={22}/></span></div>
+          <b>{title}</b><small>{description}</small><span className="step-arrow" aria-hidden="true">↗</span>
+        </div>)}</div>
       </section>
 
       <WasteValueCalculator/>
@@ -580,8 +596,8 @@ function WasteValueCalculator(){
  </section>
 }
 
-function FeatureCard({ num, icon, title, text, accent }: { num:string, icon:IconName, title:string, text:string, accent:string }) {
-  return <article className={`feature-card ${accent}`}><div className="feature-top"><span className={`icon-tile ${accent}`}><Icon name={icon} size={25}/></span><small>{num}</small></div><h3>{title}</h3><p>{text}</p><button>Pelajari lebih lanjut <Icon name="arrow" size={16}/></button><div className="feature-art"><span></span><span></span><span></span></div></article>
+function FeatureCard({ num, icon, title, text, accent, mascot }: { num:string, icon:IconName, title:string, text:string, accent:string, mascot?:string }) {
+  return <article className={`feature-card ${accent}${mascot?' with-mascot':''}`}>{mascot&&<img className="feature-mascot" src={mascot} alt="" aria-hidden="true"/>}<div className="feature-top"><span className={`icon-tile ${accent}`}><Icon name={icon} size={25}/></span><small>{num}</small></div><h3>{title}</h3><p>{text}</p><button>Pelajari lebih lanjut <Icon name="arrow" size={16}/></button><div className="feature-art"><span></span><span></span><span></span></div></article>
 }
 
 function Chart({ purple = false }: { purple?: boolean }) {
@@ -1062,7 +1078,7 @@ function Auth({onDone,onBack,adminMode=false}:{onDone:(role:WorkspaceRole)=>void
    {autoAlpha:1,x:0,y:0,scale:1,duration:.32,ease:'power2.out'},
   )
  },{scope:authFormRef,dependencies:[register],revertOnUpdate:true})
- return <div className="auth"><div className="auth-art"><button className="back-link" onClick={onBack}>← Kembali ke beranda</button><Logo light/><div className="auth-art-copy"><span className="section-kicker">{adminMode?"PUSAT KENDALI ADMINISTRATOR":"GERAKAN KECIL, DAMPAK BESAR"}</span><h1>{adminMode?<>Kelola operasional<br/><em>RESIKA.</em></>:<>Sampahmu punya<br/><em>nilai lebih.</em></>}</h1><p>{adminMode?"Pantau layanan, data nasabah, dan dampak lingkungan dalam satu dashboard.":"Setor, pantau, dan lihat kontribusimu untuk Karawang yang lebih hijau."}</p><div className="auth-quote"><Icon name={adminMode?"users":"leaf"}/><span><b>{adminMode?"18 / 21":"126,8 kg"}</b><small>{adminMode?"Perangkat ECO-ATM online":"Rata-rata kontribusi nasabah aktif"}</small></span></div></div><img src={publicAsset('eco-footer-mascot.png')} alt="Relawan daur ulang pria bergaya kartun neo-brutalis membawa botol bekas dan daun"/></div><div className="auth-form"><div className="mobile-logo"><Logo/></div><div className="form-inner" ref={authFormRef}><span className="welcome">{adminMode?"PORTAL ADMINISTRATOR":register?"BERGABUNG BERSAMA KAMI":"SELAMAT DATANG KEMBALI"}</span><h2>{adminMode?"Masuk ke dashboard admin":register?"Buat akun nasabah":"Masuk ke akunmu"}</h2><p>{adminMode?"Masuk untuk mengelola operasional RESIKA — Recycle UNSIKA.":register?"Mulai kelola sampah dan lihat dampakmu.":"Lanjutkan kontribusi baikmu untuk lingkungan."}</p>{register&&<label>Nama lengkap<input placeholder="Masukkan nama lengkap"/></label>}<label>Email<input type="email" placeholder="nama@email.com"/></label>{register&&<><label>NIK <em>Opsional</em><input placeholder="16 digit NIK"/></label><label>Nomor telepon<input placeholder="+62 812 3456 7890"/></label></>}<label className="password-label">Password {!register&&<button type="button">Lupa password?</button>}<span className="password-field"><input type={showPassword?'text':'password'} placeholder="Minimal 8 karakter"/><button className="password-toggle" type="button" aria-label={showPassword?'Sembunyikan password':'Tampilkan password'} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>{register&&<label className="password-label">Konfirmasi password<span className="password-field"><input type={showConfirmPassword?'text':'password'} placeholder="Ulangi password"/><button className="password-toggle" type="button" aria-label={showConfirmPassword?'Sembunyikan konfirmasi password':'Tampilkan konfirmasi password'} aria-pressed={showConfirmPassword} onClick={()=>setShowConfirmPassword(!showConfirmPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showConfirmPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>}<label className="check"><input type="checkbox"/> <span>{register?'Saya menyetujui syarat dan kebijakan privasi':'Ingat saya di perangkat ini'}</span></label><button className="solid-btn full" onClick={()=>onDone(adminMode?"admin":"customer")}>{adminMode?"Masuk sebagai admin":register?"Daftar sekarang":"Masuk ke akun"} <Icon name="arrow" size={17}/></button>{!adminMode&&<p className="switch-auth">{register?"Sudah memiliki akun?":"Belum punya akun?"} <button onClick={()=>setRegister(!register)}>{register?"Masuk":"Daftar sekarang"}</button></p>}</div></div></div>
+ return <div className="auth"><div className="auth-art"><button className="back-link" onClick={onBack}>← Kembali ke beranda</button><Logo light/><div className="auth-art-copy"><span className="section-kicker">{adminMode?"PUSAT KENDALI ADMINISTRATOR":"GERAKAN KECIL, DAMPAK BESAR"}</span><h1>{adminMode?<>Kelola operasional<br/><em>RESIKA.</em></>:<>Sampahmu punya<br/><em>nilai lebih.</em></>}</h1><p>{adminMode?"Pantau layanan, data nasabah, dan dampak lingkungan dalam satu dashboard.":"Setor, pantau, dan lihat kontribusimu untuk Karawang yang lebih hijau."}</p><div className="auth-quote"><Icon name={adminMode?"users":"leaf"}/><span><b>{adminMode?"18 / 21":"126,8 kg"}</b><small>{adminMode?"Perangkat ECO-ATM online":"Rata-rata kontribusi nasabah aktif"}</small></span></div></div><img src={register ? ecoMascotRegister : ecoMascotLogin} alt={register ? "Maskot botol RESIKA sedang mengisi formulir pendaftaran" : "Maskot botol RESIKA menyambut pengguna"}/></div><div className="auth-form"><div className="mobile-logo"><Logo/></div><div className="form-inner" ref={authFormRef}><span className="welcome">{adminMode?"PORTAL ADMINISTRATOR":register?"BERGABUNG BERSAMA KAMI":"SELAMAT DATANG KEMBALI"}</span><h2>{adminMode?"Masuk ke dashboard admin":register?"Buat akun nasabah":"Masuk ke akunmu"}</h2><p>{adminMode?"Masuk untuk mengelola operasional RESIKA — Recycle UNSIKA.":register?"Mulai kelola sampah dan lihat dampakmu.":"Lanjutkan kontribusi baikmu untuk lingkungan."}</p>{register&&<label>Nama lengkap<input placeholder="Masukkan nama lengkap"/></label>}<label>Email<input type="email" placeholder="nama@email.com"/></label>{register&&<><label>NIK <em>Opsional</em><input placeholder="16 digit NIK"/></label><label>Nomor telepon<input placeholder="+62 812 3456 7890"/></label></>}<label className="password-label">Password {!register&&<button type="button">Lupa password?</button>}<span className="password-field"><input type={showPassword?'text':'password'} placeholder="Minimal 8 karakter"/><button className="password-toggle" type="button" aria-label={showPassword?'Sembunyikan password':'Tampilkan password'} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>{register&&<label className="password-label">Konfirmasi password<span className="password-field"><input type={showConfirmPassword?'text':'password'} placeholder="Ulangi password"/><button className="password-toggle" type="button" aria-label={showConfirmPassword?'Sembunyikan konfirmasi password':'Tampilkan konfirmasi password'} aria-pressed={showConfirmPassword} onClick={()=>setShowConfirmPassword(!showConfirmPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{showConfirmPassword&&<path d="m4 4 16 16"/>}</svg></button></span></label>}<label className="check"><input type="checkbox"/> <span>{register?'Saya menyetujui syarat dan kebijakan privasi':'Ingat saya di perangkat ini'}</span></label><button className="solid-btn full" onClick={()=>onDone(adminMode?"admin":"customer")}>{adminMode?"Masuk sebagai admin":register?"Daftar sekarang":"Masuk ke akun"} <Icon name="arrow" size={17}/></button>{!adminMode&&<p className="switch-auth">{register?"Sudah memiliki akun?":"Belum punya akun?"} <button onClick={()=>setRegister(!register)}>{register?"Masuk":"Daftar sekarang"}</button></p>}</div></div></div>
 }
 
 function LandingLoader({leaving=false}:{leaving?:boolean}){

@@ -2346,6 +2346,26 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
  .public-page .public-nav.island-open>nav a{border-radius:16px}
 }
 
+.feature-card.with-mascot .feature-top,.feature-card.with-mascot h3,.feature-card.with-mascot p,.feature-card.with-mascot button{position:relative;z-index:1}
+.feature-card.with-mascot .feature-art{display:none}
+.feature-card .feature-mascot{position:absolute;z-index:0;right:4px;bottom:-15px;width:132px;height:170px;object-fit:contain;object-position:right bottom;opacity:.17;filter:grayscale(.25) saturate(.65);transform:scale(.96);transition:opacity .22s ease,filter .22s ease,transform .22s ease;pointer-events:none}
+.feature-card.with-mascot:hover .feature-mascot,.feature-card.with-mascot:focus-within .feature-mascot{opacity:.9;filter:grayscale(0) saturate(.95);transform:scale(1)}
+@media(max-width:780px){.feature-card .feature-mascot{width:120px;height:156px;right:2px;bottom:-14px;opacity:.15}}
+
+.landing .hero-visual .float-card{isolation:isolate;min-width:205px;padding:11px 14px;border:2px solid var(--ink);border-radius:18px 18px 18px 5px;background:#fff;color:var(--ink);box-shadow:5px 5px 0 var(--ink);backdrop-filter:none;gap:10px}
+.landing .hero-visual .float-card::before{content:"";position:absolute;z-index:-1;bottom:-9px;left:26px;width:14px;height:14px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);background:#fff;transform:rotate(45deg)}
+.landing .hero-visual .fc-two::before{right:26px;left:auto;border-right:0;border-bottom:2px solid var(--ink);border-left:2px solid var(--ink)}
+.landing .hero-visual .fc-three::before{top:-9px;bottom:auto;left:26px;border:0;border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+.landing .hero-visual .float-card .icon-tile{width:36px;height:36px;border-radius:50%;box-shadow:2px 2px 0 var(--ink)}
+.landing .hero-visual .float-card small{color:#42564f}
+
+.landing .process-step{overflow:hidden}
+.landing .process-step .process-mascot{position:absolute;z-index:0;right:-5px;bottom:-14px;width:126px;height:162px;object-fit:contain;object-position:right bottom;opacity:.17;filter:grayscale(.2) saturate(.7);transform:scale(.96);transition:opacity .22s ease,filter .22s ease,transform .22s ease;pointer-events:none}
+.landing .process-step>b,.landing .process-step>small,.landing .process-step>.step-arrow{position:relative;z-index:1}
+.landing .process-step>.step-arrow{position:absolute}
+.landing .process-step:hover .process-mascot,.landing .process-step:focus-within .process-mascot{opacity:.95;filter:grayscale(0) saturate(1);transform:scale(1)}
+@media(max-width:780px){.landing .process-step .process-mascot{width:116px;height:148px;right:-4px;bottom:-12px;opacity:.14}}
+
 /* Keep the desktop public navbar visually identical to Beranda. */
 @media(min-width:1101px){
  .public-page .public-nav:not(.nav-island){top:18px;width:min(1180px,calc(100% - 48px));height:72px;padding:10px 16px 10px 20px;border:2px solid var(--acid);border-bottom:2px solid var(--acid);border-radius:999px;background:var(--ink);box-shadow:5px 5px 0 var(--acid);color:#fff}
