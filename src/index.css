@@ -21,14 +21,14 @@
 /* Neo-Brutalism visual system */
 :root{
   --ink:#0d211c;
-  --paper:#f4f1df;
-  --acid:#b9f227;
-  --brutal-blue:#77c8ff;
-  --brutal-purple:#a997ff;
-  --brutal-orange:#ffb45f;
-  --brutal-pink:#ff8ea1;
+  --paper:#f0f8ee;
+  --acid:#73e58b;
+  --brutal-blue:#70d6bd;
+  --brutal-purple:#b3df78;
+  --brutal-orange:#ffd166;
+  --brutal-pink:#ff9f7a;
   --line:#0d211c;
-  --soft:#f4f1df;
+  --soft:#f0f8ee;
   --muted:#566760;
 }
 body{background:var(--paper)}
