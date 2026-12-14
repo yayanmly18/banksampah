@@ -146,25 +146,9 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
   transform:rotate(1.5deg);
   filter:saturate(1.05) contrast(1.04);
 }
-.hero-visual:after{
-  content:"MASKOT ECO";
-  position:absolute;
-  right:18px;
-  top:18px;
-  z-index:2;
-  background:var(--acid);
-  color:var(--ink);
-  border:2px solid var(--ink);
-  box-shadow:3px 3px 0 var(--ink);
-  padding:7px 10px;
-  font:800 9px "Plus Jakarta Sans";
-  letter-spacing:1.5px;
-  transform:rotate(4deg);
-}
 .auth-art>img{right:-3%;bottom:-2%;width:61%}
 @media(max-width:780px){
   .hero-visual>img{width:88%;right:5%;top:12px}
-  .hero-visual:after{right:7%;top:28px}
 }
 
 /* Landing page footer */
@@ -833,33 +817,20 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 .sidebar nav::-webkit-scrollbar-thumb { border-radius: 8px; background: #557268; }
 .sidebar nav { scrollbar-width: thin; scrollbar-color: #557268 transparent; }
 
-/* Greeting loader adapted to the site's neo-brutalist palette. */
-.landing-loader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 24px; background-color: var(--paper); background-image: radial-gradient(#0d211c30 1.3px,transparent 1.3px); background-size: 20px 20px; color: var(--ink); text-align: center; }
-.landing-loader-card-wrap { position: relative; width: min(640px,calc(100% - 24px)); height: 230px; animation: splash-deck-in .55s cubic-bezier(.2,.8,.24,1) both; }
-.landing-loader-card-deal { position: absolute; inset: 0; z-index: calc(4 - var(--stack-depth)); width: 100%; transform: translate(var(--stack-offset),var(--stack-offset)); transition: transform .3s cubic-bezier(.2,.8,.24,1); }
-.landing-loader-card-deal.is-leaving { animation: splash-card-taken-right .34s cubic-bezier(.4,0,.7,.2) forwards; }
-.landing-loader-card-deal[data-word-index="1"].is-leaving,.landing-loader-card-deal[data-word-index="3"].is-leaving { animation-name: splash-card-taken-left; }
-.landing-loader-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; width: 100%; height: 100%; padding: 34px 28px; border: 3px solid var(--ink); border-radius: 5px; background: var(--acid); box-shadow: 10px 10px 0 var(--ink); }
-.landing-loader-card-deal.is-top .landing-loader-card { animation: splash-card-float 2.6s ease-in-out infinite alternate; }
-.landing-loader-card-deal.is-leaving .landing-loader-card { animation: none; }
-.landing-loader-card-deal[data-word-index="1"] .landing-loader-card { background: var(--brutal-blue); }
-.landing-loader-card-deal[data-word-index="2"] .landing-loader-card { background: var(--brutal-purple); }
-.landing-loader-card-deal[data-word-index="3"] .landing-loader-card { background: var(--brutal-orange); }
-.landing-loader-kicker { width: 100%; padding-bottom: 12px; border-bottom: 2px solid var(--ink); color: var(--ink); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
-.landing-loader-greeting { min-height: 1.2em; color: var(--ink); font-family: "Plus Jakarta Sans",sans-serif; font-size: clamp(30px,5vw,44px); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; }
-.landing-loader-mark { display: flex; gap: 6px; }
-.landing-loader-mark i { width: 18px; height: 9px; border: 2px solid var(--ink); background: var(--brutal-blue); box-shadow: 2px 2px 0 var(--ink); }
-.landing-loader-mark i:nth-child(2) { background: var(--brutal-purple); }
-.landing-loader-mark i:nth-child(3) { background: var(--brutal-orange); }
+/* Mascot loader */
+.landing-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden; padding: 24px; background-color: var(--paper); background-image: radial-gradient(#0d211c30 1.3px,transparent 1.3px); background-size: 20px 20px; color: var(--ink); text-align: center; }
+.landing-loader-content { display: grid; justify-items: center; gap: 34px; animation: loader-arrive .45s ease-out both; }
+.landing-loader-scene { position: relative; width: min(320px,74vw); height: min(350px,46vh); min-height: 240px; display: grid; place-items: center; }
+.landing-loader-mascot { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(6px 6px 0 var(--ink)); translate: 0 -64px; transform-origin: center bottom; animation: mascot-sort-bob .85s ease-in-out infinite alternate; }
+.landing-loader-progress { position: relative; z-index: 1; display: block; width: 150px; height: 9px; overflow: hidden; border: 2px solid var(--ink); background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+.landing-loader-progress>i { display: block; width: 40%; height: 100%; background: var(--acid); animation: loader-progress 1.2s ease-in-out infinite; }
 .landing-loader.splash-leaving { pointer-events: none; animation: splash-background-out .72s ease-in forwards; }
-.landing-loader.splash-leaving .landing-loader-card-deal.is-leaving { animation-duration: .72s; animation-timing-function: cubic-bezier(.22,.61,.36,1); }
-@keyframes splash-deck-in { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes splash-card-taken-right { to { opacity: 0; transform: translate(130px,-100px) rotate(15deg) scale(.9); } }
-@keyframes splash-card-taken-left { to { opacity: 0; transform: translate(-130px,-100px) rotate(-15deg) scale(.9); } }
-@keyframes splash-card-float { from { transform: translateY(0) rotate(-.45deg); box-shadow: 10px 10px 0 var(--ink); } to { transform: translateY(-4px) rotate(.2deg); box-shadow: 12px 13px 0 var(--ink); } }
+@keyframes loader-arrive { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes mascot-sort-bob { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-8px) rotate(1deg); } }
+@keyframes loader-progress { 0% { transform: translateX(-110%); } 100% { transform: translateX(370%); } }
 @keyframes splash-background-out { to { opacity: 0; } }
-@media (max-width: 560px) { .landing-loader-card-wrap { height: 205px; }.landing-loader-card { padding: 28px 18px; gap: 18px; }.landing-loader-kicker { font-size: 9px; letter-spacing: .1em; } }
-@media (prefers-reduced-motion: reduce) { .landing-loader-card-wrap,.landing-loader-card-deal,.landing-loader-card { animation: none !important; transition: none !important; opacity: 1; transform: none; }.landing-loader.splash-leaving { animation-duration: .01ms !important; }.landing-loader.splash-leaving .landing-loader-card-deal { animation-duration: .01ms !important; } }
+@media (max-width: 560px) { .landing-loader-content { gap: 26px; }.landing-loader-scene { width: min(280px,76vw); height: min(290px,38vh); min-height: 205px; }.landing-loader-mascot { translate: 0 -46px; } }
+@media (prefers-reduced-motion: reduce) { .landing-loader-content,.landing-loader-mascot,.landing-loader-progress>i { animation: none !important; transition: none !important; opacity: 1; transform: none; }.landing-loader.splash-leaving { animation-duration: .01ms !important; } }
 
 /* Clearer hierarchy for the landing page's three headline metrics. */
 .landing .public-stats { min-height: 156px; height: auto; align-items: stretch; }
