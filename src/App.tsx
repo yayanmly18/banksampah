@@ -95,6 +95,26 @@ function SiteNavbar({activePath,onLogin}:{activePath:string,onLogin:()=>void}){
   })
   return ()=>media.revert()
  },{scope:navRef})
+ useEffect(()=>{
+  if(!islandOpen)return
+  const closeOutside=(event:PointerEvent)=>{
+   if(!navRef.current?.contains(event.target as Node))setIslandOpen(false)
+  }
+  const closeOnEscape=(event:KeyboardEvent)=>{
+   if(event.key!=='Escape')return
+   setIslandOpen(false)
+   requestAnimationFrame(()=>{
+    const toggles=navRef.current?.querySelectorAll<HTMLButtonElement>('.island-logo,.island-toggle')
+    Array.from(toggles??[]).find(toggle=>toggle.getClientRects().length>0)?.focus()
+   })
+  }
+  document.addEventListener('pointerdown',closeOutside)
+  document.addEventListener('keydown',closeOnEscape)
+  return ()=>{
+   document.removeEventListener('pointerdown',closeOutside)
+   document.removeEventListener('keydown',closeOnEscape)
+  }
+ },[islandOpen])
  return <header ref={navRef} className={`nav${islandOpen?' island-open':''}`}>
   <div className="nav-brand"><Logo light/></div>
   <button className="island-logo" type="button" aria-label={islandOpen?'Tutup navigasi':'Buka navigasi'} aria-expanded={islandOpen} aria-controls={linksId} onClick={()=>setIslandOpen(open=>!open)}><Logo light compact/></button>
@@ -179,7 +199,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
 
       const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
       intro
-        .from('.hero-copy .eyebrow', { autoAlpha: 0, y: 16, duration: .45 })
+        .from('.hero-copy .eyebrow', { autoAlpha: 0, duration: .45 })
         .from('.hero-copy h1', { autoAlpha: 0, y: 24, duration: .65 }, '-=.22')
         .from('.hero-copy h1 .type-char', { autoAlpha: 0, y: 8, stagger: .055, duration: .08, ease: 'none' }, '-=.08')
         .from('.hero-copy>p', { autoAlpha: 0, y: 18, duration: .5 }, '-=.34')
@@ -239,8 +259,8 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
           sequence.fromTo(processTrack, { scaleX: 0 }, { scaleX: 1, duration: 1.9, ease: 'power2.out' }, 0)
         }
         sequence.fromTo(processSteps,
-          { autoAlpha: 0, y: 20, rotationY: -72, scale: .88, transformPerspective: 900, transformOrigin: 'left center' },
-          { autoAlpha: 1, y: 0, rotationY: 0, scale: 1, duration: .62, stagger: .32, ease: 'back.out(1.35)' },
+          { autoAlpha: 0, y: 16, scale: .98 },
+          { autoAlpha: 1, y: 0, scale: 1, duration: .5, stagger: .24, ease: 'power2.out' },
           0,
         )
         sequence.fromTo('.process-step .step-icon',
@@ -352,7 +372,7 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       }
 
       const hoverTargets = gsap.utils.toArray<HTMLElement>(
-        '.hero-actions button, .nav .text-btn, .nav .pill-btn, .feature-card, .feature-card button, .preview-copy button, .cta button, .footer-promo-action button, .footer-links a, .public-stat, .process-step, .preview-dashboard, .footer-stamp',
+        '.nav .text-btn, .nav .pill-btn, .feature-card, .feature-card button, .preview-copy button, .cta button, .footer-promo-action button, .footer-links a, .public-stat, .process-step, .preview-dashboard, .footer-stamp',
         root,
       )
       const removeHoverListeners: Array<() => void> = []
@@ -558,28 +578,28 @@ function PublicPage({ path, onLogin, onEnter }: { path:string, onLogin:()=>void,
     if(!content||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
     gsap.fromTo(content,{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.34,ease:'power2.out',clearProps:'transform,opacity,visibility'})
   },{scope:contentRef,dependencies:[path],revertOnUpdate:true})
-  return <div className="public-page">
+  return <div className={`public-page${path==='/dataset'?' dataset-public-page':''}${path==='/tentang'?' about-public-page':''}${path==='/panduan'?' guide-public-page':''}${path==='/faq'?' faq-public-page':''}${path==='/kebijakan-data'||path==='/kebijakan-privasi'?' policy-public-page':''}`}>
     <div className="public-nav-shell"><SiteNavbar activePath={path} onLogin={onLogin}/></div>
-    <div className="public-page-content" ref={contentRef}>{path==='/dataset' ? <main className="public-content"><PageHead kicker="SATU DATA KARAWANG" title="Dataset" desc="Jelajahi dan manfaatkan dataset lingkungan Karawang secara terbuka."/><OpenData/></main>
+    <div className="public-page-content" ref={contentRef}>{path==='/dataset' ? <main className="public-content dataset-route"><PageHead kicker="SATU DATA KARAWANG" title="Dataset" desc="Jelajahi dan manfaatkan dataset lingkungan Karawang secara terbuka."/><OpenData/></main>
     : path==='/bank-sampah' ? <main className="public-content"><PageHead kicker="LAYANAN PENGELOLAAN SAMPAH" title="Bank Sampah Digital" desc="Kelola setoran, pantau saldo, dan lihat dampak lingkungan dari setiap transaksi."/><div className="feature-grid public-feature-grid"><FeatureCard num="01" icon="atm" title="Setor Sampah" text="Setorkan sampah terpilah melalui bank sampah dan ECO ATM terintegrasi." accent="green"/><FeatureCard num="02" icon="wallet" title="Saldo Transparan" text="Pantau nilai setoran dan riwayat transaksi dalam satu akun." accent="blue"/><FeatureCard num="03" icon="leaf" title="Dampak Terukur" text="Lihat kontribusi pengelolaan sampah terhadap lingkungan." accent="purple"/></div><WasteValueCalculator/><button className="primary-btn public-cta" onClick={onLogin}>Mulai sekarang <Icon name="arrow" size={18}/></button></main>
     : path==='/data-lingkungan' ? <main className="public-content"><Intelligence page="Data Lingkungan"/></main>
     : ABOUT_NAV.some(([url])=>url===path)&&path!=='/tentang' ? <AboutSubpage path={path}/>
-    : <main className="public-content"><PageHead kicker="TENTANG RESIKA" title="Teknologi untuk Karawang yang lebih hijau." desc="RESIKA menghubungkan pengelolaan bank sampah, data lingkungan, dan partisipasi warga dalam satu ekosistem digital."/><section className="public-info-card about-overview"><span className="section-kicker">RECYCLE UNSIKA</span><h2>Data dan layanan lingkungan, terhubung dalam satu portal.</h2><p>RESIKA membantu warga mengakses layanan bank sampah, memahami informasi lingkungan, dan menggunakan dataset persampahan. Informasi dan angka pratinjau diberi keterangan agar konteks dan sumbernya jelas.</p><a className="primary-btn" href="/dataset">Jelajahi dataset <Icon name="arrow" size={18}/></a></section><section className="about-services" aria-labelledby="about-services-title"><div><span className="section-kicker">LAYANAN PORTAL</span><h2 id="about-services-title">Pilih layanan yang kamu butuhkan.</h2></div><div className="about-service-grid"><a href={publicHref('/bank-sampah')}><span className="icon-tile green"><Icon name="atm"/></span><b>Bank Sampah</b><p>Setor sampah dan pantau tabungan nasabah.</p><span className="about-service-link">Buka layanan <Icon name="arrow" size={15}/></span></a><a href="/data-lingkungan"><span className="icon-tile blue"><Icon name="chart"/></span><b>Data Lingkungan</b><p>Lihat hasil pengolahan data dan prediksi lingkungan.</p><span className="about-service-link">Lihat hasil <Icon name="arrow" size={15}/></span></a><a href="/dataset"><span className="icon-tile purple"><Icon name="database"/></span><b>Dataset Sampah</b><p>Pratinjau dan unduh dataset terbuka dalam format CSV.</p><span className="about-service-link">Jelajahi data <Icon name="arrow" size={15}/></span></a></div></section><section className="about-workflow"><span className="section-kicker">CARA MENGGUNAKAN DATA</span><h2>Dari pencarian sampai pemanfaatan.</h2><ol><li><b>Temukan</b><span>Cari dataset berdasarkan topik atau kategori.</span></li><li><b>Tinjau</b><span>Buka pratinjau dan periksa metadata serta catatan data.</span></li><li><b>Unduh</b><span>Ambil berkas CSV dan gunakan sesuai lisensi yang tercantum.</span></li></ol></section></main>}</div>
+     : <main className="public-content about-route"><PageHead kicker="TENTANG RESIKA" title="Teknologi untuk Karawang yang lebih hijau." desc="RESIKA menghubungkan pengelolaan bank sampah, data lingkungan, dan partisipasi warga dalam satu ekosistem digital."/><section className="public-info-card about-overview"><span className="section-kicker">RECYCLE UNSIKA</span><h2>Data dan layanan lingkungan, terhubung dalam satu portal.</h2><p>RESIKA membantu warga mengakses layanan bank sampah, memahami informasi lingkungan, dan menggunakan dataset persampahan. Informasi dan angka pratinjau diberi keterangan agar konteks dan sumbernya jelas.</p><a className="primary-btn" href="/dataset">Jelajahi dataset <Icon name="arrow" size={18}/></a></section><section className="about-services" aria-labelledby="about-services-title"><div><span className="section-kicker">LAYANAN PORTAL</span><h2 id="about-services-title">Pilih layanan yang kamu butuhkan.</h2></div><div className="about-service-grid"><a href={publicHref('/bank-sampah')}><span className="icon-tile green"><Icon name="atm"/></span><b>Bank Sampah</b><p>Setor sampah dan pantau tabungan nasabah.</p><span className="about-service-link">Buka layanan <Icon name="arrow" size={15}/></span></a><a href="/data-lingkungan"><span className="icon-tile blue"><Icon name="chart"/></span><b>Data Lingkungan</b><p>Lihat hasil pengolahan data dan prediksi lingkungan.</p><span className="about-service-link">Lihat hasil <Icon name="arrow" size={15}/></span></a><a href="/dataset"><span className="icon-tile purple"><Icon name="database"/></span><b>Dataset Sampah</b><p>Pratinjau dan unduh dataset terbuka dalam format CSV.</p><span className="about-service-link">Jelajahi data <Icon name="arrow" size={15}/></span></a></div></section><section className="about-workflow"><span className="section-kicker">CARA MENGGUNAKAN DATA</span><h2>Dari pencarian sampai pemanfaatan.</h2><ol><li><b>Temukan</b><span>Cari dataset berdasarkan topik atau kategori.</span></li><li><b>Tinjau</b><span>Buka pratinjau dan periksa metadata serta catatan data.</span></li><li><b>Unduh</b><span>Ambil berkas CSV dan gunakan sesuai lisensi yang tercantum.</span></li></ol></section></main>}</div>
     <SiteFooter onLogin={onLogin} onEnter={onEnter}/>
   </div>
 }
 
 function AboutSubpage({path}:{path:string}){
- if(path==='/panduan')return <main className="public-content"><PageHead kicker="PUSAT BANTUAN" title="Panduan Penggunaan" desc="Langkah singkat untuk menemukan, meninjau, dan menggunakan data terbuka RESIKA."/><section className="about-workflow"><span className="section-kicker">ALUR EKSPLORASI DATA</span><h2>Mulai dari kebutuhanmu.</h2><ol><li><b>Cari dataset</b><span>Masukkan kata kunci atau pilih kategori di halaman Dataset.</span></li><li><b>Periksa detail</b><span>Buka pratinjau untuk melihat kolom dan catatan status data.</span></li><li><b>Unduh CSV</b><span>Unduh berkas lalu olah dengan perangkat yang kamu gunakan.</span></li></ol><p className="about-policy-note">Perhatikan keterangan simulasi atau estimasi pada setiap dataset. Data contoh RESIKA bukan data resmi terverifikasi.</p><a className="primary-btn" href="/dataset">Buka Dataset <Icon name="arrow" size={18}/></a></section></main>
+  if(path==='/panduan')return <main className="public-content guide-route"><PageHead kicker="PUSAT BANTUAN" title="Panduan Penggunaan" desc="Langkah singkat untuk menemukan, meninjau, dan menggunakan data terbuka RESIKA."/><section className="about-workflow"><span className="section-kicker">ALUR EKSPLORASI DATA</span><h2>Mulai dari kebutuhanmu.</h2><ol><li><b>Cari dataset</b><span>Masukkan kata kunci atau pilih kategori di halaman Dataset.</span></li><li><b>Periksa detail</b><span>Buka pratinjau untuk melihat kolom dan catatan status data.</span></li><li><b>Unduh CSV</b><span>Unduh berkas lalu olah dengan perangkat yang kamu gunakan.</span></li></ol><p className="about-policy-note">Perhatikan keterangan simulasi atau estimasi pada setiap dataset. Data contoh RESIKA bukan data resmi terverifikasi.</p><a className="primary-btn" href="/dataset">Buka Dataset <Icon name="arrow" size={18}/></a></section></main>
  if(path==='/faq')return <FaqPage/>
- if(path==='/kebijakan-data')return <main className="public-content"><PageHead kicker="TRANSPARANSI DATA" title="Kebijakan Data" desc="Keterangan tentang sumber, status, penggunaan, dan lisensi dataset di RESIKA."/><section className="public-info-card about-policy"><h2>Status dan sumber data</h2><p>Dataset yang tersedia pada pratinjau portal ini berasal dari contoh data aplikasi RESIKA. Angka berstatus simulasi atau estimasi bukan statistik resmi yang telah diverifikasi.</p><h3>Penggunaan dataset</h3><p>File CSV pada katalog menggunakan lisensi CC BY 4.0. Cantumkan atribusi RESIKA saat menggunakan atau membagikan ulang dataset, dan sertakan keterangan status datanya.</p><h3>Pembaruan</h3><p>Tanggal pembaruan ditampilkan pada setiap kartu dataset. Periksa metadata dan status pada pratinjau sebelum memakai data untuk analisis atau keputusan.</p></section></main>
- return <main className="public-content"><PageHead kicker="TRANSPARANSI PORTAL" title="Kebijakan Privasi" desc="Informasi tentang data akun yang digunakan dalam prototipe RESIKA."/><section className="public-info-card about-policy"><h2>Data akun pada prototipe</h2><p>Alur masuk saat ini merupakan prototipe antarmuka. Aplikasi hanya menyimpan jenis peran yang dipilih di penyimpanan browser untuk membuka tampilan dashboard. Formulir masuk tidak mengirim nama, email, atau kata sandi ke layanan autentikasi.</p><h3>Kelola penyimpanan browser</h3><p>Keluar dari dashboard untuk menghapus penanda sesi RESIKA dari browser. Menghapus data situs pada pengaturan browser juga akan menghapus penyimpanan tersebut.</p><p>Jangan masukkan kata sandi atau informasi pribadi yang sebenarnya pada prototipe ini.</p></section></main>
+ if(path==='/kebijakan-data')return <main className="public-content policy-route"><PageHead kicker="TRANSPARANSI DATA" title="Kebijakan Data" desc="Keterangan tentang sumber, status, penggunaan, dan lisensi dataset di RESIKA."/><section className="public-info-card about-policy"><h2>Status dan sumber data</h2><p>Dataset yang tersedia pada pratinjau portal ini berasal dari contoh data aplikasi RESIKA. Angka berstatus simulasi atau estimasi bukan statistik resmi yang telah diverifikasi.</p><h3>Penggunaan dataset</h3><p>File CSV pada katalog menggunakan lisensi CC BY 4.0. Cantumkan atribusi RESIKA saat menggunakan atau membagikan ulang dataset, dan sertakan keterangan status datanya.</p><h3>Pembaruan</h3><p>Tanggal pembaruan ditampilkan pada setiap kartu dataset. Periksa metadata dan status pada pratinjau sebelum memakai data untuk analisis atau keputusan.</p></section></main>
+ return <main className="public-content policy-route"><PageHead kicker="TRANSPARANSI PORTAL" title="Kebijakan Privasi" desc="Informasi tentang data akun yang digunakan dalam prototipe RESIKA."/><section className="public-info-card about-policy"><h2>Data akun pada prototipe</h2><p>Alur masuk saat ini merupakan prototipe antarmuka. Aplikasi hanya menyimpan jenis peran yang dipilih di penyimpanan browser untuk membuka tampilan dashboard. Formulir masuk tidak mengirim nama, email, atau kata sandi ke layanan autentikasi.</p><h3>Kelola penyimpanan browser</h3><p>Keluar dari dashboard untuk menghapus penanda sesi RESIKA dari browser. Menghapus data situs pada pengaturan browser juga akan menghapus penyimpanan tersebut.</p><p>Jangan masukkan kata sandi atau informasi pribadi yang sebenarnya pada prototipe ini.</p></section></main>
 }
 
 function FaqPage(){
  const [openQuestion,setOpenQuestion]=useState<string|null>(null)
  const questions=[['Apa itu RESIKA?','RESIKA menghubungkan layanan bank sampah dengan informasi lingkungan dan dataset persampahan Karawang.'],['Bagaimana cara mengunduh dataset?','Buka halaman Dataset, pilih dataset untuk melihat pratinjau, lalu tekan Unduh CSV.'],['Apakah semua angka merupakan data resmi?','Tidak. Beberapa angka pada pratinjau adalah simulasi atau estimasi dan diberi keterangan. Periksa status data pada pratinjau sebelum menggunakannya.'],['Bagaimana cara menabung dari sampah?','Masuk ke akun nasabah melalui menu Bank Sampah untuk membuka dashboard dan layanan setoran.']]
- return <main className="public-content"><PageHead kicker="PUSAT BANTUAN" title="Pertanyaan Umum" desc="Jawaban singkat tentang layanan, dataset, dan informasi lingkungan di RESIKA."/><section className="about-faq" aria-label="Pertanyaan yang sering diajukan">{questions.map(([question,answer],index)=>{const isOpen=openQuestion===question;const answerId=`faq-answer-${index}`;return <article className="about-faq-item" key={question}><button id={`faq-question-${index}`} className="faq-question" type="button" aria-expanded={isOpen} aria-controls={answerId} onClick={()=>setOpenQuestion(isOpen?null:question)}>{question}<span aria-hidden="true">{isOpen?'−':'+'}</span></button><div id={answerId} className={`faq-answer${isOpen?' is-open':''}`} role="region" aria-labelledby={`faq-question-${index}`} aria-hidden={!isOpen}><div><p>{answer}</p></div></div></article>})}</section></main>
+ return <main className="public-content faq-route"><PageHead kicker="PUSAT BANTUAN" title="Pertanyaan Umum" desc="Jawaban singkat tentang layanan, dataset, dan informasi lingkungan di RESIKA."/><section className="about-faq" aria-label="Pertanyaan yang sering diajukan">{questions.map(([question,answer],index)=>{const isOpen=openQuestion===question;const answerId=`faq-answer-${index}`;return <article className="about-faq-item" key={question}><button id={`faq-question-${index}`} className="faq-question" type="button" aria-expanded={isOpen} aria-controls={answerId} onClick={()=>setOpenQuestion(isOpen?null:question)}>{question}<span aria-hidden="true">{isOpen?'−':'+'}</span></button><div id={answerId} className={`faq-answer${isOpen?' is-open':''}`} role="region" aria-labelledby={`faq-question-${index}`} aria-hidden={!isOpen}><div><p>{answer}</p></div></div></article>})}</section></main>
 }
 
 function WasteValueCalculator(){
@@ -1033,10 +1053,10 @@ function Intelligence({page}:{page:string}) {
   if(!intelligenceRef.current)return
   const motion=gsap.matchMedia()
   motion.add('(prefers-reduced-motion: no-preference)',()=>{
-   const sequence=gsap.timeline({defaults:{ease:'back.out(1.45)'}})
-   sequence.from('.insight-banner',{autoAlpha:0,y:22,rotation:-1.5,scale:.97,duration:.55,clearProps:'transform,opacity,visibility'})
-   sequence.from('.intelligence-page .kpi',{autoAlpha:0,y:24,rotation:(index:number)=>index%2===0?-2:2,scale:.94,duration:.58,stagger:.075,clearProps:'transform,opacity,visibility'},'-.22')
-   sequence.from('.intel-grid>.card',{autoAlpha:0,y:22,rotation:(index:number)=>index%2===0?1.4:-1.4,scale:.975,duration:.54,stagger:.1,clearProps:'transform,opacity,visibility'},'-.16')
+    const sequence=gsap.timeline({defaults:{ease:'power2.out'}})
+    sequence.from('.insight-banner',{autoAlpha:0,y:14,duration:.45,clearProps:'transform,opacity,visibility'})
+    sequence.from('.intelligence-page .kpi',{autoAlpha:0,y:16,scale:.985,duration:.48,stagger:.06,clearProps:'transform,opacity,visibility'},'-.18')
+    sequence.from('.intel-grid>.card',{autoAlpha:0,y:14,duration:.45,stagger:.08,clearProps:'transform,opacity,visibility'},'-.12')
   })
   return ()=>motion.revert()
  },{scope:intelligenceRef,dependencies:[page],revertOnUpdate:true})
