@@ -720,15 +720,36 @@ function Workspace({ initialRole='admin', onHome }: { initialRole?:WorkspaceRole
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const root = workspaceRef.current
-      if (!root) return
-      gsap.from('.page-wrap > *', {
-        autoAlpha: 0,
-        y: 14,
-        duration: .42,
-        stagger: .055,
-        ease: 'power2.out',
-        clearProps: 'transform',
-      })
+      if (!root || isPageLoading) return
+      if (!root.querySelector('.page-wrap > .customer-dashboard')) {
+        const entranceTargets = root.querySelectorAll<HTMLElement>([
+          '.page-wrap > :not(.customer-dashboard) .page-head',
+          '.page-wrap > :not(.customer-dashboard) .kpi-grid > .kpi',
+          '.page-wrap > :not(.customer-dashboard) .mini-summary > span',
+          '.page-wrap > :not(.customer-dashboard) .insight-banner',
+          '.page-wrap > :not(.customer-dashboard) .stepper > div',
+          '.page-wrap > :not(.customer-dashboard) .dashboard-grid > .card',
+          '.page-wrap > :not(.customer-dashboard) .admin-grid > .card',
+          '.page-wrap > :not(.customer-dashboard) .intel-grid > .card',
+          '.page-wrap > :not(.customer-dashboard) .savings-page > .balance-card',
+          '.page-wrap > :not(.customer-dashboard) .savings-grid > .card',
+          '.page-wrap > :not(.customer-dashboard) .settings-grid > *',
+          '.page-wrap > :not(.customer-dashboard) .deposit-grid > .card',
+          '.page-wrap > :not(.customer-dashboard) .transactions-page .filter-bar > *',
+          '.page-wrap > :not(.customer-dashboard) .table-card',
+          '.page-wrap > :not(.customer-dashboard) .report-grid > .report-card',
+          '.page-wrap > :not(.customer-dashboard) .simulation-grid > .card',
+          '.page-wrap > :not(.customer-dashboard) .category-grid > .card',
+        ].join(', '))
+        if (entranceTargets.length) gsap.from(entranceTargets, {
+          autoAlpha: 0,
+          y: 16,
+          duration: .48,
+          stagger: .065,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity,visibility',
+        })
+      }
       gsap.utils.toArray<SVGPathElement>('.page-wrap .line-chart-primary, .page-wrap .spark path:last-child', root).forEach((path, index) => {
         const length = path.getTotalLength()
         gsap.fromTo(path,
@@ -745,22 +766,22 @@ function Workspace({ initialRole='admin', onHome }: { initialRole?:WorkspaceRole
         { autoAlpha: 1, scale: 1, duration: .32, stagger: .08, ease: 'back.out(2)', clearProps: 'transform,opacity,visibility' },
       )
       gsap.from('.page-wrap .donut, .page-wrap .eco-score, .page-wrap .health-ring', {
-        rotation: -110, scale: .72, duration: .82, stagger: .12, ease: 'back.out(1.7)', clearProps: 'transform',
+        autoAlpha: 0, scale: .94, duration: .52, stagger: .1, ease: 'power2.out', clearProps: 'transform,opacity,visibility',
       })
       gsap.fromTo('.page-wrap .progress i, .page-wrap .sensor-list em, .page-wrap .capacity em',
         { scaleX: 0, transformOrigin: 'left center' },
-        { scaleX: 1, duration: .72, stagger: .09, ease: 'back.out(1.25)', clearProps: 'transform' },
+        { scaleX: 1, duration: .64, stagger: .08, ease: 'power2.out', clearProps: 'transform' },
       )
     }, workspaceRef)
     return () => media.revert()
-  }, { scope: workspaceRef, dependencies: [page, role], revertOnUpdate: true })
+  }, { scope: workspaceRef, dependencies: [page, role, isPageLoading], revertOnUpdate: true })
 
   return <div className="workspace" ref={workspaceRef}>
     <button className={`sidebar-backdrop ${mobile?'visible':''}`} type="button" aria-label="Tutup menu" tabIndex={mobile?0:-1} onClick={()=>setMobile(false)} />
     <aside className={`sidebar ${mobile?'open':''} ${collapsed?'collapsed':''}`}>
       <div className="side-brand"><Logo light/><button className="sidebar-collapse" title={collapsed?'Perlebar sidebar':'Kecilkan sidebar'} aria-label={collapsed?'Perlebar sidebar':'Kecilkan sidebar'} aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d={collapsed?'M8 4v16':'M10 4v16'}/><path d="M5.5 8h1M5.5 12h1M5.5 16h1"/></svg></button><button className="sidebar-close" aria-label="Tutup menu" onClick={()=>setMobile(false)}><Icon name="close"/></button></div>
       <nav>{nav.map(([label,icon])=><button key={label} title={collapsed?label:undefined} aria-label={label} className={page===label?'active':''} onClick={()=>{navigatePage(label);setMobile(false)}}><Icon name={icon}/><span>{label}</span>{page===label&&<i/>}</button>)}</nav>
-      <button className="logout" onClick={onHome}><Icon name="logout"/><span>Kembali ke situs</span></button>
+      <button className="logout" type="button" title="Keluar dari akun" aria-label="Keluar dari akun" onClick={onHome}><Icon name="logout"/><span>Keluar</span></button>
     </aside>
     <div className={`workspace-main ${collapsed?'sidebar-collapsed':''}`}>
       <header className="topbar"><button className="mobile-menu" aria-label="Buka menu" onClick={()=>setMobile(true)}><Icon name="menu"/></button><div className="crumb"><span>{role==='customer'?'Portal Nasabah':role==='admin'?'Administrator':'Environmental Intelligence'}</span><b>/</b><strong>{page}</strong></div><div className="top-actions"><form className="top-search" role="search" onSubmit={event=>event.preventDefault()}><Icon name="search" size={18}/><input ref={searchRef} type="search" aria-label="Cari di dashboard" placeholder="Cari apa saja..." value={searchText} onChange={event=>setSearchText(event.target.value)}/><kbd>Ctrl K</kbd></form><div className="notification-menu" ref={notificationsRef}><button type="button" className="icon-button" aria-label="Notifikasi" aria-expanded={notificationsOpen} aria-haspopup="dialog" onClick={()=>setNotificationsOpen(!notificationsOpen)}><Icon name="bell" size={19}/>{hasUnread&&<i/>}</button>{notificationsOpen&&<div className="notification-popover" role="dialog" aria-label="Notifikasi"><div className="notification-header"><div><small>PUSAT NOTIFIKASI</small><b>Notifikasi</b></div><button type="button" disabled={!hasUnread} onClick={()=>setHasUnread(false)}>Tandai dibaca</button></div><div className="notification-list">{topNotifications.map(([icon,title,detail,color],index)=><article className={hasUnread&&index===0?'unread':''} key={title}><span className={`icon-tile ${color}`}><Icon name={icon} size={17}/></span><div><b>{title}</b><small>{detail}</small></div>{hasUnread&&index===0&&<i/>}</article>)}</div><button type="button" className="notification-footer" onClick={()=>{setNotificationsOpen(false);navigatePage(role==='customer'?'Riwayat Transaksi':role==='admin'?'Transaksi Setoran':'Overview Intelligence')}}>Lihat semua aktivitas <Icon name="arrow" size={15}/></button></div>}</div><div className="profile"><span>{role==='customer'?'YS':'AR'}</span><div><b>{role==='customer'?'Yayan Suherman':'Aulia Rahman'}</b><small>{role==='customer'?'Nasabah aktif':'Super Administrator'}</small></div></div></div></header>
@@ -804,17 +825,17 @@ function CustomerDashboard({setPage}:{setPage:(p:string)=>void}) {
  useGSAP(()=>{
   const motion=gsap.matchMedia()
   motion.add('(prefers-reduced-motion: no-preference)',()=>{
-   const sequence=gsap.timeline({defaults:{ease:'back.out(1.45)'}})
+   const sequence=gsap.timeline({defaults:{ease:'power2.out'}})
    sequence.from('.customer-dashboard .kpi',{
-    autoAlpha:0,y:24,rotation:(index:number)=>index%2===0?-2.2:2.2,scale:.94,
+    autoAlpha:0,y:16,
     duration:.58,stagger:.075,clearProps:'transform,opacity,visibility',
    })
    sequence.from('.customer-quick-actions .quick-row button',{
-    autoAlpha:0,y:20,rotation:(index:number)=>index%2===0?-1.5:1.5,scale:.96,
+    autoAlpha:0,y:14,
     duration:.5,stagger:.08,clearProps:'transform,opacity,visibility',
    },'-=.2')
    sequence.from('.customer-dashboard .dashboard-grid>.card, .customer-dashboard .table-card',{
-    autoAlpha:0,y:22,rotation:(index:number)=>index%2===0?1.2:-1.2,scale:.975,
+    autoAlpha:0,y:16,
     duration:.54,stagger:.11,clearProps:'transform,opacity,visibility',
    },'-=.14')
   })
