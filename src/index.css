@@ -2337,6 +2337,36 @@ button, a, .feature-card, .card, .public-stat, .dataset-card, .category-card, .r
 .landing .process-step:hover .process-mascot,.landing .process-step:focus-within .process-mascot{opacity:.95;filter:grayscale(0) saturate(1);transform:scale(1)}
 @media(max-width:780px){.landing .process-step .process-mascot{width:116px;height:148px;right:-4px;bottom:-12px;opacity:.14}}
 
+@media(max-width:780px){
+  .landing .hero-visual{min-height:0;height:clamp(280px,82vw,340px);margin-top:8px}
+  .landing .hero-visual>img{top:0;right:0;left:0;width:100%;height:100%;max-width:100%;max-height:none;object-fit:contain;object-position:center}
+}
+
+@media(max-width:780px){
+  .public-page{width:100%;max-width:100vw;overflow-x:clip}
+  .public-page-content{width:100%;min-width:0;max-width:100vw}
+  .public-content,.open-data-page,.intelligence-page{min-width:0;max-width:100%}
+  .public-content{width:calc(100vw - 32px)}
+  .public-content>*{min-width:0;max-width:100%}
+  .public-content>.page-head,.public-content>.page-head>div:first-child,.public-content>.page-head .page-actions{min-width:0;width:100%}
+  .public-content>.page-head .page-actions{flex-wrap:wrap}
+  .public-content>.page-head .page-actions>*{max-width:100%}
+  .open-data-page{width:100%}
+  .open-data-page .open-hero{display:block;width:100%;min-width:0}
+  .open-data-page .open-hero>div:first-child{width:100%;min-width:0}
+  .open-data-page .open-hero h1,.open-data-page .open-hero p{overflow-wrap:anywhere}
+  .open-data-page .dataset-search,.open-data-page .category-chips,.open-data-page .dataset-head,.open-data-page .dataset-grid{width:100%;min-width:0;max-width:100%}
+  .open-data-page .dataset-grid{grid-template-columns:minmax(0,1fr)}
+  .open-data-page .dataset-card,.open-data-page .dataset-head>div{min-width:0}
+  .open-data-page .dataset-head small{overflow-wrap:anywhere}
+  .open-data-page .dataset-preview-head>div{min-width:0}
+  .intelligence-page{width:100%}
+  .intelligence-page .insight-banner,.intelligence-page .kpi-grid.four,.intelligence-page .intel-grid{width:100%;min-width:0}
+  .intelligence-page .kpi-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .intelligence-page .kpi-grid.four>.kpi,.intelligence-page .intel-grid>*{min-width:0}
+  .intelligence-page .chart-card .line-chart{width:100%;max-width:100%}
+}
+
 /* Keep the desktop public navbar visually identical to Beranda. */
 @media(min-width:1101px){
  .public-page .public-nav:not(.nav-island){top:18px;width:min(1180px,calc(100% - 48px));height:72px;padding:10px 16px 10px 20px;border:2px solid var(--acid);border-bottom:2px solid var(--acid);border-radius:999px;background:var(--ink);box-shadow:5px 5px 0 var(--acid);color:#fff}

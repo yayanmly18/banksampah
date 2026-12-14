@@ -1,0 +1,172 @@
+{
+   "checksum": "19dcdb3b36ea9a07f1e09045083fe3a5",
+   "roots": {
+      "bookmark_bar": {
+         "children": [  ],
+         "date_added": "13441720691161259",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "0bc5d13f-2cba-5d74-951f-3f233fe6c908",
+         "id": "1",
+         "name": "Favorites bar",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "other": {
+         "children": [ {
+            "date_added": "13355767560026477",
+            "date_last_used": "0",
+            "guid": "12163367-0aa1-4973-ae81-61bc39d82e8f",
+            "id": "6",
+            "name": "Makalah Kelompok 5_Syariah Syahsiyah (Taharah, Sholat, Puasa).docx - Microsoft Word Online",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://onedrive.live.com/edit?id=536F41038A7041F4!s6b94c24dec40469eb29941f70897b1f0&resid=536F41038A7041F4!s6b94c24dec40469eb29941f70897b1f0&cid=536f41038a7041f4&ithint=file%2Cdocx&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3cvYy81MzZmNDEwMzhhNzA0MWY0L0VVM0NsR3RBN0o1R3NwbEI5d2lYc2ZBQkM3SEhmN0hJWjRxclhwZXp0Ti1DdkE&migratedtospo=true&wdo=2",
+            "visit_count": 0
+         }, {
+            "date_added": "13356276453061829",
+            "date_last_used": "0",
+            "guid": "6fc58a45-d633-4be5-b1d5-3457da70d76e",
+            "id": "7",
+            "name": "Resources matching \"flight\" | Figma",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.figma.com/community/search?resource_type=mixed&sort_by=relevancy&query=flight&editor_type=all&price=all&creators=all",
+            "visit_count": 0
+         }, {
+            "date_added": "13364190418934913",
+            "date_last_used": "0",
+            "guid": "59b4a656-47f1-4a3c-b7aa-c526f6d066c4",
+            "id": "8",
+            "name": "UI UX RENTAL SEPEDA – Figma",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.figma.com/design/w8494VNY7eA6EpL0xYKwss/UI-UX-RENTAL-SEPEDA?node-id=181-692&t=a7J4mGFd0yiNvoIi-0",
+            "visit_count": 0
+         }, {
+            "date_added": "13390408770540169",
+            "date_last_used": "0",
+            "guid": "4e759b19-60ee-4af9-97a7-7a0bba6cb6d3",
+            "id": "9",
+            "name": "Review Paper.docx",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://onedrive.live.com/:w:/g/personal/063CAB96D0CB1272/ERUYbUQXQIxJt5hSSQ8XAhkBCVhKS0VYdIIhD7gXNQiciA?resid=063CAB96D0CB1272!s446d18154017498cb79852490f170219&ithint=file%2Cdocx&e=Cb0vph&migratedtospo=true&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3cvYy8wNjNjYWI5NmQwY2IxMjcyL0VSVVliVVFYUUl4SnQ1aFNTUThYQWhrQkNWaEtTMFZZZElJaEQ3Z1hOUWljaUE_ZT1DYjB2cGg",
+            "visit_count": 0
+         }, {
+            "date_added": "13390467275349127",
+            "date_last_used": "0",
+            "guid": "5d4126c5-12b3-4387-a8e5-b59a07692b8a",
+            "id": "10",
+            "name": "pdf-makalah-proteksi-memori_compress.pdf",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "file:///C:/Users/LENOVO/Downloads/pdf-makalah-proteksi-memori_compress.pdf",
+            "visit_count": 0
+         }, {
+            "date_added": "13392038893101683",
+            "date_last_used": "0",
+            "guid": "85ce3e6e-2b9c-4c93-a7d4-c1830edf927a",
+            "id": "11",
+            "name": "classroom.google.com",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://classroom.google.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13392134192319548",
+            "date_last_used": "0",
+            "guid": "f5a016f1-7cfd-4014-a8c5-66d87431a60e",
+            "id": "12",
+            "name": "Presentasi Kosakata Peralatan Dapur Peach Putih - Presentasi",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.canva.com/design/DAGn5Ls0fOo/1Rk1rqAwhHQNV0jYNtnYXQ/edit",
+            "visit_count": 0
+         }, {
+            "date_added": "13394221097907455",
+            "date_last_used": "0",
+            "guid": "2613fd68-f0f7-4a24-b230-b820cc9a7a04",
+            "id": "13",
+            "name": "Silogy – Figma",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.figma.com/design/Jiq30G6jDK5u9M3jlk03z9/Silogy?node-id=0-1&p=f&t=uE6eUYVjxVblJG4A-0",
+            "visit_count": 0
+         }, {
+            "date_added": "13402572443957648",
+            "date_last_used": "0",
+            "guid": "f36cb75f-30b2-40ec-aad6-1bcdf51e017a",
+            "id": "14",
+            "name": "UI UX LOMBA – Figma",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.figma.com/design/AofF4jp4zbN9SoanZoKaYa/UI-UX-LOMBA?node-id=2464-2084&t=kooyxYgLtPR9GBQn-0",
+            "visit_count": 0
+         }, {
+            "date_added": "13406213403525611",
+            "date_last_used": "0",
+            "guid": "eb47962c-4596-4e07-bb9b-9f9b114b91fa",
+            "id": "15",
+            "name": "Kuning dan Putih Ilustrasi Menarik Eksplorasi Dunia Psikologi Presentasi - Presentasi",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.canva.com/design/DAG3EoNAaww/LyLgydAiLrMfEl2_LO-U0Q/edit",
+            "visit_count": 0
+         }, {
+            "date_added": "13416720621014231",
+            "date_last_used": "0",
+            "guid": "55be6f95-1bd4-479e-9765-0e4d27eb69fa",
+            "id": "16",
+            "name": "New Tab",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "chrome://newtab/",
+            "visit_count": 0
+         } ],
+         "date_added": "13441720691161259",
+         "date_last_used": "0",
+         "date_modified": "13416720621014231",
+         "guid": "82b081ec-3dd3-529c-8475-ab6c344590dd",
+         "id": "2",
+         "name": "Other favorites",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [  ],
+         "date_added": "13441720691161259",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "4cf2e351-0e85-532b-bb37-df045d8f8d0f",
+         "id": "3",
+         "name": "Mobile favorites",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "workspaces_v2": {
+         "children": [  ],
+         "date_added": "13441720691161259",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "75aa6670-344f-549d-b742-660f029506ab",
+         "id": "4",
+         "name": "Workspaces",
+         "source": "unknown",
+         "type": "folder"
+      }
+   },
+   "sync_metadata": "CkEKHgiIgQISCLjeQXSiAQAAKg4QABgBIAAoBTAAOABAABIAKhhsaVprSEk5N3JsbVdERzE1cjJLNlV3PT1IA6AGDBKMAQgBEocBChx5eEovNmZ2a2VjcjdrcDVFUXpCNHRXTHBkYkU9EiRiZDU2OWQwMi0xMjE2LTU1NzEtODA4Mi0xMzA5NDNmZjI1YzYYACAAKAAwr9q6m5ozOLXiupuaM0C14rqbmjNKHGFSQ1dMZ2hGOWI1SW5xS0lEdnVKL2p2UWtGYz1lAAAAAMI+AmAAEq0BCA8SqAEKHEM3Mm93ZmpxMWE3bzVVSndwTm1LcTU4RlFFYz0SJGViNDc5NjJjLTQ1OTYtNGUwNy1iYjliLTlmOWIxMTRiOTFmYRgAIAAoADC4tOjVmDQ4jvzo1Zg0QI786NWYNEocb0RmNS9NalRLZGEyQWRBT1htZG5ITHorTmtVPVofIh3/eXhFdXVVNHhzTVc5SHBON1FoSG5SY1prR1ljPWXuZ00Dwj4CYAUSrgEIEBKpAQocUU93WVpvKzd5UkV4ZjZaYk1YOGpYTEhkNW9zPRIkNTViZTZmOTUtMWJkNC00NzllLTk3NjUtMGU0ZDI3ZWI2OWZhGAAgACgAMLS06NWYNDic9ejVmDRAnPXo1Zg0ShwrTXVQdkxML3dhYlFiZERza3VybjVrSm1FOHc9WiAiHv+8cDR2MjZqODVmenQvUHVTUmNyOTZORC8xZ0w0PWUAAAAAwj4CYAUSjAEIAhKHAQocWWNTVG9udkVTUHdxQ3M0TDJjclZodjY4TDk4PRIkM2NmNzkwM2QtNWRkMC01NDVhLWJjOTMtMDVlYTRmZGYyMjAxGAAgACgAMLDaupuaMzjV4rqbmjNA1eK6m5ozShxvUFZraHdCUmJWNjVLQ1dSMitJT05IV29PdTg9ZQAAAADCPgJgABKtAQgLEqgBChxCZlgxNUNxNnJ2eTQyUFZWbW5nOXJmdHNjbTg9EiQ4NWNlM2U2ZS0yYjljLTRjOTMtYTdkNC1jMTgzMGVkZjkyN2EYACAAKAAwt7To1Zg0OKr66NWYNECq+ujVmDRKHHZJTk9Ia0wzN1ptQTVCUWhwMG9uMnZ2ZlVNOD1aHyId9TA1UXVweU1TMG93NURrV1IzSHhFK3BRaG1tbz1lsny+FsI+AmAFEq0BCAoSqAEKHHVDRFNWc2NGblRYNEwxZGFOK3c0dUFhQnhhWT0SJDVkNDEyNmM1LTEyYjMtNDM4Ny1hOGU1LWI1OWEwNzY5MmI4YRgAIAAoADCytOjVmDQ45/Ho1Zg0QOfx6NWYNEocZ1JlbWo1SE9DbWJZeVE0bVhCQk55UkpZVlp3PVofIh3qa2p4WlZsU1R3WjBNSjhDZTJvb2pMUEFZbnhVPWV3cGyjwj4CYAUSjAEIAxKHAQocbmpnRHU4OGVDcnZYcDg2cEQ3ZkhHY3FGcDg4PRIkYmY2ODhkZWItNmRhYS01NjllLWJhYWUtY2JkYjFmY2ZlMTRmGAAgACgAMLbaupuaMziy47qbmjNAsuO6m5ozShx5ek5CMDFjbjU0QTdjUlUwdVQrL1BnbVR0VW89ZQAAAADCPgJgABKsAQgHEqcBChw0UEowWlAwalFUZG80STl0RkhPd2pQQ0RCQlE9EiQ2ZmM1OGE0NS1kNjMzLTRiZTUtYjFkNS0zNDU3ZGE3MGQ3NmUYACAAKAAwtrTo1Zg0OM/46NWYNEDP+OjVmDRKHHdHRWNVemQ5akhBRDJwbjZnMVlJQXpaUk84ND1aHiIcUituWXp0SFo2VGhLWXFVL3QrVUpEcDhJL3NZPWXmSVC2wj4CYAUSrQEIDhKoAQocS09tZGgrV25qa2JoTzR0S0hRQWlrSjBhVlk0PRIkZjM2Y2I3NWYtMzBiMi00MGVjLWFhZDYtMWJjZGY1MWUwMTdhGAAgACgAMLW06NWYNDj19ujVmDRA9fbo1Zg0Shx6OHJpUHBvWloyUGh1bHh0VFBCeEhEL3EySk09Wh8iHf44cGFDVThvdER0Q0pKYy9tZzk2TUxOV2RqSFk9ZeZJULbCPgJgBRKsAQgGEqcBChxUL3owbWoxWDFia0JWc2NmTkwrSEl6Q3BHeEk9EiQxMjE2MzM2Ny0wYWExLTQ5NzMtYWU4MS02MWJjMzlkODJlOGYYACAAKAAwrrTo1Zg0OITr6NWYNECE6+jVmDRKHGhudy9ZY3VhSHZvRlF5aHUrMVFpaDdpUURUQT1aHiIcSUR4K0VMSVc4SVhqSGUxeWU5QW13UW9CSjJFPWV8eD+Dwj4CYAUSjAEIBBKHAQocd1JCclpMKzZQQTlhdktnak5QN0pYRExjZnZzPRIkYzY3NWM4MjctOWYyZS01OTliLTkzMWMtZTVmNmJhOTIzNzg0GAAgACgAMLXaupuaMziS47qbmjNAkuO6m5ozShxubXg2NXNRRHZ4SThUZ0VlditBK250dG9TbjQ9ZQAAAADCPgJgABKtAQgNEqgBChwrL2Y0N3FyS002TGQrQXJFb1ZTYWxWWE5xVm89EiQyNjEzZmQ2OC1mMGY3LTRhMjQtYjIzMC1iODIwY2M5YTdhMDQYACAAKAAwsLTo1Zg0OLXu6NWYNEC17ujVmDRKHFo3a3pBMS9Gd2tBV0RmbnFwSzJIRTNzemthOD1aHyId/WxtbzVKRWFjWnhrbDNGYVQ0ckZZRm1RZzkwdz1l5klQtsI+AmAFEq0BCAwSqAEKHEN2czJNbDc2OVE4Z1dKUWpRa0E1cUdwRnM0QT0SJGY1YTAxNmYxLTdjZmQtNDAxNC1hOGM1LTY2ZDg3NDMxYTYwZRgAIAAoADCxtOjVmDQ4jvDo1Zg0QI7w6NWYNEocNkFCeWxGL3BGOXpNM2hZRTZnWWNWT2RjUzhZPVofIh36OVhRaU1kQlF5RGZXRDROMlJyS1lZRTBNdmtvPWUAAAAAwj4CYAUSrQEICBKoAQocOGJDZkY1R09nSTd2STNsOFNtRndDdiswdzAwPRIkNTliNGE2NTYtNDdmMS00YTNjLWI3YWEtYzUyNmY2ZDA2NmM0GAAgACgAMLO06NWYNDjB8+jVmDRAwfPo1Zg0ShxrNU8yRFRjaHJrZXd5LzFmbUhsYmtVZ3dkT3M9Wh8iHalFYjJlemg0ekFOOEw1cFF2NUdJL1RNUWRkUU09ZeZJULbCPgJgBRKtAQgJEqgBChwwMmlmK0VjTlV0SFBHN1U5MlV4RndVR204K3M9EiQ0ZTc1OWIxOS02MGVlLTRhZjktOTdhNy03YTBiYmE2Y2I2ZDMYACAAKAAwr7To1Zg0ON7s6NWYNEDe7OjVmDRKHERVYlRvWjRhMVdMN0JUbGtSS0s1Uy9vVWV1TT1aHyId1HlyQ0ZQbFhEVm1RZWRxcDg5di90T0t2Q0VWYz1lfHg/g8I+AmAFMAA4AA==",
+   "version": 1
+}
