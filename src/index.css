@@ -4572,3 +4572,234 @@ body, .workspace, .landing, .workspace-main { background: #f6f8f7; }
 .workspace .notification-header,
 .workspace .notification-list article,
 .workspace .notification-footer { border-color: #e2e9e5; }
+
+/* RESIKA palette: forest green, bright lime, and clear sky blue. */
+:root {
+  --ink: #173629;
+  --forest: #173629;
+  --dark: #102b20;
+  --green: #25865d;
+  --mint: #c5e96d;
+  --acid: #e6f17b;
+  --blue: #3b9fc6;
+  --purple: #529fc0;
+  --orange: #bd8618;
+  --red: #c9554d;
+  --soft: #f4f9f5;
+  --line: #dfeae3;
+  --muted: #66796f;
+  --brutal-purple: #eaf3d3;
+  --brutal-blue: #e1f3f9;
+  --brutal-orange: #fff2c8;
+  --brutal-pink: #fce9e6;
+  --color-primary: #166b43;
+  --color-on-primary: #ffffff;
+  --color-secondary: #58b9e6;
+  --color-on-secondary: #123744;
+  --color-accent: #dff078;
+  --color-on-accent: #173629;
+  --color-background: #f5f9f6;
+  --color-foreground: #173629;
+  --color-card: #ffffff;
+  --color-card-foreground: #263b32;
+  --color-muted: #eaf1ec;
+  --color-muted-foreground: #5e7067;
+  --color-border: #dfeae3;
+  --color-ring: #25804f;
+  --eco-gradient: linear-gradient(112deg, #145b39 0%, #25865d 58%, #74b957 100%);
+  --eco-bright-gradient: linear-gradient(112deg, #dff078 0%, #c8eb78 52%, #8dd7b4 100%);
+  --water-gradient: linear-gradient(122deg, #eaf7ec 0%, #e9f7fb 58%, #f4f6d9 100%);
+}
+
+body, .workspace, .workspace-main { background-color: #f5f9f6; }
+:is(.solid-btn,.primary-btn,.dark-btn,.dataset-search button,.public-page .public-nav .pill-btn,.landing .nav .pill-btn) {
+  background: linear-gradient(110deg, #176b43 0%, #25865d 100%) !important;
+  border-color: #176b43 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+:is(.solid-btn,.primary-btn,.dark-btn,.dataset-search button,.public-page .public-nav .pill-btn,.landing .nav .pill-btn):hover {
+  background: linear-gradient(110deg, #135a38 0%, #1f754f 100%) !important;
+}
+:is(.icon-tile.green,.stat-symbol) { background: linear-gradient(145deg, #edf7e8, #f4f8d8) !important; color: #28784e !important; }
+.icon-tile.blue { background: #e5f5fb !important; color: #237fa4 !important; }
+.icon-tile.purple { background: #e9f4f8 !important; color: #347f9d !important; }
+.icon-tile.orange { background: #fff5d9 !important; color: #91630b !important; }
+.process-step>span { background: linear-gradient(145deg, #e7f5e8, #f3f6d4) !important; color: #1d7048 !important; }
+.process-line:before { background: linear-gradient(90deg, #8fca9f 0%, #c8e788 58%, #9bd5e8 100%); }
+.landing .hero {
+  background:
+    radial-gradient(ellipse at 78% 34%, rgba(76,183,220,.2), transparent 30%),
+    radial-gradient(ellipse at 68% 78%, rgba(210,235,103,.17), transparent 32%),
+    linear-gradient(118deg, #0f3828 0%, #145236 56%, #1a6240 100%) !important;
+}
+.landing .hero h1 em { color: #d9f078; }
+.landing .hero-glow.one { background: rgba(210,235,103,.2); }
+.landing .hero-glow.two { background: rgba(91,194,226,.17); }
+.landing .feature-card:before,
+.landing .feature-card.green:before { background: radial-gradient(circle, rgba(218,240,120,.62), rgba(76,174,104,.2) 48%, transparent 74%); }
+.landing .feature-card.blue:before { background: radial-gradient(circle, rgba(98,199,232,.46), rgba(129,218,191,.18) 48%, transparent 74%); }
+.landing .feature-card.purple:before { background: radial-gradient(circle, rgba(183,225,117,.48), rgba(90,187,209,.17) 48%, transparent 74%); }
+.stepper .done:after { background: linear-gradient(90deg, #25865d 0%, #b8df67 100%); }
+.stepper .active span { border-color: #25865d; background: #eef6d9; color: #216d48; box-shadow: 0 0 0 4px rgba(210,235,103,.25); }
+.savings-page .balance-card { background: var(--water-gradient); }
+.intelligence-page .insight-banner { background: var(--water-gradient); }
+.dataset-route .open-hero {
+  background:
+    radial-gradient(ellipse at 90% 15%, rgba(83,188,220,.2), transparent 28%),
+    linear-gradient(118deg, #124a31 0%, #1b6742 68%, #276f46 100%);
+}
+.dataset-route .open-hero h1 em { color: #d9ef78; }
+.about-route .about-overview,
+.about-route .about-workflow { background: var(--water-gradient) !important; }
+
+/* Public navbar dropdown matches the forest navbar palette. */
+:is(.landing,.public-page) .nav .nav-dropdown-menu {
+  border-color: rgba(230,241,123,.24) !important;
+  background: #173629 !important;
+  box-shadow: 0 16px 36px rgba(9,35,24,.24) !important;
+  color: #f4f8f5 !important;
+}
+:is(.landing,.public-page) .nav .nav-dropdown-menu a {
+  color: #e7f0e9 !important;
+}
+:is(.landing,.public-page) .nav .nav-dropdown-menu a:hover,
+:is(.landing,.public-page) .nav .nav-dropdown-menu a.active {
+  background: rgba(230,241,123,.14) !important;
+  color: #e6f17b !important;
+}
+:is(.landing,.public-page) .nav .nav-dropdown-menu a:focus-visible {
+  outline-color: #c5e96d !important;
+}
+@media (max-width: 1100px) {
+  :is(.landing,.public-page) .nav .nav-dropdown-menu {
+    border: 1px solid rgba(230,241,123,.18) !important;
+    background: rgba(255,255,255,.06) !important;
+    box-shadow: none !important;
+  }
+}
+/* Force the About submenu and expanded public nav to use the navbar's forest surface. */
+.public-page .public-nav .nav-dropdown>.nav-dropdown-menu,
+.landing .nav .nav-dropdown>.nav-dropdown-menu,
+.public-page .public-nav .nav-dropdown-menu,
+.landing .nav .nav-dropdown-menu {
+  border: 1px solid rgba(230,241,123,.24) !important;
+  border-radius: 14px !important;
+  background: #173629 !important;
+  color: #f4f8f5 !important;
+  box-shadow: 0 16px 36px rgba(9,35,24,.24) !important;
+}
+.public-page .public-nav .nav-dropdown-menu a,
+.landing .nav .nav-dropdown-menu a {
+  color: #e7f0e9 !important;
+}
+.public-page .public-nav .nav-dropdown-menu a:hover,
+.public-page .public-nav .nav-dropdown-menu a:focus-visible,
+.public-page .public-nav .nav-dropdown-menu a.active,
+.landing .nav .nav-dropdown-menu a:hover,
+.landing .nav .nav-dropdown-menu a:focus-visible,
+.landing .nav .nav-dropdown-menu a.active {
+  background: rgba(230,241,123,.14) !important;
+  color: #e6f17b !important;
+}
+@media (max-width: 1100px) {
+  .public-page .public-nav.island-open>nav,
+  .landing .nav.nav-island.island-open>nav {
+    border-color: rgba(230,241,123,.24) !important;
+    background: #173629 !important;
+    color: #f4f8f5 !important;
+  }
+  .public-page .public-nav.island-open>nav a,
+  .public-page .public-nav.island-open>nav .nav-dropdown-trigger,
+  .landing .nav.nav-island.island-open>nav a,
+  .landing .nav.nav-island.island-open>nav .nav-dropdown-trigger {
+    color: #e7f0e9 !important;
+  }
+  .public-page .public-nav.island-open>nav a:hover,
+  .public-page .public-nav.island-open>nav a.active,
+  .landing .nav.nav-island.island-open>nav a:hover,
+  .landing .nav.nav-island.island-open>nav a.active {
+    background: rgba(230,241,123,.14) !important;
+    color: #e6f17b !important;
+  }
+}
+
+/* Give bright cards enough contrast against page canvases. */
+.workspace-main {
+  background-color: #edf4ef !important;
+}
+.workspace .card,
+.workspace .kpi.card {
+  border-color: #d7e4da !important;
+  box-shadow: 0 3px 14px rgba(27,70,45,.065) !important;
+}
+.public-page {
+  background-color: #eff5f0 !important;
+  background-image: none !important;
+}
+:is(.public-page .dataset-card,.public-page .about-service-grid>a,.public-page .about-faq-item,.public-page .about-policy,.public-page .about-overview,.public-page .about-workflow,.public-page .public-info-card) {
+  border-color: #d7e4da !important;
+  box-shadow: 0 3px 14px rgba(27,70,45,.065) !important;
+}
+.landing .feature-card {
+  border-color: #d7e4da !important;
+  box-shadow: 0 4px 18px rgba(27,70,45,.06) !important;
+}
+.landing .feature-card:hover { box-shadow: 0 8px 22px rgba(27,70,45,.09) !important; }
+.public-page .public-nav .nav-dropdown-menu a,
+.landing .nav .nav-dropdown-menu a {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+.public-page .public-nav .nav-dropdown-menu a:hover,
+.public-page .public-nav .nav-dropdown-menu a:focus-visible,
+.landing .nav .nav-dropdown-menu a:hover,
+.landing .nav .nav-dropdown-menu a:focus-visible {
+  background: rgba(230,241,123,.14) !important;
+  color: #e6f17b !important;
+}
+.public-page .public-nav .nav-dropdown-menu a.active:not(:hover):not(:focus-visible),
+.landing .nav .nav-dropdown-menu a.active:not(:hover):not(:focus-visible) {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+#about-submenu,
+.public-page #about-submenu,
+.landing #about-submenu {
+  opacity: 1 !important;
+  filter: none !important;
+}
+#about-submenu a,
+.public-page #about-submenu a,
+.landing #about-submenu a,
+#about-submenu a.active:not(:hover):not(:focus-visible) {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+#about-submenu a:hover,
+#about-submenu a:focus-visible {
+  color: #e6f17b !important;
+}
+
+/* Keep the shared About dropdown dark when the compact navbar is expanded. */
+:is(.landing,.public-page) .nav:is(.nav-island,.island-open) .nav-dropdown-menu,
+:is(.landing,.public-page) .nav .nav-dropdown[open] > .nav-dropdown-menu {
+  border-color: rgba(230,241,123,.24) !important;
+  background: #173629 !important;
+  color: #f4f8f5 !important;
+  box-shadow: 0 16px 36px rgba(9,35,24,.24) !important;
+}
+:is(.landing,.public-page) .nav:is(.nav-island,.island-open) .nav-dropdown-menu a,
+:is(.landing,.public-page) .nav .nav-dropdown[open] > .nav-dropdown-menu a {
+  background: transparent !important;
+  color: #fff !important;
+}
+:is(.landing,.public-page) .nav:is(.nav-island,.island-open) .nav-dropdown-menu a:hover,
+:is(.landing,.public-page) .nav:is(.nav-island,.island-open) .nav-dropdown-menu a:focus-visible,
+:is(.landing,.public-page) .nav .nav-dropdown[open] > .nav-dropdown-menu a:hover,
+:is(.landing,.public-page) .nav .nav-dropdown[open] > .nav-dropdown-menu a:focus-visible {
+  background: rgba(230,241,123,.14) !important;
+  color: #e6f17b !important;
+}

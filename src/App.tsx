@@ -154,10 +154,11 @@ function CountUp({ value, decimals = 0, suffix = '' }: { value: number, decimals
 }
 
 function Sparkline({ purple = false }: { purple?: boolean }) {
+  const color=purple?'#3B9FC6':'#25865D'
   return <svg className="spark" viewBox="0 0 170 52" preserveAspectRatio="none">
-    <defs><linearGradient id={purple ? 'p' : 'g'} x1="0" y1="0" x2="0" y2="1"><stop stopColor={purple ? '#7565F5' : '#16A36A'} stopOpacity=".28"/><stop offset="1" stopColor={purple ? '#7565F5' : '#16A36A'} stopOpacity="0"/></linearGradient></defs>
+    <defs><linearGradient id={purple ? 'p' : 'g'} x1="0" y1="0" x2="0" y2="1"><stop stopColor={color} stopOpacity=".28"/><stop offset="1" stopColor={color} stopOpacity="0"/></linearGradient></defs>
     <path d="M0 43 C18 40 23 25 39 31 S61 39 72 23 S95 32 109 17 S133 25 170 5 V52 H0Z" fill={`url(#${purple ? 'p' : 'g'})`}/>
-    <path d="M0 43 C18 40 23 25 39 31 S61 39 72 23 S95 32 109 17 S133 25 170 5" fill="none" stroke={purple ? '#7565F5' : '#16A36A'} strokeWidth="2.5"/>
+    <path d="M0 43 C18 40 23 25 39 31 S61 39 72 23 S95 32 109 17 S133 25 170 5" fill="none" stroke={color} strokeWidth="2.5"/>
   </svg>
 }
 
@@ -492,7 +493,6 @@ function Landing({ onEnter, onLogin }: { onEnter: () => void, onLogin: () => voi
       <section className="hero" id="beranda">
         <div className="hero-glow one"></div><div className="hero-glow two"></div>
         <div className="hero-copy">
-          <div className="eyebrow"><span></span> Ekosistem lingkungan terpadu</div>
           <h1 aria-label="Kelola Sampah, Lestarikan Karawang.">
             <span aria-hidden="true">{'Kelola Sampah,'.split('').map((char, index) => <span className="type-char" key={`first-${index}`}>{char === ' ' ? '\u00a0' : char}</span>)}</span>
             <br/>
@@ -621,7 +621,7 @@ function FeatureCard({ num, icon, title, text, accent, mascot }: { num:string, i
 }
 
 function Chart({ purple = false }: { purple?: boolean }) {
-  const color=purple?'#7565F5':'#16A36A'
+  const color=purple?'#3B9FC6':'#25865D'
   return <svg viewBox="0 0 600 160" className="line-chart" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stopColor={color} stopOpacity=".26"/><stop offset="1" stopColor={color} stopOpacity="0"/></linearGradient></defs><path className="gridline" d="M0 30H600M0 75H600M0 120H600"/><path className="line-chart-area" d="M0 135 C60 120 75 128 120 98 S205 114 245 73 S330 94 370 57 S450 72 490 38 S550 45 600 15 V160H0Z" fill="url(#area)"/><path className="line-chart-primary" d="M0 135 C60 120 75 128 120 98 S205 114 245 73 S330 94 370 57 S450 72 490 38 S550 45 600 15" fill="none" stroke={color} strokeWidth="4" strokeLinecap="round"/><g className="chart-points" fill={color} stroke="#fff" strokeWidth="3"><circle className="chart-point" cx="0" cy="135" r="5"/><circle className="chart-point" cx="120" cy="98" r="5"/><circle className="chart-point" cx="245" cy="73" r="5"/><circle className="chart-point" cx="370" cy="57" r="5"/><circle className="chart-point" cx="490" cy="38" r="5"/><circle className="chart-point" cx="600" cy="15" r="5"/></g><path d="M0 115 C80 108 120 100 180 85 S300 70 360 58 S480 45 600 30" fill="none" stroke="#9BA9A5" strokeWidth="2" strokeDasharray="6 7"/></svg>
 }
 
