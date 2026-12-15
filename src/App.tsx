@@ -126,7 +126,7 @@ function SiteNavbar({activePath,onLogin}:{activePath:string,onLogin:()=>void}){
 function SiteFooter({onLogin,onEnter}:{onLogin:()=>void,onEnter:()=>void}){
  return <footer className="site-footer" id="tentang">
   <section className="footer-promo" aria-label="Ajakan bergabung">
-   <div className="footer-promo-copy"><h2>Sampahmu punya<br/><em>cerita baru.</em></h2><p>Mulai pilah, setor, dan lihat dampak baiknya tumbuh bersama.</p></div>
+   <div className="footer-promo-copy"><h2>Sampahmu<br/>punya<br/><em>cerita baru.</em></h2><p>Mulai pilah, setor, dan lihat dampak baiknya tumbuh bersama.</p></div>
    <img className="footer-mascot" src={ecoMascotSavings} alt="" aria-hidden="true"/>
    <div className="footer-promo-action"><button onClick={onLogin}>Gabung sekarang <Icon name="arrow" size={18}/></button></div>
    <span className="footer-spark" aria-hidden="true"><Icon name="plus" size={48}/></span>
