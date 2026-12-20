@@ -68,9 +68,8 @@ Skrip `package.json` belum menyediakan perintah test.
 │   └── data/
 │       └── karawangDistricts.ts # Data batas dan wilayah peta vektor Karawang
 ├── diagrams/
-│   ├── use-case.svg             # Peran dan fitur RESIKA
-│   ├── flowchart.svg            # Alur penggunaan utama
-│   └── activity.svg             # Aktivitas nasabah dan sistem
+│   ├── use_case_resika.svg      # Diagram use case RESIKA
+│   └── flowchart_alur_resika.svg # Diagram alur penggunaan RESIKA
 ├── .figma/                     # Konfigurasi integrasi Figma Make
 ├── .mise.toml                  # Versi Node.js dan pnpm yang disarankan
 ├── package.json
@@ -125,19 +124,13 @@ Diagram berikut merangkum fungsi RESIKA yang tampak di antarmuka. Pengunjung dap
 
 ### Use case
 
-![Diagram use case RESIKA: peran pengunjung, nasabah, dan administrator beserta interaksinya dengan fitur prototipe.](diagrams/use-case.svg)
+![Diagram use case RESIKA: peran pengunjung, nasabah, dan administrator beserta interaksinya dengan fitur prototipe.](diagrams/use_case_resika.svg)
 
 ### Flowchart
 
 Flowchart menunjukkan percabangan berdasarkan peran. Jalur nasabah mencakup alur setoran dari pemindaian QR hingga konfirmasi demo. Jalur administrator mencakup dashboard, tinjauan penarikan, serta analitik dan laporan. Diagram ini menjelaskan alur antarmuka saat ini, bukan proses backend yang sudah berjalan.
 
-![Flowchart RESIKA: alur pengunjung, nasabah, dan administrator.](diagrams/flowchart.svg)
-
-### Activity diagram
-
-Diagram aktivitas menunjukkan urutan kerja nasabah ketika membuka landing page, masuk ke workspace, lalu mencoba alur setoran ECO-ATM. Swimlane memisahkan tindakan nasabah dari respons antarmuka RESIKA. Cabang konfirmasi menggambarkan interaksi demo; hasil setoran belum disimpan secara persisten.
-
-![Activity diagram RESIKA: aktivitas nasabah dan respons antarmuka sistem.](diagrams/activity.svg)
+![Flowchart RESIKA: alur pengunjung, nasabah, dan administrator.](diagrams/flowchart_alur_resika.svg)
 
 
 ## Alur aplikasi
