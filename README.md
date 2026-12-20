@@ -70,7 +70,7 @@ Skrip `package.json` belum menyediakan perintah test.
 ├── diagrams/
 │   ├── use-case.svg             # Peran dan fitur RESIKA
 │   ├── flowchart.svg            # Alur penggunaan utama
-│   └── erd.svg                  # Rancangan konseptual data
+│   └── activity.svg             # Aktivitas nasabah dan sistem
 ├── .figma/                     # Konfigurasi integrasi Figma Make
 ├── .mise.toml                  # Versi Node.js dan pnpm yang disarankan
 ├── package.json
@@ -133,11 +133,12 @@ Flowchart menunjukkan percabangan berdasarkan peran. Jalur nasabah mencakup alur
 
 ![Flowchart RESIKA: alur pengunjung, nasabah, dan administrator.](diagrams/flowchart.svg)
 
-### ERD konseptual
+### Activity diagram
 
-Belum ada database di proyek ini. ERD di bawah adalah rancangan konseptual untuk pengembangan backend: data nasabah terhubung ke setoran, penarikan, dan transaksi saldo; setoran terdiri atas detail berdasarkan jenis sampah dan dapat dikaitkan dengan perangkat ATM. Harga saat transaksi disimpan pada detail setoran agar riwayat nilai tidak berubah ketika tarif diperbarui.
+Diagram aktivitas menunjukkan urutan kerja nasabah ketika membuka landing page, masuk ke workspace, lalu mencoba alur setoran ECO-ATM. Swimlane memisahkan tindakan nasabah dari respons antarmuka RESIKA. Cabang konfirmasi menggambarkan interaksi demo; hasil setoran belum disimpan secara persisten.
 
-![ERD konseptual RESIKA yang diusulkan untuk penyimpanan data nasabah, setoran, jenis sampah, perangkat ATM, penarikan, dan transaksi saldo.](diagrams/erd.svg)
+![Activity diagram RESIKA: aktivitas nasabah dan respons antarmuka sistem.](diagrams/activity.svg)
+
 
 ## Alur aplikasi
 
