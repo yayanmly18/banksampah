@@ -5448,14 +5448,23 @@ body, .workspace, .workspace-main { background-color: #f5f9f6; }
   color: #eff6da !important;
 }
 .workspace .notification-menu>.icon-button {
+  all: unset !important;
+  box-sizing: border-box !important;
+  display: grid !important;
+  place-items: center !important;
+  position: relative !important;
+  flex: 0 0 42px !important;
   width: 42px !important;
   height: 42px !important;
   padding: 0 !important;
   border: 0 !important;
   outline: 0 !important;
   border-radius: 50% !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
   background: transparent !important;
   box-shadow: none !important;
+  cursor: pointer !important;
   color: #eff6da !important;
   transition: color .18s ease, transform .18s ease !important;
 }

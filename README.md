@@ -10,6 +10,7 @@ Frontend untuk prototipe RESIKA (Recycle UNSIKA), platform bank sampah digital u
 - [Menjalankan proyek](#menjalankan-proyek)
 - [Struktur folder](#struktur-folder)
 - [Perancangan sitemap dan user flow](#perancangan-sitemap-dan-user-flow)
+- [Diagram sistem](#diagram-sistem)
 - [Alur aplikasi](#alur-aplikasi)
 - [Halaman dan fitur](#halaman-dan-fitur)
 - [Desain dan animasi](#desain-dan-animasi)
@@ -66,6 +67,10 @@ Skrip `package.json` belum menyediakan perintah test.
 │   │   └── eco-hero-character.png
 │   └── data/
 │       └── karawangDistricts.ts # Data batas dan wilayah peta vektor Karawang
+├── diagrams/
+│   ├── use-case.svg             # Peran dan fitur RESIKA
+│   ├── flowchart.svg            # Alur penggunaan utama
+│   └── erd.svg                  # Rancangan konseptual data
 ├── .figma/                     # Konfigurasi integrasi Figma Make
 ├── .mise.toml                  # Versi Node.js dan pnpm yang disarankan
 ├── package.json
@@ -113,6 +118,26 @@ Landing page (/)
 - **Administrator:** membuka `/admin` → masuk ke portal administrator → `/admin/dashboard` → memilih modul melalui sidebar. Pengajuan penarikan dapat ditinjau dan disetujui atau ditolak dari halaman Penarikan Dana.
 
 Semua alur di atas merupakan prototipe frontend. Login belum memvalidasi kredensial ke server, dan data transaksi maupun keputusan admin belum tersimpan secara persisten.
+
+## Diagram sistem
+
+Diagram berikut merangkum fungsi RESIKA yang tampak di antarmuka. Pengunjung dapat menjelajahi halaman publik dan kalkulator; nasabah dapat membuka workspace, melihat ringkasan dan riwayat, mencoba alur setoran, serta mengajukan penarikan; administrator dapat membuka dashboard, melihat modul pengelolaan, dan meninjau penarikan. Seluruh proses autentikasi dan data masih simulasi frontend.
+
+### Use case
+
+![Diagram use case RESIKA: peran pengunjung, nasabah, dan administrator beserta interaksinya dengan fitur prototipe.](diagrams/use-case.svg)
+
+### Flowchart
+
+Flowchart menunjukkan percabangan berdasarkan peran. Jalur nasabah mencakup alur setoran dari pemindaian QR hingga konfirmasi demo. Jalur administrator mencakup dashboard, tinjauan penarikan, serta analitik dan laporan. Diagram ini menjelaskan alur antarmuka saat ini, bukan proses backend yang sudah berjalan.
+
+![Flowchart RESIKA: alur pengunjung, nasabah, dan administrator.](diagrams/flowchart.svg)
+
+### ERD konseptual
+
+Belum ada database di proyek ini. ERD di bawah adalah rancangan konseptual untuk pengembangan backend: data nasabah terhubung ke setoran, penarikan, dan transaksi saldo; setoran terdiri atas detail berdasarkan jenis sampah dan dapat dikaitkan dengan perangkat ATM. Harga saat transaksi disimpan pada detail setoran agar riwayat nilai tidak berubah ketika tarif diperbarui.
+
+![ERD konseptual RESIKA yang diusulkan untuk penyimpanan data nasabah, setoran, jenis sampah, perangkat ATM, penarikan, dan transaksi saldo.](diagrams/erd.svg)
 
 ## Alur aplikasi
 
